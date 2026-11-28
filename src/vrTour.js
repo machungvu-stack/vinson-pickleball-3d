@@ -3,17 +3,18 @@ import { VR_STATIONS } from './config.js';
 
 export function createVRTour(renderer, container, callbacks = {}) {
   const vrScene = new THREE.Scene();
+  vrScene.background = new THREE.Color(0x0d1b2a);
   const camera = new THREE.PerspectiveCamera(72, 1, 0.1, 200);
   const sphereGeometry = new THREE.SphereGeometry(50, 64, 40);
+  sphereGeometry.scale(-1, 1, 1);
   const textureLoader = new THREE.TextureLoader();
   const textureCache = new Map();
-  const panorama = new THREE.Mesh(sphereGeometry, new THREE.MeshBasicMaterial({ side: THREE.FrontSide, transparent: true, opacity: 1 }));
-  panorama.scale.set(-1, 1, 1);
+  const panorama = new THREE.Mesh(sphereGeometry, new THREE.MeshBasicMaterial({ side: THREE.DoubleSide, toneMapped: false, transparent: true, opacity: 1 }));
   vrScene.add(panorama);
 
   const vrCompareScene = new THREE.Scene();
-  const comparePanorama = new THREE.Mesh(sphereGeometry, new THREE.MeshBasicMaterial({ side: THREE.FrontSide }));
-  comparePanorama.scale.set(-1, 1, 1);
+  vrCompareScene.background = new THREE.Color(0x0d1b2a);
+  const comparePanorama = new THREE.Mesh(sphereGeometry, new THREE.MeshBasicMaterial({ side: THREE.DoubleSide, toneMapped: false }));
   vrCompareScene.add(comparePanorama);
 
   const layer = document.createElement('div');
