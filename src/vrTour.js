@@ -4,11 +4,12 @@ import { VR_STATIONS } from './config.js';
 export function createVRTour(renderer, container, callbacks = {}) {
   const vrScene = new THREE.Scene();
   vrScene.background = new THREE.Color(0x0d1b2a);
-  const camera = new THREE.PerspectiveCamera(72, 1, 0.1, 200);
-  const sphereGeometry = new THREE.SphereGeometry(50, 64, 40);
+  const camera = new THREE.PerspectiveCamera(66, 1, 0.1, 200);
+  const sphereGeometry = new THREE.SphereGeometry(50, 72, 48);
   sphereGeometry.scale(-1, 1, 1);
   const textureLoader = new THREE.TextureLoader();
   const textureCache = new Map();
+  const maxAniso = Math.min(renderer.capabilities?.getMaxAnisotropy?.() || 8, 16);
   const panorama = new THREE.Mesh(sphereGeometry, new THREE.MeshBasicMaterial({ side: THREE.DoubleSide, toneMapped: false, transparent: true, opacity: 1 }));
   vrScene.add(panorama);
 
@@ -23,18 +24,21 @@ export function createVRTour(renderer, container, callbacks = {}) {
   if (getComputedStyle(container).position === 'static') container.style.position = 'relative';
   container.appendChild(layer);
 
-  let active = false, station = null, yaw = 0, pitch = 0, fov = 72;
+  let active = false, station = null, yaw = 0, pitch = 0, fov = 66;
   let splitActive = false, splitRatio = 0.5, autoPan = false, gyro = false;
   let pointerDown = false, lastX = 0, lastY = 0, lastTime = performance.now();
   let dragPausedPan = false, transition = null, hotspotNodes = [];
   const clamp = (n, lo, hi) => Math.max(lo, Math.min(hi, n));
-  const textureFor = (url) => {
+  const textureFor = (url, isThumb = false) => {
     if (!url) return Promise.resolve(null);
     if (textureCache.has(url)) return textureCache.get(url);
     const promise = new Promise((resolve) => textureLoader.load(url, (tex) => {
       tex.colorSpace = THREE.SRGBColorSpace;
-      tex.minFilter = THREE.LinearFilter;
-      tex.generateMipmaps = false;
+      tex.anisotropy = maxAniso;
+      tex.generateMipmaps = !isThumb;
+      tex.minFilter = isThumb ? THREE.LinearFilter : THREE.LinearMipmapLinearFilter;
+      tex.magFilter = THREE.LinearFilter;
+      tex.needsUpdate = true;
       textureCache.set(url, Promise.resolve(tex));
       resolve(tex);
     }, undefined, () => resolve(null)));
@@ -70,12 +74,26 @@ export function createVRTour(renderer, container, callbacks = {}) {
     const targetYaw = next.initialYaw || 0, targetPitch = next.initialPitch || 0;
     if (animate && old) {
       transition = { start: performance.now(), duration: 350, fromYaw: yaw, fromPitch: pitch, toYaw: targetYaw, toPitch: targetPitch, swapping: false };
-      fov = 54;
-    } else { yaw = targetYaw; pitch = targetPitch; fov = 72; }
+      fov = 50;
+    } else { yaw = targetYaw; pitch = targetPitch; fov = 66; }
     setHotspots(); callbacks.onStationChange?.(next);
+    // Progressive preview from thumbnail while 4K panorama streams in
+    if (next.thumbUrl) {
+      textureFor(next.thumbUrl, true).then((thumbTex) => {
+        if (station === next && thumbTex && !panorama.material.userData?.isFullResFor?.[next.id]) {
+          panorama.material.map = thumbTex;
+          panorama.material.needsUpdate = true;
+          if (transition) transition.swapping = true;
+        }
+      });
+    }
     const [tex, compareTex] = await Promise.all([textureFor(next.panoUrl), textureFor(next.comparePanoUrl)]);
     if (station !== next) return false;
-    if (tex) { panorama.material.map = tex; panorama.material.needsUpdate = true; }
+    if (tex) {
+      panorama.material.userData = { isFullResFor: { [next.id]: true } };
+      panorama.material.map = tex;
+      panorama.material.needsUpdate = true;
+    }
     comparePanorama.material.map = compareTex || tex; comparePanorama.material.needsUpdate = true;
     if (transition) transition.swapping = true;
     (next.navHotspots || []).forEach((h) => { const neighbor = VR_STATIONS.find((s) => s.id === h.targetId); if (neighbor) textureFor(neighbor.panoUrl); });
@@ -84,7 +102,7 @@ export function createVRTour(renderer, container, callbacks = {}) {
   function onPointerDown(e) { if (!active) return; pointerDown = true; dragPausedPan = true; lastX = e.clientX; lastY = e.clientY; container.setPointerCapture?.(e.pointerId); }
   function onPointerMove(e) { if (!active || !pointerDown) return; const dx = e.clientX - lastX, dy = e.clientY - lastY; lastX = e.clientX; lastY = e.clientY; yaw -= dx * 0.004; pitch = clamp(pitch + dy * 0.004, -1.35, 1.35); callbacks.onYawChange?.(yaw); }
   function onPointerUp() { pointerDown = false; }
-  function onWheel(e) { if (!active) return; e.preventDefault(); fov = clamp(fov + e.deltaY * 0.025, 42, 95); }
+  function onWheel(e) { if (!active) return; e.preventDefault(); fov = clamp(fov + e.deltaY * 0.025, 36, 86); }
   function onDeviceOrientation(e) { if (!active || !gyro || e.alpha == null) return; yaw = THREE.MathUtils.degToRad(e.alpha); pitch = clamp(THREE.MathUtils.degToRad(e.beta || 0), -1.35, 1.35); }
   container.addEventListener('pointerdown', onPointerDown); window.addEventListener('pointermove', onPointerMove); window.addEventListener('pointerup', onPointerUp); container.addEventListener('wheel', onWheel, { passive: false });
   window.addEventListener('deviceorientation', onDeviceOrientation);
@@ -106,9 +124,9 @@ export function createVRTour(renderer, container, callbacks = {}) {
       const p = clamp((now - transition.start) / transition.duration, 0, 1), eased = p * p * (3 - 2 * p);
       yaw = transition.fromYaw + (transition.toYaw - transition.fromYaw) * eased;
       pitch = transition.fromPitch + (transition.toPitch - transition.fromPitch) * eased;
-      fov = transition.swapping ? 54 + 18 * eased : 54;
+      fov = transition.swapping ? 50 + 16 * eased : 50;
       panorama.material.opacity = transition.swapping ? eased : 1;
-      if (p >= 1) { transition = null; fov = 72; panorama.material.opacity = 1; }
+      if (p >= 1) { transition = null; fov = 66; panorama.material.opacity = 1; }
     }
     camera.rotation.order = 'YXZ'; camera.rotation.set(pitch, yaw, 0); camera.fov = fov; camera.updateProjectionMatrix();
     callbacks.onYawChange?.(yaw);

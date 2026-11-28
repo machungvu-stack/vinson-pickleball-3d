@@ -1,6 +1,7 @@
 .DS_Store
 .git/
 node_modules/
+assets/panos_4k/
 Sân/
 Sân/
 *.jpg

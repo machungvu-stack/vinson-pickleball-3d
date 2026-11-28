@@ -1,6 +1,7 @@
 .DS_Store
 .vercel
 node_modules/
+assets/panos_4k/
 Sân/
 Sân/
 Sân/*.jpg
