@@ -22,6 +22,17 @@
 .loading-screen{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:linear-gradient(145deg,#101f2d,#142f3b);transition:opacity .7s,visibility .7s;color:#dcebf0;font-size:11px}.loading-screen.is-hidden{opacity:0;visibility:hidden;pointer-events:none}.loading-mark{font-size:22px;font-weight:800;letter-spacing:.24em}.loading-track{width:160px;height:2px;background:#ffffff2b;border-radius:2px;overflow:hidden}.loading-track i{display:block;width:0;height:100%;background:#4ed4ce;transition:width .2s}.loading-screen span{color:#9aabba}
 @media(max-width:700px){.top-nav{top:10px;left:10px;right:10px;height:48px}.brand{height:42px;padding-right:10px}.brand>b{width:30px;height:30px}.brand strong{font-size:10px}.brand small{font-size:8px}.top-nav>.glass-button{padding:10px;font-size:11px}.control-dock{right:10px;bottom:72px;width:min(282px,calc(100vw - 20px));padding:10px}.bottom-hud{left:10px;right:10px;bottom:10px;gap:10px}.club-stats{gap:7px;flex-wrap:wrap;max-width:56%;font-size:7px}.club-stats strong{width:100%;font-size:8px}.scale-block{width:54px;font-size:9px}.scale-block i{width:44px}.hud-right{gap:6px}.compass{width:30px;height:30px}.fps-badge{padding:6px;font-size:8px}#detail-dialog{right:10px;bottom:72px;width:calc(100vw - 20px);padding:21px}.weather-button,.segmented button,.dock-action{font-size:9px}.volume-control input{width:112px}}
 
+/* ShineWonder hybrid VR + dollhouse HUD */
+.top-nav{height:clamp(58px,8vh,72px);top:10px;left:16px;right:16px;z-index:6;pointer-events:auto;gap:12px}.brand{flex:none}.mode-switch{display:flex;align-items:center;gap:3px;padding:4px;border:1px solid var(--line);border-radius:15px;background:var(--glass);backdrop-filter:blur(22px);pointer-events:auto}.mode-switch button,.vr-top-actions button{color:#eaf2f6}.mode-switch button{border:0;border-radius:10px;background:transparent;padding:10px 13px;font:600 11px 'Plus Jakarta Sans',sans-serif;white-space:nowrap;cursor:pointer}.mode-switch button.active{background:#38b9b455;color:#c9fffb;box-shadow:inset 0 0 0 1px #55d2cd55}.top-nav>#btn-presets{anchor-name:--presets-trigger}.vr-top-actions{display:flex;gap:6px;pointer-events:auto}.vr-top-actions .glass-button{padding:10px 12px;font:600 11px 'Plus Jakarta Sans',sans-serif;white-space:nowrap}.vr-top-actions [hidden],#vr-split-handle[hidden]{display:none}#view-presets-popover{anchor-name:--unused}.glass-popover{pointer-events:auto}.control-dock{display:none;z-index:4}.appmode-3d .control-dock{display:block}.appmode-3d #btn-presets{display:block}.appmode-vr #btn-presets{display:none}.appmode-vr .vr-top-actions{display:flex}.appmode-3d .vr-top-actions{display:none}.mode-switch,.vr-top-actions,.glass-popover,#radar-minimap,#vr-thumb-bar,#vr-split-handle,dialog{pointer-events:auto}
+#radar-minimap{position:absolute;left:16px;top:calc(clamp(58px,8vh,72px) + 20px);width:230px;padding:10px;border-radius:16px;z-index:4;overflow:hidden;pointer-events:auto;transition:width .2s,height .2s}.radar-heading{height:23px;display:flex;justify-content:space-between;align-items:center;color:#b9cad4;font:500 9px 'JetBrains Mono',monospace;letter-spacing:.12em}.radar-heading button,.thumb-collapse{border:0;background:transparent;color:#d8e5ea;font-size:18px;cursor:pointer}.radar-map{position:relative;margin-top:6px;aspect-ratio:1;overflow:hidden;border-radius:10px;background:#142632}.radar-map img{position:absolute;width:100%;height:100%;object-fit:cover;opacity:.78}.radar-map svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}.radar-map #radar-cone{fill:#70f2e977;stroke:#9afff4;stroke-width:.8}.radar-dot{position:absolute;z-index:2;width:10px;height:10px;padding:0;transform:translate(-50%,-50%);border:2px solid white;border-radius:50%;background:#22c9c6;box-shadow:0 0 12px #55f4ed;cursor:pointer}.radar-dot.active{background:#fff;box-shadow:0 0 0 5px #57e8dc55,0 0 16px #fff}.collapsed#radar-minimap{width:184px}.collapsed#radar-minimap .radar-map{display:none}
+#vr-thumb-bar{position:absolute;left:50%;bottom:15px;transform:translateX(-50%);width:min(760px,calc(100vw - 36px));padding:8px 10px;border-radius:17px;z-index:4;pointer-events:auto}.thumb-collapse{display:none}.thumb-track{display:flex;gap:9px;overflow-x:auto;scrollbar-width:thin;scrollbar-color:#55d2cd66 transparent}.vr-thumb{position:relative;flex:0 0 126px;height:82px;overflow:hidden;padding:0;border:1px solid #ffffff2a;border-radius:11px;background:#122330;color:#fff;text-align:left;cursor:pointer}.vr-thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.67;transition:transform .25s,opacity .25s}.vr-thumb:hover img,.vr-thumb.active img{transform:scale(1.06);opacity:.9}.vr-thumb.active{border-color:#6be9df;box-shadow:0 0 0 1px #6be9df66}.vr-thumb:after{content:'';position:absolute;inset:30% 0 0;background:linear-gradient(transparent,#06111ddd)}.thumb-badge,.vr-thumb strong{position:absolute;z-index:1;left:8px}.thumb-badge{top:7px;padding:3px 6px;border-radius:6px;background:#07141dbb;color:#bafff7;font-size:8px}.vr-thumb strong{bottom:7px;right:6px;font-size:9px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.appmode-3d #vr-thumb-bar,.appmode-3d #radar-minimap{display:none}
+#vr-split-handle{position:absolute;z-index:3;top:0;bottom:0;left:50%;display:flex;align-items:center;gap:8px;pointer-events:none;transform:translateX(-50%);color:#fff;font:600 10px 'Plus Jakarta Sans',sans-serif;text-shadow:0 1px 5px #000}.appmode-3d #vr-split-handle{display:none}#vr-split-handle button{height:100%;width:24px;padding:0;border:0;background:transparent;pointer-events:auto;cursor:ew-resize}#vr-split-handle button:before{content:'';position:absolute;top:0;bottom:0;width:2px;margin-left:10px;background:#fff;box-shadow:0 0 12px #55d2cd}#vr-split-handle button i{position:absolute;top:50%;width:22px;height:42px;margin-left:0;transform:translateY(-50%);border:1px solid #ffffffaa;border-radius:12px;background:#112b38dd;box-shadow:0 0 16px #40d9d277}
+.style-pills{display:flex;gap:5px}.style-pills button{flex:1;padding:8px 4px;border:1px solid transparent;border-radius:9px;background:#ffffff0e;color:#dce6ed;font:500 9px 'Plus Jakarta Sans',sans-serif;cursor:pointer}.style-pills button.active{border-color:#55d2cd66;background:#2fa9a344;color:#c8fffa}.style-label{padding-top:12px}.detail-actions{display:grid;gap:7px}.detail-actions #detail-dive{padding:11px;border:1px solid #55d2cd66;border-radius:11px;background:#ffffff0d;color:#d9fffb;font:600 11px 'Plus Jakarta Sans',sans-serif;cursor:pointer}
+#photo-dialog,#compare-dialog{position:fixed;inset:50% auto auto 50%;transform:translate(-50%,-50%);margin:0;width:min(860px,calc(100vw - 28px));max-height:calc(100dvh - 32px);overflow:auto;overscroll-behavior:contain;padding:22px;border:1px solid var(--line);border-radius:20px;background:rgba(12,24,37,.94);color:#f7f9fc;backdrop-filter:blur(26px);box-shadow:0 24px 80px #0008;pointer-events:auto}dialog:modal{overscroll-behavior:contain}dialog::backdrop{overflow:hidden;overscroll-behavior:contain;background:rgba(6,13,20,.65);backdrop-filter:blur(6px)}.modal-close{position:absolute;z-index:2;right:12px;top:12px;width:34px;height:34px;border:1px solid var(--line);border-radius:50%;background:#10202dcc;color:#fff;font-size:20px;cursor:pointer}.photo-image{display:block;width:100%;max-height:58vh;object-fit:cover;border-radius:13px;margin-bottom:16px}.photo-dialog form,.compare-dialog form{margin:0}.compare-tabs{display:flex;gap:7px;overflow:auto;margin:14px 0;padding-bottom:4px}.compare-tabs button{flex:none;padding:8px 10px;border:1px solid #ffffff22;border-radius:9px;background:#ffffff0a;color:#dce6ed;font:500 10px 'Plus Jakarta Sans',sans-serif;cursor:pointer}.compare-tabs button.active{border-color:#55d2cd88;background:#2fa9a344;color:#c8fffa}.compare-slider{position:relative;aspect-ratio:16/9;overflow:hidden;border-radius:13px;background:#0b141d}.compare-slider>img,.compare-after-wrap,.compare-after-wrap img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.compare-after-wrap{clip-path:inset(0 0 0 50%)}.compare-slider input{position:absolute;inset:auto 8% 14px;width:84%;accent-color:#55d2cd;cursor:ew-resize}.compare-left-label,.compare-right-label{position:absolute;top:12px;padding:6px 9px;border-radius:8px;background:#07131dcc;color:#fff;font-size:9px}.compare-left-label{left:12px}.compare-right-label{right:12px}
+#vr-hotspots-layer{position:fixed;inset:0;pointer-events:none;z-index:2}.vr-hotspot-btn{position:absolute;pointer-events:auto;transform:translate(-50%,-50%);border:0;background:transparent;color:#fff;cursor:pointer}.vr-nav-hotspot,.vr-info-hotspot{display:grid;place-items:center;min-width:38px;min-height:38px;border:1px solid #d9fffa;border-radius:50%;background:#8ffaf044;box-shadow:0 0 0 5px #7ff9ed22,0 0 22px #5cfff0aa;animation:hotspot-pulse 2.2s ease-in-out infinite}.vr-info-hotspot:after{content:attr(data-label);position:absolute;left:50%;top:calc(100% + 10px);transform:translateX(-50%);padding:6px 9px;border:1px solid #ffffff33;border-radius:999px;background:#071923d9;white-space:nowrap;color:#eaffff;font:600 10px 'Plus Jakarta Sans',sans-serif}.vr-hotspot-btn:hover{scale:1.12}.vr-nav-hotspot:before{content:'↗';font-size:18px}.vr-info-hotspot:before{content:'i';font-weight:800}@keyframes hotspot-pulse{50%{box-shadow:0 0 0 9px #7ff9ed0c,0 0 28px #5cfff0dd}}
+@supports (position-area:block-end){#view-presets-popover{position-anchor:--presets-trigger;inset:auto;margin:8px 0 0 0;position-area:block-end span-inline-start;position-try-fallbacks:flip-block,flip-inline,flip-block flip-inline}}@supports not (position-area:block-end){#view-presets-popover{position:fixed;top:calc(clamp(58px,8vh,72px) + 20px);right:16px;left:auto;bottom:auto;margin:0}}
+@media(max-width:700px){.top-nav{top:8px;left:8px;right:8px;height:52px;gap:5px}.brand{height:40px;padding-left:5px;gap:5px}.brand>b{width:28px;height:28px}.brand strong{font-size:9px}.brand small{font-size:7px}.mode-switch{gap:1px;padding:3px}.mode-switch button{padding:8px 6px;font-size:9px}.mode-switch button:last-child{display:none}.vr-top-actions{gap:3px}.vr-top-actions .glass-button{padding:8px 6px;font-size:9px}.vr-top-actions #btn-vr-autopan{display:none}#radar-minimap{left:8px;top:68px;width:170px;padding:7px}.collapsed#radar-minimap{width:148px}#vr-thumb-bar{bottom:8px;width:calc(100vw - 16px);padding:6px}.vr-thumb{flex-basis:108px;height:70px}.control-dock{right:8px;bottom:88px;width:min(282px,calc(100vw - 16px))}.bottom-hud{bottom:8px}.appmode-vr .bottom-hud{display:none}.compare-tabs button{font-size:9px}#photo-dialog,#compare-dialog{padding:16px}.compare-slider{aspect-ratio:4/3}}
+
   </style>
 </head>
 <body>
@@ -456,12 +467,342 @@ function createCorrugatedTexture(baseHex = '#343a42') {
   return tex;
 }
 
-return { createVinsonLogoTexture, createCourtStencilTexture, createNumberSignTexture, createSidewalkTileTexture, createRoadTexture, createFoliageWallTexture, createCorrugatedTexture, SITE, COLORS, COURTS, ZONES, CAMERA_PRESETS, WEATHER_MODES };
+const _sharedLoader = new THREE.TextureLoader();
+function loadRealTexture(url, repeatX = 1, repeatY = 1, fallbackFn = null) {
+  const key = `real:${url}:${repeatX}:${repeatY}`;
+  if (_texCache.has(key)) return _texCache.get(key);
+  const tex = _sharedLoader.load(
+    url,
+    (loaded) => {
+      loaded.colorSpace = THREE.SRGBColorSpace;
+      loaded.wrapS = THREE.RepeatWrapping;
+      loaded.wrapT = THREE.RepeatWrapping;
+      loaded.repeat.set(repeatX, repeatY);
+      loaded.needsUpdate = true;
+    },
+    undefined,
+    () => {
+      if (fallbackFn) return fallbackFn();
+    },
+  );
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.wrapS = THREE.RepeatWrapping;
+  tex.wrapT = THREE.RepeatWrapping;
+  tex.repeat.set(repeatX, repeatY);
+  _texCache.set(key, tex);
+  return tex;
+}
+const VR_STATIONS = [
+  {
+    id: 'pano-courts-night',
+    name: 'Sảnh Sân Chính 1–5 (Đêm Thực Tế)',
+    shortName: 'Sân 1–5 (Đêm)',
+    badge: 'Thực tế Đêm',
+    panoUrl: './assets/panos/pano-courts-night.webp',
+    thumbUrl: './assets/panos/thumbs/pano-courts-night.webp',
+    comparePanoUrl: './assets/panos/pano-courts-day.webp',
+    compareLabel: 'Thực tế Ngày',
+    initialYaw: -0.35,
+    initialPitch: 0.04,
+    minimap: { u: 0.27, v: 0.64 },
+    worldPos: [-16, 1.65, 11.0],
+    zoneId: 'lower_courts',
+    navHotspots: [
+      { targetId: 'pano-courts-day', yaw: -0.95, pitch: -0.18, label: 'Xem Sân Ban Ngày' },
+      { targetId: 'pano-middle-courts', yaw: 0.28, pitch: -0.16, label: 'Đi sang Cụm Sân 6–9' },
+      { targetId: 'pano-reception', yaw: 2.65, pitch: -0.15, label: 'Ra Sảnh Lễ Tân & Café' },
+      { targetId: 'pano-restroom', yaw: 1.35, pitch: -0.16, label: 'Tới Khu Lavabo & Tắm' },
+    ],
+    infoHotspots: [
+      {
+        yaw: -0.55,
+        pitch: 0.14,
+        tag: 'ẢNH THỰC TẾ ĐỒNG NAI',
+        title: 'Hệ khung giàn thép & bạt xếp kéo mở',
+        desc: 'Cụm sân chính với cột giàn mạ kẽm, bảng số sân vàng 1–5, đèn pha LED thi đấu đêm và mái bạt xếp lượn sóng mở thoáng bầu trời.',
+        photoUrl: './assets/photos/real-courts1to5.webp',
+      },
+      {
+        yaw: -1.35,
+        pitch: 0.05,
+        tag: 'ẢNH THỰC TẾ SÂN 1',
+        title: 'Khán đài ghế xanh & vách lá nhân tạo',
+        desc: 'Hàng ghế xanh khán giả dọc sân số 1 sau vách chắn thấp in logo VINSON, nền sân acrylic xanh dương & kitchen xám.',
+        photoUrl: './assets/photos/real-court1-night.webp',
+      },
+    ],
+  },
+  {
+    id: 'pano-courts-day',
+    name: 'Cụm Sân Chính Bạt Xếp (Ban Ngày Thực Tế)',
+    shortName: 'Sân 1–5 (Ngày)',
+    badge: 'Thực tế Ngày',
+    panoUrl: './assets/panos/pano-courts-day.webp',
+    thumbUrl: './assets/panos/thumbs/pano-courts-day.webp',
+    comparePanoUrl: './assets/panos/pano-courts-night.webp',
+    compareLabel: 'Thực tế Đêm',
+    initialYaw: -0.25,
+    initialPitch: 0.03,
+    minimap: { u: 0.36, v: 0.64 },
+    worldPos: [-10, 1.65, 11.0],
+    zoneId: 'lower_courts',
+    navHotspots: [
+      { targetId: 'pano-courts-night', yaw: -0.85, pitch: -0.18, label: 'Chuyển Sân Ban Đêm' },
+      { targetId: 'pano-middle-courts', yaw: 0.3, pitch: -0.16, label: 'Đi sang Cụm Sân 6–9' },
+      { targetId: 'pano-reception', yaw: 2.8, pitch: -0.16, label: 'Ra Sảnh Café Vòm' },
+    ],
+    infoHotspots: [
+      {
+        yaw: -0.3,
+        pitch: 0.1,
+        tag: 'ẢNH THỰC TẾ BAN NGÀY',
+        title: 'Bạt xếp xanh đậm Tân Tài & bóng nắng sân',
+        desc: 'Ảnh chụp ban ngày cho thấy bạt xếp lượn sóng che nắng và chữ VINSON trắng sơn sắc nét dưới nền sân xanh.',
+        photoUrl: './assets/photos/real-courts-day.webp',
+      },
+    ],
+  },
+  {
+    id: 'pano-entrance',
+    name: 'Cổng Chính & Café Vòm Cong',
+    shortName: 'Cổng Café Vòm',
+    badge: 'Thực tế + Thiết kế',
+    panoUrl: './assets/panos/pano-entrance.webp',
+    thumbUrl: './assets/panos/thumbs/pano-entrance.webp',
+    initialYaw: 0.0,
+    initialPitch: 0.05,
+    minimap: { u: 0.18, v: 0.94 },
+    worldPos: [-22, 1.65, 34.5],
+    zoneId: 'cafe_frontage',
+    navHotspots: [
+      { targetId: 'pano-reception', yaw: 0.9, pitch: -0.16, label: 'Vào Quầy Lễ Tân & Bar' },
+      { targetId: 'pano-courts-night', yaw: -0.35, pitch: -0.14, label: 'Vào Sảnh Sân Chính 1–5' },
+      { targetId: 'pano-restaurant', yaw: 1.45, pitch: -0.15, label: 'Sang Khu Office Restaurant' },
+    ],
+    infoHotspots: [
+      {
+        yaw: 0.12,
+        pitch: 0.12,
+        tag: 'ẢNH THỰC TẾ MẶT TIỀN',
+        title: 'Góc Cổng Vòm & Cột Điện Số 27',
+        desc: 'Cổng vòm bê tông sơn kem gắn logo nổi VINSON SPORTS CLUB, bồn gạch thẻ trồng cây xanh, mành tre và 2 cờ phướn trước vỉa hè.',
+        photoUrl: './assets/photos/real-entrance-night.webp',
+      },
+      {
+        yaw: 0.72,
+        pitch: 0.08,
+        tag: 'PHỐI CẢNH THIẾT KẾ 3D',
+        title: 'Hệ vòm cong đục lỗ & không gian Café mở',
+        desc: 'Phối cảnh ban ngày thể hiện hệ vòm giao nhau đục lỗ tròn, gạch bông gió trắng, đèn lồng mây và hàng cọ hoàng gia.',
+        photoUrl: './assets/photos/render-cafe.webp',
+      },
+    ],
+  },
+  {
+    id: 'pano-reception',
+    name: 'Sảnh Lễ Tân & Quầy Bar Café',
+    shortName: 'Lễ Tân & Bar',
+    badge: 'Thiết kế 3D',
+    panoUrl: './assets/panos/pano-reception.webp',
+    thumbUrl: './assets/panos/thumbs/pano-reception.webp',
+    initialYaw: 0.05,
+    initialPitch: 0.03,
+    minimap: { u: 0.40, v: 0.86 },
+    worldPos: [-7, 1.65, 29.0],
+    zoneId: 'cafe_frontage',
+    navHotspots: [
+      { targetId: 'pano-entrance', yaw: -1.55, pitch: -0.16, label: 'Ra Góc Cổng Vòm Tây Nam' },
+      { targetId: 'pano-courts-day', yaw: 2.95, pitch: -0.16, label: 'Vào Cụm Sân Chính' },
+      { targetId: 'pano-restaurant', yaw: 1.55, pitch: -0.15, label: 'Sang Sân Vườn Restaurant' },
+    ],
+    infoHotspots: [
+      {
+        yaw: 0.0,
+        pitch: 0.1,
+        tag: 'PHỐI CẢNH MẶT ĐỨNG',
+        title: 'Quầy Bar & Lễ Tân Trung Tâm',
+        desc: 'Cổng vòm trung tâm cao đón khách trực tiếp vào quầy bar mặt đá đen – gỗ ấm cùng kệ trưng bày vợt & phụ kiện.',
+        photoUrl: './assets/photos/render-aerial-cafe.webp',
+      },
+    ],
+  },
+  {
+    id: 'pano-middle-courts',
+    name: 'Cánh Sân 6–9 Mái Bạt Xếp & Tủ Gỗ',
+    shortName: 'Sân 6–9 (Đêm)',
+    badge: 'Thực tế Đêm',
+    panoUrl: './assets/panos/pano-middle-courts.webp',
+    thumbUrl: './assets/panos/thumbs/pano-middle-courts.webp',
+    initialYaw: 0.1,
+    initialPitch: 0.04,
+    minimap: { u: 0.63, v: 0.36 },
+    worldPos: [9, 1.65, -10.5],
+    zoneId: 'middle_courts',
+    navHotspots: [
+      { targetId: 'pano-vip-arena', yaw: -0.25, pitch: -0.16, label: 'Vào Cụm Sân VIP 9–10' },
+      { targetId: 'pano-courts-night', yaw: 2.85, pitch: -0.16, label: 'Quay lại Sân 1–5' },
+      { targetId: 'pano-restroom', yaw: 1.7, pitch: -0.16, label: 'Sang Khu Vệ Sinh & Lavabo' },
+    ],
+    infoHotspots: [
+      {
+        yaw: 0.15,
+        pitch: 0.12,
+        tag: 'ẢNH THỰC TẾ SÂN 6–7',
+        title: 'Hệ tủ đồ gỗ & bạt xếp kéo kín ban đêm',
+        desc: 'Dãy tủ locker gỗ sau lưng sân 6–7 dưới mái bạt xếp xám sáng và ki-ốt bán hàng mái xéo màu trắng.',
+        photoUrl: './assets/photos/real-courts6to7.webp',
+      },
+      {
+        yaw: 1.05,
+        pitch: 0.08,
+        tag: 'ẢNH THỰC TẾ SÂN 8–9',
+        title: 'Góc tường lá xanh & bạt xếp diềm lượn sóng',
+        desc: 'Góc sân 8–9 kết hợp tường lá xanh toàn phần, đèn pha cần vươn đen và lưới rào thép 1.1m.',
+        photoUrl: './assets/photos/real-courts8to9.webp',
+      },
+    ],
+  },
+  {
+    id: 'pano-vip-arena',
+    name: 'Cụm Sân Show Court VIP 9–10',
+    shortName: 'Show Court VIP',
+    badge: 'Thiết kế 3D',
+    panoUrl: './assets/panos/pano-vip-arena.webp',
+    thumbUrl: './assets/panos/thumbs/pano-vip-arena.webp',
+    initialYaw: 0.0,
+    initialPitch: 0.02,
+    minimap: { u: 0.63, v: 0.16 },
+    worldPos: [9, 1.65, -26.5],
+    zoneId: 'vip_arena',
+    navHotspots: [
+      { targetId: 'pano-middle-courts', yaw: 2.95, pitch: -0.16, label: 'Ra Cụm Sân 5–8' },
+      { targetId: 'pano-courts-night', yaw: 2.45, pitch: -0.15, label: 'Về Sảnh Sân Chính' },
+    ],
+    infoHotspots: [
+      {
+        yaw: 0.0,
+        pitch: 0.06,
+        tag: 'PHỐI CẢNH SÂN VIP',
+        title: 'Đấu trường Show Court vách xanh VINSON',
+        desc: '2 sân VIP đặt theo trục Đông–Tây với vách bao xanh dương, dầm biển hiệu trên cao và khán đài 2 đầu.',
+        photoUrl: './assets/photos/render-vip.webp',
+      },
+      {
+        yaw: 1.1,
+        pitch: 0.14,
+        tag: 'GÓC NHÌN TRÊN CAO VIP',
+        title: 'Tổng thể giàn thép & mái xếp khu VIP',
+        desc: 'Góc nhìn phối cảnh từ góc Đông Bắc xuống toàn bộ 2 sân VIP và 8 sân liền kề.',
+        photoUrl: './assets/photos/render-aerial-vip.webp',
+      },
+    ],
+  },
+  {
+    id: 'pano-restaurant',
+    name: 'Vinson Office Restaurant & Sân Vườn',
+    shortName: 'Office Restaurant',
+    badge: 'Hoàng hôn',
+    panoUrl: './assets/panos/pano-restaurant.webp',
+    thumbUrl: './assets/panos/thumbs/pano-restaurant.webp',
+    initialYaw: -0.2,
+    initialPitch: 0.04,
+    minimap: { u: 0.85, v: 0.83 },
+    worldPos: [24, 1.65, 25.5],
+    zoneId: 'restaurant_zone',
+    navHotspots: [
+      { targetId: 'pano-reception', yaw: -1.55, pitch: -0.16, label: 'Sang Quầy Lễ Tân & Café' },
+      { targetId: 'pano-restroom', yaw: -0.15, pitch: -0.16, label: 'Đi lối Khu Lavabo' },
+      { targetId: 'pano-entrance', yaw: -1.9, pitch: -0.15, label: 'Ra Cổng Chính Tây Nam' },
+    ],
+    infoHotspots: [
+      {
+        yaw: 0.2,
+        pitch: 0.1,
+        tag: 'PHỐI CẢNH RESTAURANT',
+        title: 'Nhà hàng kính & dây đèn tròn ngoài trời',
+        desc: 'Mặt dựng kính khung đen nhìn thẳng ra phố Đông, diềm mái đen treo dây đèn Edison và mái ngói đất nung phía sau.',
+        photoUrl: './assets/photos/render-restaurant.webp',
+      },
+    ],
+  },
+  {
+    id: 'pano-restroom',
+    name: 'Khu Vệ Sinh Đá Marble & Lavabo Gương Sỏi',
+    shortName: 'Lavabo & Tắm',
+    badge: 'Thực tế Đêm',
+    panoUrl: './assets/panos/pano-restroom.webp',
+    thumbUrl: './assets/panos/thumbs/pano-restroom.webp',
+    initialYaw: 0.0,
+    initialPitch: 0.02,
+    minimap: { u: 0.79, v: 0.51 },
+    worldPos: [19.8, 1.65, 1.0],
+    zoneId: 'restroom_block',
+    navHotspots: [
+      { targetId: 'pano-courts-night', yaw: 2.35, pitch: -0.16, label: 'Ra Sảnh Sân 1–5' },
+      { targetId: 'pano-middle-courts', yaw: -2.5, pitch: -0.16, label: 'Sang Sân 6–9' },
+      { targetId: 'pano-restaurant', yaw: 1.5, pitch: -0.16, label: 'Xuống Office Restaurant' },
+    ],
+    infoHotspots: [
+      {
+        yaw: 0.0,
+        pitch: 0.05,
+        tag: 'ẢNH THỰC TẾ LAVABO',
+        title: 'Hốc rửa tay mở & 2 gương LED hình sỏi',
+        desc: 'Gạch nâu taupe, tủ xanh xám mặt đá đen vân mây, chậu rửa đặt bàn với vòi đồng mờ và 2 gương LED cảm ứng bất đối xứng.',
+        photoUrl: './assets/photos/real-lavabo.webp',
+      },
+      {
+        yaw: 0.9,
+        pitch: 0.04,
+        tag: 'ẢNH THỰC TẾ HÀNH LANG',
+        title: 'Mặt dựng đá marble xanh rêu & cửa phòng tắm',
+        desc: 'Hệ cửa nhôm kính mờ lá sách dưới diềm mái tôn sóng trắng sạch sẽ, thông thoáng.',
+        photoUrl: './assets/photos/real-restroom-ext.webp',
+      },
+    ],
+  },
+];
+const COMPARE_PAIRS = [
+  {
+    id: 'cafe',
+    title: 'Mặt tiền Cổng Vòm & Café',
+    leftLabel: 'Phối cảnh Thiết kế 3D',
+    leftUrl: './assets/photos/render-cafe.webp',
+    rightLabel: 'Thực tế Đêm (Đồng Nai)',
+    rightUrl: './assets/photos/real-entrance-night.webp',
+  },
+  {
+    id: 'courts-hall',
+    title: 'Không gian Cụm Sân Chính',
+    leftLabel: 'Phối cảnh Ban Ngày',
+    leftUrl: './assets/photos/render-aerial-cafe.webp',
+    rightLabel: 'Thực tế Vận Hành Đêm',
+    rightUrl: './assets/photos/real-courts1to5.webp',
+  },
+  {
+    id: 'day-night',
+    title: 'Sân Pickleball Ngày ↔ Đêm (Thực tế)',
+    leftLabel: 'Thực tế Ban Ngày',
+    leftUrl: './assets/photos/real-courts-day.webp',
+    rightLabel: 'Thực tế Ban Đêm',
+    rightUrl: './assets/photos/real-court1-night.webp',
+  },
+  {
+    id: 'vip-wing',
+    title: 'Sân VIP Thiết kế ↔ Cánh Sân 6–9 Thực tế',
+    leftLabel: 'Thiết kế Show Court VIP',
+    leftUrl: './assets/photos/render-vip.webp',
+    rightLabel: 'Thực tế Cánh Sân 6–7',
+    rightUrl: './assets/photos/real-courts6to7.webp',
+  },
+];
+
+return { createVinsonLogoTexture, createCourtStencilTexture, createNumberSignTexture, createSidewalkTileTexture, createRoadTexture, createFoliageWallTexture, createCorrugatedTexture, loadRealTexture, SITE, COLORS, COURTS, ZONES, CAMERA_PRESETS, WEATHER_MODES, VR_STATIONS, COMPARE_PAIRS };
 })();
 
 // === courts.js ===
 __mods['courts'] = (() => {
-const {  SITE, COLORS, COURTS, createVinsonLogoTexture, createCourtStencilTexture, createNumberSignTexture, createFoliageWallTexture, createCorrugatedTexture  } = __mods['config'];
+const {  SITE, COLORS, COURTS, VR_STATIONS, loadRealTexture, createVinsonLogoTexture, createCourtStencilTexture, createNumberSignTexture, createFoliageWallTexture, createCorrugatedTexture  } = __mods['config'];
 function buildCourts(scene, registerInteractive) {
   const root = new THREE.Group();
   root.name = 'courts';
@@ -488,6 +829,8 @@ function buildCourts(scene, registerInteractive) {
   const surfaceY = SITE.elevations.courtSurface;
   const lineY = SITE.elevations.line;
   const lineMat = mat('court-line', COLORS.courtLineWhite, { roughness: 0.55 });
+  const courtSurfaceMaterials = ['lower', 'middle'].map(row => mat(`surface-${row}`, COLORS.courtBlue, { roughness: 0.44, metalness: 0.06 }));
+  const kitchenSurfaceMat = mat('kitchen-grey', COLORS.courtKitchenGrey, { roughness: 0.52, metalness: 0.02 });
   const steel = mat('steel', COLORS.trussSteel, { metalness: 0.72, roughness: 0.38 });
   const darkSteel = mat('dark-steel', COLORS.trussDark, { metalness: 0.62, roughness: 0.42 });
 
@@ -509,11 +852,11 @@ function buildCourts(scene, registerInteractive) {
     const surround = c.isVIP ? COLORS.vipSurroundIce : COLORS.courtBlue;
     // A modest apron surrounds each exact regulation playing rectangle.
     plane(root, c.x, surfaceY, c.z, playW + 1.0, playD + 1.0, mat(`surround-${c.row}`, surround), `${c.id}-surround`);
-    plane(root, c.x, surfaceY + 0.001, c.z, playW, playD, mat(`surface-${c.row}`, surface), `${c.id}-surface`);
+    plane(root, c.x, surfaceY + 0.001, c.z, playW, playD, c.isVIP ? mat(`surface-${c.row}`, surface, { roughness: 0.44, metalness: 0.06 }) : courtSurfaceMaterials[c.row === 'lower' ? 0 : 1], `${c.id}-surface`);
     const kitchenDepth = SITE.kitchenDepth;
     if (ns) {
       for (const sign of [-1, 1]) plane(root, c.x, surfaceY + 0.002, c.z + sign * (playD / 2 - kitchenDepth / 2), width, kitchenDepth,
-        mat(c.isVIP ? 'vip-kitchen' : 'kitchen-grey', c.isVIP ? COLORS.vipSurroundIce : COLORS.courtKitchenGrey), `${c.id}-kitchen`);
+        c.isVIP ? mat('vip-kitchen', COLORS.vipSurroundIce) : kitchenSurfaceMat, `${c.id}-kitchen`);
     } else {
       for (const sign of [-1, 1]) plane(root, c.x + sign * (playW / 2 - kitchenDepth / 2), surfaceY + 0.002, c.z, kitchenDepth, width,
         mat('vip-kitchen', COLORS.vipSurroundIce), `${c.id}-kitchen`);
@@ -616,8 +959,8 @@ function buildCourts(scene, registerInteractive) {
 
   // Lower court west wall: foliage, corrugated top, banner and seating.
   const lower = SITE.bounds.lower;
-  const foliageMat = textured(createFoliageWallTexture(), { side: THREE.DoubleSide });
-  const corrMat = textured(createCorrugatedTexture('#343a42'), { side: THREE.DoubleSide });
+  const foliageMat = textured(loadRealTexture('./assets/textures/foliage-real.webp', 4, 1, createFoliageWallTexture), { side: THREE.DoubleSide });
+  const corrMat = textured(loadRealTexture('./assets/textures/corrugated-dark.webp', 5, 1, () => createCorrugatedTexture('#343a42')), { side: THREE.DoubleSide });
   const wallX = -29.0;
   box(root, wallX, slabY, 11.0, 0.18, 2.6, 19.0, foliageMat, 'lower-foliage-wall');
   box(root, wallX, slabY + 2.6, 11.0, 0.18, 1.7, 19.0, corrMat, 'lower-corrugated-wall');
@@ -758,7 +1101,33 @@ function buildCourts(scene, registerInteractive) {
   };
   setCanopyRatio(canopyRatio);
   setNightIntensity(nightIntensity);
-  return { root, setCanopyRatio, setNightIntensity };
+  const vrPins = [];
+  const badgeCanvas = document.createElement('canvas'); badgeCanvas.width = 256; badgeCanvas.height = 256;
+  const badgeCtx = badgeCanvas.getContext('2d');
+  badgeCtx.fillStyle = '#062d3a'; badgeCtx.beginPath(); badgeCtx.arc(128, 128, 118, 0, Math.PI * 2); badgeCtx.fill();
+  badgeCtx.strokeStyle = '#45f4ff'; badgeCtx.lineWidth = 10; badgeCtx.stroke();
+  badgeCtx.fillStyle = '#eaffff'; badgeCtx.font = '900 66px sans-serif'; badgeCtx.textAlign = 'center'; badgeCtx.textBaseline = 'middle'; badgeCtx.fillText('360°', 128, 132);
+  const badgeTexture = new THREE.CanvasTexture(badgeCanvas); badgeTexture.colorSpace = THREE.SRGBColorSpace;
+  for (const station of VR_STATIONS) {
+    const group = new THREE.Group(); group.name = `vr-pin-${station.id}`; group.userData.vrStationId = station.id;
+    group.position.set(...station.worldPos);
+    const ring = new THREE.Mesh(new THREE.RingGeometry(.32, .43, 40), new THREE.MeshBasicMaterial({ color: 0x43f4ff, side: THREE.DoubleSide, transparent: true, opacity: .9 }));
+    ring.rotation.x = -Math.PI / 2; ring.position.y = -.78; ring.userData.vrStationId = station.id; group.add(ring);
+    const stem = new THREE.Mesh(new THREE.CylinderGeometry(.025, .04, .74, 10), new THREE.MeshStandardMaterial({ color: 0x4af4ff, emissive: 0x12dff5, emissiveIntensity: 1.5, metalness: .25, roughness: .22 }));
+    stem.position.y = -.36; stem.userData.vrStationId = station.id; group.add(stem);
+    const badge = new THREE.Mesh(new THREE.CircleGeometry(.34, 40), new THREE.MeshBasicMaterial({ map: badgeTexture, transparent: true, side: THREE.DoubleSide }));
+    badge.position.y = .13; badge.userData.vrStationId = station.id; group.add(badge);
+    root.add(group); vrPins.push(group);
+  }
+  const setStylePreset = preset => {
+    if (preset !== 'design' && preset !== 'reality') return;
+    const reality = preset === 'reality';
+    courtSurfaceMaterials.forEach(material => { material.color.set(reality ? COLORS.courtBlue : 0x48a9f5); });
+    kitchenSurfaceMat.color.set(reality ? COLORS.courtKitchenGrey : 0xa9c9df);
+    setCanopyRatio(reality ? 0.65 : 0.25);
+  };
+  setStylePreset('reality');
+  return { root, setCanopyRatio, setNightIntensity, setStylePreset, vrPins };
 }
 
 return { buildCourts };
@@ -766,7 +1135,7 @@ return { buildCourts };
 
 // === architecture.js ===
 __mods['architecture'] = (() => {
-const {  SITE, COLORS, createVinsonLogoTexture, createFoliageWallTexture, createCorrugatedTexture  } = __mods['config'];
+const {  SITE, COLORS, loadRealTexture, createVinsonLogoTexture, createFoliageWallTexture, createCorrugatedTexture  } = __mods['config'];
 
 const mat = (color, roughness = 0.72, extra = {}) => new THREE.MeshStandardMaterial({ color, roughness, ...extra });
 const box = (parent, size, pos, material, name) => {
@@ -803,7 +1172,7 @@ function pointLight(parent, color, intensity, pos, distance = 14) {
 function buildArchitecture(scene, registerInteractive) {
   const root = new THREE.Group(); root.name = 'VinsonArchitecture'; scene.add(root);
   const glowMaterials = [], lights = [];
-  const glass = () => { const m = new THREE.MeshStandardMaterial({ color: 0x152a35, metalness: .22, roughness: .18, emissive: 0xff9c52, emissiveIntensity: 0 }); glowMaterials.push(m); return m; };
+  const glass = () => { const m = new THREE.MeshStandardMaterial({ color: 0x152a35, metalness: .35, roughness: .14, emissive: 0xff9c52, emissiveIntensity: 0 }); glowMaterials.push(m); return m; };
 
   // NW clubhouse
   const cb = SITE.bounds.clubhouse, clubhouse = new THREE.Group(); clubhouse.name = 'clubhouse'; root.add(clubhouse);
@@ -898,7 +1267,7 @@ function buildArchitecture(scene, registerInteractive) {
   }
   // East-facing restaurant glass facade and black mullions
   const rb = SITE.bounds.restaurant, rx = (rb.minX + rb.maxX) / 2, rz = (rb.minZ + rb.maxZ) / 2, rw = rb.maxX - rb.minX, rd = rb.maxZ - rb.minZ;
-  const restGlass = new THREE.MeshStandardMaterial({ color: 0x1b3038, metalness: .15, roughness: .16, transparent: true, opacity: .45, emissive: 0xffa64c, emissiveIntensity: 0 }); glowMaterials.push(restGlass);
+  const restGlass = new THREE.MeshStandardMaterial({ color: 0x1b3038, metalness: .35, roughness: .14, transparent: true, opacity: .45, emissive: 0xffa64c, emissiveIntensity: 0 }); glowMaterials.push(restGlass);
   // Open-interior shell: solid back wall + floor + end walls so interior dining tables & yellow wall show through glass
   box(restaurantGroup, [.25, rb.height, rd], [rb.minX + .12, rb.height / 2, rz], mat(0xe3d8c5));
   box(restaurantGroup, [rw, .14, rd], [rx, .07, rz], mat(0xd8cfc0));
@@ -951,9 +1320,9 @@ function buildArchitecture(scene, registerInteractive) {
   // Restroom and shower block
   const restroom = SITE.bounds.restroom, wash = new THREE.Group(); wash.name = 'restroom_block'; root.add(wash);
   const wx = (restroom.minX + restroom.maxX) / 2, wz = (restroom.minZ + restroom.maxZ) / 2, ww = restroom.maxX - restroom.minX, wd = restroom.maxZ - restroom.minZ;
-  box(wash, [ww, restroom.height, wd], [wx, restroom.height / 2, wz], mat(COLORS.darkMarble));
+  box(wash, [ww, restroom.height, wd], [wx, restroom.height / 2, wz], new THREE.MeshStandardMaterial({ color: 0xffffff, map: loadRealTexture('./assets/textures/marble-green.webp', 4, 2), roughness: .62 }));
   // Open south-facing central alcove; side cubicle blocks
-  box(wash, [5.5, 3.0, .15], [wx, 1.65, restroom.minZ + .04], mat(COLORS.taupeTile));
+  box(wash, [5.5, 3.0, .15], [wx, 1.65, restroom.minZ + .04], new THREE.MeshStandardMaterial({ color: 0xffffff, map: loadRealTexture('./assets/textures/taupe-tile.webp', 3, 2), roughness: .7 }));
   for (let x = restroom.minX + .25; x < restroom.maxX - .2; x += 1.1) box(wash, [.045, restroom.height - .6, .055], [x, restroom.height / 2, restroom.maxZ + .03], mat(0x505953));
   // louvered cubicle doors on either side of open basin niche
   for (const x of [13.1, 15.4, 23.6, 26]) {
@@ -1190,6 +1559,28 @@ function createAtmosphere(scene, renderer, hooks = {}) {
     night: { zenith:0x071126,horizon:0x34455b,fog:0x202b3c,density:0.0034,hemi:0x8195bd,ground:0x202631,sun:0xc9d7ff,pos:[-20,30,-30],night:1,rain:0 },
     rain: { zenith:0x343d4b,horizon:0x727d87,fog:0x6c7680,density:0.009,hemi:0xaeb8c1,ground:0x34383b,sun:0x9eacbd,pos:[-20,28,16],night:.18,rain:1 },
   };
+  const pmrem = renderer ? new THREE.PMREMGenerator(renderer) : null;
+  const pmremUniforms = { sky: { value: new THREE.Color() }, ground: { value: new THREE.Color() }, horizon: { value: new THREE.Color() } };
+  const pmremScene = new THREE.Scene();
+  pmremScene.add(new THREE.Mesh(new THREE.SphereGeometry(10, 32, 16), new THREE.ShaderMaterial({
+    side: THREE.BackSide, uniforms: pmremUniforms,
+    vertexShader: 'varying vec3 vDir; void main(){ vDir=normalize(position); gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0); }',
+    fragmentShader: 'uniform vec3 sky; uniform vec3 ground; uniform vec3 horizon; varying vec3 vDir; void main(){ float h=normalize(vDir).y; float t=smoothstep(-0.18,0.72,h); vec3 c=mix(ground,horizon,smoothstep(-0.28,0.08,h)); c=mix(c,sky,t); gl_FragColor=vec4(c,1.0); }',
+  })));
+  let environmentTarget = null;
+  function updateEnvironment(modeName) {
+    if (!pmrem) return;
+    const colors = modes[modeName];
+    pmremUniforms.sky.value.set(colors.zenith);
+    pmremUniforms.horizon.value.set(colors.horizon);
+    pmremUniforms.ground.value.set(colors.ground);
+    const nextTarget = pmrem.fromScene(pmremScene, 0.04);
+    const previousTarget = environmentTarget;
+    environmentTarget = nextTarget;
+    scene.environment = nextTarget.texture;
+    previousTarget?.dispose();
+  }
+  updateEnvironment('day');
   const uniforms={uZenith:{value:new THREE.Color()},uHorizon:{value:new THREE.Color()},uSun:{value:new THREE.Vector3(.3,.8,.1)}};
   const sky=new THREE.Mesh(new THREE.SphereGeometry(250,32,16),new THREE.ShaderMaterial({ side:THREE.BackSide,depthWrite:false,uniforms,vertexShader:'varying vec3 vWorld; void main(){ vec4 w=modelMatrix*vec4(position,1.0); vWorld=w.xyz; gl_Position=projectionMatrix*viewMatrix*w; }',fragmentShader:'uniform vec3 uZenith; uniform vec3 uHorizon; uniform vec3 uSun; varying vec3 vWorld; void main(){ float h=normalize(vWorld).y; float g=smoothstep(-0.12,0.82,h); vec3 c=mix(uHorizon,uZenith,g); float glow=pow(max(dot(normalize(vWorld),normalize(uSun)),0.0),48.0); c+=vec3(1.0,0.63,0.32)*glow*0.28; gl_FragColor=vec4(c,1.0); }'})); scene.add(sky);
   const hemi=new THREE.HemisphereLight(0xffffff,0x59604d,1.1);scene.add(hemi);
@@ -1197,7 +1588,7 @@ function createAtmosphere(scene, renderer, hooks = {}) {
   const count=1200, positions=new Float32Array(count*3), velocities=new Float32Array(count);const rainGeo=new THREE.BufferGeometry();rainGeo.setAttribute('position',new THREE.BufferAttribute(positions,3));const rain=new THREE.Points(rainGeo,new THREE.PointsMaterial({color:0xd5eaff,size:.095,transparent:true,opacity:.65,depthWrite:false}));rain.visible=false;scene.add(rain);
   let mode='day', target=modes.day, enabled=false,musicEnabled=true,volume=.24,ctx=null,master=null, rainNoise=null,noiseGain=null, lightning=0, chordTimer=0, birdTimer=0, popTimer=0;
   const color=new THREE.Color();
-  function setMode(next){if(modes[next]){mode=next;target=modes[next];rain.visible=next==='rain';}}
+  function setMode(next){if(modes[next]){mode=next;target=modes[next];rain.visible=next==='rain';updateEnvironment(next);}}
   function audioInit(){if(ctx)return;const AC=globalThis.AudioContext||globalThis.webkitAudioContext;if(!AC)return;ctx=new AC();master=ctx.createGain();master.gain.value=volume;master.connect(ctx.destination);const filter=ctx.createBiquadFilter();filter.type='lowpass';filter.frequency.value=520;const osc1=ctx.createOscillator(),osc2=ctx.createOscillator(),g=ctx.createGain();osc1.type='sine';osc2.type='triangle';osc1.frequency.value=110;osc2.frequency.value=164.81;g.gain.value=0;osc1.connect(g);osc2.connect(g);g.connect(filter);filter.connect(master);osc1.start();osc2.start();
     const buffer=ctx.createBuffer(1,ctx.sampleRate*2,ctx.sampleRate),data=buffer.getChannelData(0);for(let i=0;i<data.length;i++)data[i]=Math.random()*2-1;rainNoise=ctx.createBufferSource();rainNoise.buffer=buffer;rainNoise.loop=true;const nf=ctx.createBiquadFilter();nf.type='lowpass';nf.frequency.value=900;noiseGain=ctx.createGain();noiseGain.gain.value=0;rainNoise.connect(nf);nf.connect(noiseGain);noiseGain.connect(master);rainNoise.start();
     ctx._pad=g;ctx._filter=filter;ctx._osc=[osc1,osc2];ctx._chords=[[110,164.81,220],[130.81,164.81,196],[98,146.83,196],[116.54,174.61,233.08]];
@@ -1220,37 +1611,215 @@ function createAtmosphere(scene, renderer, hooks = {}) {
 return { createAtmosphere };
 })();
 
+// === vrTour.js ===
+__mods['vrTour'] = (() => {
+const {  VR_STATIONS  } = __mods['config'];
+function createVRTour(renderer, container, callbacks = {}) {
+  const vrScene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(72, 1, 0.1, 200);
+  const sphereGeometry = new THREE.SphereGeometry(50, 64, 40);
+  const textureLoader = new THREE.TextureLoader();
+  const textureCache = new Map();
+  const panorama = new THREE.Mesh(sphereGeometry, new THREE.MeshBasicMaterial({ side: THREE.FrontSide, transparent: true, opacity: 1 }));
+  panorama.scale.set(-1, 1, 1);
+  vrScene.add(panorama);
+
+  const vrCompareScene = new THREE.Scene();
+  const comparePanorama = new THREE.Mesh(sphereGeometry, new THREE.MeshBasicMaterial({ side: THREE.FrontSide }));
+  comparePanorama.scale.set(-1, 1, 1);
+  vrCompareScene.add(comparePanorama);
+
+  const layer = document.createElement('div');
+  layer.id = 'vr-hotspots-layer';
+  Object.assign(layer.style, { position: 'absolute', inset: '0', pointerEvents: 'none', zIndex: '2', overflow: 'hidden' });
+  if (getComputedStyle(container).position === 'static') container.style.position = 'relative';
+  container.appendChild(layer);
+
+  let active = false, station = null, yaw = 0, pitch = 0, fov = 72;
+  let splitActive = false, splitRatio = 0.5, autoPan = false, gyro = false;
+  let pointerDown = false, lastX = 0, lastY = 0, lastTime = performance.now();
+  let dragPausedPan = false, transition = null, hotspotNodes = [];
+  const clamp = (n, lo, hi) => Math.max(lo, Math.min(hi, n));
+  const textureFor = (url) => {
+    if (!url) return Promise.resolve(null);
+    if (textureCache.has(url)) return textureCache.get(url);
+    const promise = new Promise((resolve) => textureLoader.load(url, (tex) => {
+      tex.colorSpace = THREE.SRGBColorSpace;
+      tex.minFilter = THREE.LinearFilter;
+      tex.generateMipmaps = false;
+      textureCache.set(url, Promise.resolve(tex));
+      resolve(tex);
+    }, undefined, () => resolve(null)));
+    textureCache.set(url, promise);
+    return promise;
+  };
+  function setHotspots() {
+    layer.replaceChildren(); hotspotNodes = [];
+    if (!station) return;
+    const add = (data, type) => {
+      const wrap = document.createElement('div');
+      wrap.className = type === 'nav' ? 'vr-nav-hotspot' : 'vr-info-hotspot';
+      Object.assign(wrap.style, { position: 'absolute', display: 'flex', alignItems: 'center', gap: '8px', transform: 'translate(-50%,-50%)', opacity: '0', transition: 'opacity 180ms ease', pointerEvents: 'none', whiteSpace: 'nowrap' });
+      const button = document.createElement('button');
+      button.type = 'button'; button.setAttribute('aria-label', data.label || data.title || 'Open hotspot');
+      button.textContent = type === 'nav' ? '›' : '⌖';
+      Object.assign(button.style, { width: '42px', height: '42px', borderRadius: '50%', border: '1px solid rgba(255,255,255,.8)', color: '#fff', background: type === 'nav' ? 'rgba(16,185,210,.78)' : 'rgba(0,192,220,.85)', boxShadow: '0 0 18px rgba(0,220,255,.85)', fontSize: '28px', cursor: 'pointer', pointerEvents: 'auto', animation: 'vrPulse 1.8s infinite' });
+      const label = document.createElement('span'); label.textContent = type === 'nav' ? data.label : data.title;
+      Object.assign(label.style, { color: '#fff', background: 'rgba(5,22,31,.78)', border: '1px solid rgba(110,235,255,.5)', borderRadius: '999px', padding: '7px 12px', font: '600 12px/1.2 system-ui,sans-serif', boxShadow: '0 4px 18px #0018', pointerEvents: 'none' });
+      wrap.append(button, label);
+      button.addEventListener('click', () => type === 'nav' ? loadStation(data.targetId, true) : callbacks.onOpenPhoto?.(data));
+      layer.appendChild(wrap); hotspotNodes.push({ wrap, data });
+    };
+    (station.navHotspots || []).forEach((h) => add(h, 'nav'));
+    (station.infoHotspots || []).forEach((h) => add(h, 'info'));
+  }
+  async function loadStation(targetId, animate = false) {
+    const next = VR_STATIONS.find((item) => item.id === targetId);
+    if (!next) return false;
+    const old = station;
+    station = next;
+    if (!old) { yaw = next.initialYaw || 0; pitch = next.initialPitch || 0; }
+    const targetYaw = next.initialYaw || 0, targetPitch = next.initialPitch || 0;
+    if (animate && old) {
+      transition = { start: performance.now(), duration: 350, fromYaw: yaw, fromPitch: pitch, toYaw: targetYaw, toPitch: targetPitch, swapping: false };
+      fov = 54;
+    } else { yaw = targetYaw; pitch = targetPitch; fov = 72; }
+    setHotspots(); callbacks.onStationChange?.(next);
+    const [tex, compareTex] = await Promise.all([textureFor(next.panoUrl), textureFor(next.comparePanoUrl)]);
+    if (station !== next) return false;
+    if (tex) { panorama.material.map = tex; panorama.material.needsUpdate = true; }
+    comparePanorama.material.map = compareTex || tex; comparePanorama.material.needsUpdate = true;
+    if (transition) transition.swapping = true;
+    (next.navHotspots || []).forEach((h) => { const neighbor = VR_STATIONS.find((s) => s.id === h.targetId); if (neighbor) textureFor(neighbor.panoUrl); });
+    return true;
+  }
+  function onPointerDown(e) { if (!active) return; pointerDown = true; dragPausedPan = true; lastX = e.clientX; lastY = e.clientY; container.setPointerCapture?.(e.pointerId); }
+  function onPointerMove(e) { if (!active || !pointerDown) return; const dx = e.clientX - lastX, dy = e.clientY - lastY; lastX = e.clientX; lastY = e.clientY; yaw -= dx * 0.004; pitch = clamp(pitch + dy * 0.004, -1.35, 1.35); callbacks.onYawChange?.(yaw); }
+  function onPointerUp() { pointerDown = false; }
+  function onWheel(e) { if (!active) return; e.preventDefault(); fov = clamp(fov + e.deltaY * 0.025, 42, 95); }
+  function onDeviceOrientation(e) { if (!active || !gyro || e.alpha == null) return; yaw = THREE.MathUtils.degToRad(e.alpha); pitch = clamp(THREE.MathUtils.degToRad(e.beta || 0), -1.35, 1.35); }
+  container.addEventListener('pointerdown', onPointerDown); window.addEventListener('pointermove', onPointerMove); window.addEventListener('pointerup', onPointerUp); container.addEventListener('wheel', onWheel, { passive: false });
+  window.addEventListener('deviceorientation', onDeviceOrientation);
+
+  function setActive(value) { active = value === true; layer.style.display = active ? '' : 'none'; }
+  function setSplitCompare(on, ratio = splitRatio) { splitActive = !!on && !!station?.comparePanoUrl; splitRatio = clamp(ratio, 0.1, 0.9); callbacks.onCompareStateChange?.(splitActive); }
+  function setAutoPan(on) { autoPan = !!on; if (autoPan) dragPausedPan = false; }
+  function setGyro(on) { gyro = !!on; }
+  function resize(width, height) { const rect = container.getBoundingClientRect(); width ||= rect.width; height ||= rect.height; if (!width || !height) return; camera.aspect = width / height; camera.updateProjectionMatrix(); }
+  function update(dtOrTime) {
+    const now = performance.now();
+    const dt = (typeof dtOrTime === 'number' && dtOrTime > 0 && dtOrTime < 1)
+      ? dtOrTime
+      : Math.min(0.05, Math.max(0, (now - lastTime) / 1000));
+    lastTime = now;
+    if (!active) return;
+    if (autoPan && !pointerDown && !dragPausedPan) yaw += 0.08 * dt;
+    if (transition) {
+      const p = clamp((now - transition.start) / transition.duration, 0, 1), eased = p * p * (3 - 2 * p);
+      yaw = transition.fromYaw + (transition.toYaw - transition.fromYaw) * eased;
+      pitch = transition.fromPitch + (transition.toPitch - transition.fromPitch) * eased;
+      fov = transition.swapping ? 54 + 18 * eased : 54;
+      panorama.material.opacity = transition.swapping ? eased : 1;
+      if (p >= 1) { transition = null; fov = 72; panorama.material.opacity = 1; }
+    }
+    camera.rotation.order = 'YXZ'; camera.rotation.set(pitch, yaw, 0); camera.fov = fov; camera.updateProjectionMatrix();
+    callbacks.onYawChange?.(yaw);
+    const rect = container.getBoundingClientRect();
+    for (const { wrap, data } of hotspotNodes) {
+      const cp = Math.cos(data.pitch), point = new THREE.Vector3(Math.sin(data.yaw) * cp, Math.sin(data.pitch), -Math.cos(data.yaw) * cp).multiplyScalar(45);
+      const dot = point.clone().normalize().dot(new THREE.Vector3(0, 0, -1).applyQuaternion(camera.quaternion));
+      point.project(camera);
+      const visible = point.z <= 1 && dot >= 0.05 && Math.abs(point.x) <= 1.1 && Math.abs(point.y) <= 1.1;
+      wrap.style.left = `${(point.x * 0.5 + 0.5) * rect.width}px`;
+      wrap.style.top = `${(-point.y * 0.5 + 0.5) * rect.height}px`;
+      wrap.style.opacity = visible ? '1' : '0';
+      wrap.style.visibility = visible ? 'visible' : 'hidden';
+      const btn = wrap.firstElementChild;
+      if (btn) btn.style.pointerEvents = visible ? 'auto' : 'none';
+    }
+  }
+  function render() {
+    if (!active) return;
+    const rect = container.getBoundingClientRect(), x = 0, y = 0, w = rect.width, h = rect.height;
+    if (!w || !h) return;
+    renderer.setScissorTest(false); renderer.setViewport(x, y, w, h);
+    if (splitActive && station?.comparePanoUrl) {
+      const splitX = Math.round(w * splitRatio);
+      renderer.setScissorTest(true);
+      renderer.setScissor(x, y, splitX, h); renderer.render(vrScene, camera);
+      renderer.setScissor(x + splitX, y, w - splitX, h); renderer.render(vrCompareScene, camera);
+      renderer.setScissorTest(false);
+    } else renderer.render(vrScene, camera);
+  }
+  const style = document.createElement('style'); style.textContent = '@keyframes vrPulse{0%,100%{transform:scale(1);filter:brightness(1)}50%{transform:scale(1.08);filter:brightness(1.35)}}'; document.head.appendChild(style);
+  resize();
+  return { setActive, loadStation, getCurrentStation: () => station, setSplitCompare, setAutoPan, setGyro, resize, update, render };
+}
+
+return { createVRTour };
+})();
+
 // === ui.js ===
 __mods['ui'] = (() => {
-const {  CAMERA_PRESETS, WEATHER_MODES  } = __mods['config'];
+const {  CAMERA_PRESETS, WEATHER_MODES, VR_STATIONS, COMPARE_PAIRS  } = __mods['config'];
 function createUI(callbacks = {}) {
   const host = document.querySelector('#ui-root');
   if (!host) throw new Error('createUI requires #ui-root');
   host.innerHTML = `
     <div class="loading-screen" id="loading-screen"><div class="loading-mark">VINSON</div><div class="loading-track"><i id="loading-bar"></i></div><span id="loading-copy">Đang tải khuôn viên…</span></div>
     <div class="vignette-overlay" aria-hidden="true"></div>
-    <header class="top-nav"><a class="brand" href="#" aria-label="Vinson Sports Club"><b>V</b><span><strong>VINSON</strong><small>SPORTS CLUB</small></span></a><button type="button" id="btn-presets" class="glass-button" popovertarget="view-presets-popover">🌐 <span id="preset-label">Toàn cảnh Club</span> <span class="caret">⌄</span></button></header>
+    <header class="top-nav"><a class="brand" href="#" aria-label="Vinson Sports Club"><b>V</b><span><strong>VINSON</strong><small>SPORTS CLUB</small></span></a>
+      <nav class="mode-switch" aria-label="Chế độ xem"><button type="button" data-appmode="vr" class="active">🌐 VR 360°</button><button type="button" data-appmode="3d">🏗️ 3D Dollhouse</button><button type="button" id="btn-open-compare">⚖️ So Sánh</button></nav>
+      <button type="button" id="btn-presets" class="glass-button" popovertarget="view-presets-popover">🎥 <span id="preset-label">Toàn cảnh Club</span> <span class="caret">⌄</span></button>
+      <div class="vr-top-actions"><button type="button" id="btn-vr-autopan" class="glass-button">⟳ Tự xoay</button><button type="button" id="btn-vr-split" class="glass-button" hidden>☯ Ngày / Đêm</button><button type="button" id="btn-radar-toggle" class="glass-button" aria-expanded="true">⌖ Radar</button></div>
+    </header>
     <div id="view-presets-popover" popover="auto" class="glass-popover"><div class="popover-heading">GÓC NHÌN KHUÔN VIÊN</div>${CAMERA_PRESETS.map((p,i)=>`<button type="button" class="preset-option ${i===0?'active':''}" data-preset="${p.id}"><span>${p.icon}</span>${p.label}</button>`).join('')}</div>
-    <aside class="control-dock glass-panel" aria-label="Điều khiển khuôn viên">
-      <div class="dock-label">BẦU KHÔNG KHÍ</div><div class="weather-buttons">${Object.values(WEATHER_MODES).map((m,i)=>`<button type="button" class="weather-button ${i===0?'active':''}" data-weather="${m.id}" title="${m.label}">${['Ngày','Hoàng hôn','Đêm','Mưa'][i]}</button>`).join('')}</div>
+    <aside id="radar-minimap" class="glass-panel" aria-label="Bản đồ khuôn viên"><div class="radar-heading"><b>RADAR KHUÔN VIÊN</b><button type="button" data-radar-collapse aria-label="Thu gọn radar">−</button></div><div class="radar-map"><img src="./assets/minimap.webp" alt="Mặt bằng Vinson Sports Club"><svg viewBox="0 0 100 100" aria-hidden="true"><polygon id="radar-cone" points="50,50 42,30 58,30"></polygon></svg>${VR_STATIONS.map(s=>`<button type="button" class="radar-dot" data-station="${s.id}" aria-label="${s.shortName}" title="${s.shortName}" style="left:${s.minimap.u*100}%;top:${s.minimap.v*100}%"></button>`).join('')}</div></aside>
+    <div id="vr-thumb-bar" class="glass-panel"><button type="button" class="thumb-collapse" aria-label="Thu gọn danh sách">⌄</button><div class="thumb-track">${VR_STATIONS.map(s=>`<button type="button" class="vr-thumb" data-station="${s.id}"><img src="${s.thumbUrl}" alt=""><span class="thumb-badge">${s.badge}</span><strong>${s.shortName}</strong></button>`).join('')}</div></div>
+    <div id="vr-split-handle" hidden><span>Ban Đêm</span><button type="button" aria-label="Kéo để so sánh"><i></i></button><span>Ban Ngày</span></div>
+    <aside class="control-dock glass-panel" aria-label="Điều khiển khuôn viên"><div class="dock-label">BẦU KHÔNG KHÍ</div><div class="weather-buttons">${Object.values(WEATHER_MODES).map((m,i)=>`<button type="button" class="weather-button ${i===0?'active':''}" data-weather="${m.id}" title="${m.label}">${['Ngày','Hoàng hôn','Đêm','Mưa'][i]}</button>`).join('')}</div>
+      <div class="dock-label style-label">PHONG CÁCH</div><div class="style-pills"><button type="button" data-style="design" class="active">Thiết kế 10 sân</button><button type="button" data-style="reality">Thực tế Đồng Nai</button></div>
       <div class="dock-label awning-label">MÁI CHE</div><div class="segmented awning-buttons"><button type="button" data-canopy="0">Mái mở</button><button type="button" data-canopy="0.5">50%</button><button type="button" data-canopy="1" class="active">Đóng</button></div>
-      <div class="dock-actions"><button type="button" id="audio-toggle" class="dock-action" aria-pressed="false">♫ Âm thanh</button><button type="button" id="tour-toggle" class="dock-action" aria-pressed="false">↗ Auto-Tour</button><button type="button" id="zen-toggle" class="dock-action">◉ Zen</button></div>
-      <label class="volume-control">Âm lượng <input id="volume-range" type="range" min="0" max="1" step="0.01" value="0.24"></label>
-    </aside>
+      <div class="dock-actions"><button type="button" id="audio-toggle" class="dock-action" aria-pressed="false">♫ Âm thanh</button><button type="button" id="tour-toggle" class="dock-action" aria-pressed="false">↗ Auto-Tour</button><button type="button" id="zen-toggle" class="dock-action">◉ Zen</button></div><label class="volume-control">Âm lượng <input id="volume-range" type="range" min="0" max="1" step="0.01" value="0.24"></label></aside>
     <button type="button" id="zen-exit" class="glass-button zen-exit">Thoát Zen</button>
     <footer class="bottom-hud"><div class="scale-block"><span>10 m</span><i></i></div><div class="club-stats"><strong>VINSON SPORTS CLUB</strong><span>10 SÂN PICKLEBALL</span><span>CAFÉ · RESTAURANT</span></div><div class="hud-right"><div class="compass" aria-label="La bàn"><i id="compass-needle"></i><span>N</span></div><span class="fps-badge"><i></i><b id="fps-value">60</b> FPS</span></div></footer>
-    <dialog id="detail-dialog" popover="manual" aria-labelledby="card-title"><button class="detail-close" type="button" aria-label="Đóng">×</button><div class="detail-tag" id="detail-tag"></div><h2 id="card-title"></h2><p id="detail-desc"></p><dl class="detail-specs"><div><dt>Khu vực</dt><dd data-spec="zone"></dd></div><div><dt>Kích thước</dt><dd data-spec="dim"></dd></div><div><dt>Chiều cao</dt><dd data-spec="height"></dd></div><div><dt>Quy mô</dt><dd data-spec="area"></dd></div><div><dt>Vật liệu</dt><dd data-spec="materials"></dd></div></dl><button type="button" class="focus-button">Tập trung camera <span>↗</span></button></dialog>`;
-  const q = s => host.querySelector(s);
+    <dialog id="detail-dialog" popover="manual" aria-labelledby="card-title"><button class="detail-close" type="button" aria-label="Đóng">×</button><div class="detail-tag" id="detail-tag"></div><h2 id="card-title"></h2><p id="detail-desc"></p><dl class="detail-specs"><div><dt>Khu vực</dt><dd data-spec="zone"></dd></div><div><dt>Kích thước</dt><dd data-spec="dim"></dd></div><div><dt>Chiều cao</dt><dd data-spec="height"></dd></div><div><dt>Quy mô</dt><dd data-spec="area"></dd></div><div><dt>Vật liệu</dt><dd data-spec="materials"></dd></div></dl><div class="detail-actions"><button type="button" class="focus-button">Tập trung camera <span>↗</span></button><button type="button" id="detail-dive">🌐 Vào VR 360° khu này</button></div></dialog>
+    <dialog id="photo-dialog" closedby="any" aria-labelledby="photo-title"><form method="dialog"><button class="modal-close" aria-label="Đóng">×</button></form><img class="photo-image" alt=""><div class="detail-tag" id="photo-tag"></div><h2 id="photo-title"></h2><p id="photo-desc"></p></dialog>
+    <dialog id="compare-dialog" closedby="any" aria-labelledby="compare-title"><form method="dialog"><button class="modal-close" aria-label="Đóng">×</button></form><div class="detail-tag">VINSON · THIẾT KẾ & THỰC TẾ</div><h2 id="compare-title">So sánh không gian</h2><div class="compare-tabs">${COMPARE_PAIRS.map((p,i)=>`<button type="button" data-pair="${p.id}" class="${i===0?'active':''}">${p.title}</button>`).join('')}</div><div class="compare-slider"><img class="compare-before" alt=""><div class="compare-after-wrap"><img class="compare-after" alt=""></div><span class="compare-left-label"></span><span class="compare-right-label"></span><input type="range" min="0" max="100" value="50" aria-label="Tỷ lệ so sánh ảnh"></div></dialog>`;
+  const q=s=>host.querySelector(s), modeButtons=host.querySelectorAll('[data-appmode]');
+  host.classList.add('appmode-vr');
+  const selectStation=id=>{callbacks.onSelectStation?.(id);const station=VR_STATIONS.find(s=>s.id===id);if(station)api.updateStation(station);};
   q('.brand').addEventListener('click',e=>{e.preventDefault();callbacks.onSelectPreset?.('overview');});
   q('#view-presets-popover').addEventListener('click',e=>{const b=e.target.closest('[data-preset]');if(!b)return;host.querySelectorAll('.preset-option').forEach(x=>x.classList.toggle('active',x===b));callbacks.onSelectPreset?.(b.dataset.preset);q('#view-presets-popover').hidePopover?.();});
+  modeButtons.forEach(b=>b.addEventListener('click',()=>{api.setAppMode(b.dataset.appmode);callbacks.onAppModeChange?.(b.dataset.appmode);}));
+  q('#btn-open-compare').addEventListener('click',()=>api.openCompareModal());
+  q('#btn-vr-autopan').addEventListener('click',e=>{const on=e.currentTarget.classList.toggle('active');callbacks.onVRAutoPan?.(on);});
+  q('#btn-vr-split').addEventListener('click',()=>callbacks.onToggleSplit?.());
+  q('#btn-radar-toggle').addEventListener('click',e=>{const open=q('#radar-minimap').classList.toggle('collapsed')===false;e.currentTarget.setAttribute('aria-expanded',String(open));});
+  q('[data-radar-collapse]').addEventListener('click',()=>q('#radar-minimap').classList.toggle('collapsed'));
+  q('.thumb-collapse').addEventListener('click',()=>q('#vr-thumb-bar').classList.toggle('collapsed'));
+  host.querySelectorAll('[data-station]').forEach(b=>b.addEventListener('click',()=>selectStation(b.dataset.station)));
   host.querySelectorAll('[data-weather]').forEach(b=>b.addEventListener('click',()=>{host.querySelectorAll('[data-weather]').forEach(x=>x.classList.toggle('active',x===b));callbacks.onWeatherChange?.(b.dataset.weather);}));
   host.querySelectorAll('[data-canopy]').forEach(b=>b.addEventListener('click',()=>{host.querySelectorAll('[data-canopy]').forEach(x=>x.classList.toggle('active',x===b));callbacks.onCanopyChange?.(Number(b.dataset.canopy));}));
+  host.querySelectorAll('[data-style]').forEach(b=>b.addEventListener('click',()=>{host.querySelectorAll('[data-style]').forEach(x=>x.classList.toggle('active',x===b));callbacks.onStylePreset?.(b.dataset.style);}));
   q('#audio-toggle').addEventListener('click',e=>{const on=e.currentTarget.getAttribute('aria-pressed')!=='true';e.currentTarget.setAttribute('aria-pressed',String(on));e.currentTarget.classList.toggle('active',on);callbacks.onAudioToggle?.(on);});
   q('#tour-toggle').addEventListener('click',e=>{const on=e.currentTarget.getAttribute('aria-pressed')!=='true';e.currentTarget.setAttribute('aria-pressed',String(on));e.currentTarget.classList.toggle('active',on);callbacks.onAutoTourToggle?.(on);});
-  q('#zen-toggle').addEventListener('click',()=>api.setZen(true));q('#zen-exit').addEventListener('click',()=>api.setZen(false));
-  q('#volume-range').addEventListener('input',e=>callbacks.onVolumeChange?.(Number(e.target.value)));
-  const dialog=q('#detail-dialog');q('.detail-close').addEventListener('click',()=>api.closeDetail());q('.focus-button').addEventListener('click',()=>callbacks.onFocusZone?.(dialog.dataset.zone));
-  const api={setLoadingProgress(pct,text){q('#loading-bar').style.width=`${Math.max(0,Math.min(100,pct))}%`;if(text)q('#loading-copy').textContent=text;},hideLoading(){q('#loading-screen').classList.add('is-hidden');},updatePresetLabel(label,presetId){q('#preset-label').textContent=label;if(presetId)host.querySelectorAll('.preset-option').forEach(b=>b.classList.toggle('active',b.dataset.preset===presetId));},updateWeather(mode){host.querySelectorAll('[data-weather]').forEach(b=>b.classList.toggle('active',b.dataset.weather===mode));},updateCanopy(ratio){host.querySelectorAll('[data-canopy]').forEach(b=>b.classList.toggle('active',Number(b.dataset.canopy)===ratio));},openDetail(data){dialog.dataset.zone=data.id||'';q('#detail-tag').textContent=data.tag||'';q('#card-title').textContent=data.title||'';q('#detail-desc').textContent=data.desc||'';for(const key of ['zone','dim','height','area','materials'])q(`[data-spec="${key}"]`).textContent=data[key]||'';dialog.showPopover?.();},closeDetail(){dialog.hidePopover?.();dialog.close?.();},updateCompass(rad){q('#compass-needle').style.transform=`rotate(${rad}rad)`;},updateFPS(fps){q('#fps-value').textContent=Math.round(fps);},setAutoTour(on){const b=q('#tour-toggle');b.setAttribute('aria-pressed',String(!!on));b.classList.toggle('active',!!on);},setZen(on){host.classList.toggle('zen-mode',on);}};
+  q('#zen-toggle').addEventListener('click',()=>api.setZen(true));q('#zen-exit').addEventListener('click',()=>api.setZen(false));q('#volume-range').addEventListener('input',e=>callbacks.onVolumeChange?.(Number(e.target.value)));
+  const dialog=q('#detail-dialog');q('.detail-close').addEventListener('click',()=>api.closeDetail());q('.focus-button').addEventListener('click',()=>callbacks.onFocusZone?.(dialog.dataset.zone));q('#detail-dive').addEventListener('click',()=>callbacks.onDiveStation?.(dialog.dataset.vrStation));
+  const photo=q('#photo-dialog'), compare=q('#compare-dialog'), slider=q('.compare-slider input');
+  q('.radar-map').addEventListener('click',e=>{if(e.target.classList.contains('radar-dot'))return;});
+  q('.compare-tabs').addEventListener('click',e=>{const b=e.target.closest('[data-pair]');if(b)api.openCompareModal(b.dataset.pair);});
+  slider.addEventListener('input',()=>q('.compare-after-wrap').style.clipPath=`inset(0 0 0 ${Number(slider.value)}%)`);
+  if (!('closedBy' in HTMLDialogElement.prototype)) {
+    const outside = (e, d) => { const r = d.getBoundingClientRect(); return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom; };
+    for (const d of [photo, compare]) {
+      let downOut = false;
+      d.addEventListener('pointerdown', (e) => { downOut = outside(e, d); });
+      d.addEventListener('pointerup', (e) => { if (downOut && outside(e, d)) d.close(); });
+    }
+  }
+  q('#vr-split-handle button').addEventListener('pointerdown',e=>{e.currentTarget.setPointerCapture(e.pointerId);const move=ev=>{const ratio=Math.max(.1,Math.min(.9,ev.clientX/innerWidth));q('#vr-split-handle').style.left=`${ratio*100}%`;callbacks.onSplitRatio?.(ratio);};move(e);e.currentTarget.onpointermove=move;e.currentTarget.onpointerup=()=>{e.currentTarget.onpointermove=null;};});
+  const api={setLoadingProgress(pct,text){q('#loading-bar').style.width=`${Math.max(0,Math.min(100,pct))}%`;if(text)q('#loading-copy').textContent=text;},hideLoading(){q('#loading-screen').classList.add('is-hidden');},updatePresetLabel(label,presetId){q('#preset-label').textContent=label;if(presetId)host.querySelectorAll('.preset-option').forEach(b=>b.classList.toggle('active',b.dataset.preset===presetId));},updateWeather(mode){host.querySelectorAll('[data-weather]').forEach(b=>b.classList.toggle('active',b.dataset.weather===mode));},updateCanopy(ratio){host.querySelectorAll('[data-canopy]').forEach(b=>b.classList.toggle('active',Number(b.dataset.canopy)===ratio));},openDetail(data){dialog.dataset.zone=data.id||'';dialog.dataset.vrStation=data.vrStation||data.stationId||'';q('#detail-tag').textContent=data.tag||'';q('#card-title').textContent=data.title||'';q('#detail-desc').textContent=data.desc||'';for(const key of ['zone','dim','height','area','materials'])q(`[data-spec="${key}"]`).textContent=data[key]||'';dialog.showPopover?.();},closeDetail(){dialog.hidePopover?.();dialog.close?.();},updateCompass(rad){q('#compass-needle').style.transform=`rotate(${rad}rad)`;},updateFPS(fps){q('#fps-value').textContent=Math.round(fps);},setAutoTour(on){const b=q('#tour-toggle');b.setAttribute('aria-pressed',String(!!on));b.classList.toggle('active',!!on);},setZen(on){host.classList.toggle('zen-mode',on);},setAppMode(mode){host.dataset.appmode=mode;host.classList.toggle('appmode-vr',mode==='vr');host.classList.toggle('appmode-3d',mode==='3d');modeButtons.forEach(b=>b.classList.toggle('active',b.dataset.appmode===mode));},updateStation(station){if(!station)return;host.dataset.station=station.id;host.querySelectorAll('.radar-dot,.vr-thumb').forEach(b=>b.classList.toggle('active',b.dataset.station===station.id));q('#btn-vr-split').hidden=!station.comparePanoUrl;},updateMinimap(stationId,yawRad=0,worldPos){const s=VR_STATIONS.find(x=>x.id===stationId);if(!s)return;const cone=q('#radar-cone'),x=s.minimap.u*100,y=s.minimap.v*100,r=10,angle=-yawRad;cone.setAttribute('points',`${x},${y} ${x+Math.sin(angle-.45)*r},${y-Math.cos(angle-.45)*r} ${x+Math.sin(angle+.45)*r},${y-Math.cos(angle+.45)*r}`);host.dataset.worldPos=worldPos?worldPos.join(','):'';},openPhotoModal(info={}){q('.photo-image').src=info.photoUrl||info.src||'';q('.photo-image').alt=info.title||'Ảnh tham khảo';q('#photo-tag').textContent=info.tag||'';q('#photo-title').textContent=info.title||'';q('#photo-desc').textContent=info.desc||'';if(!('closedBy'in HTMLDialogElement.prototype))photo.setAttribute('closedby','any');photo.showModal();},openCompareModal(pairId){const pair=COMPARE_PAIRS.find(p=>p.id===pairId)||COMPARE_PAIRS[0];q('.compare-tabs').querySelectorAll('[data-pair]').forEach(b=>b.classList.toggle('active',b.dataset.pair===pair.id));q('#compare-title').textContent=pair.title;q('.compare-before').src=pair.leftUrl;q('.compare-after').src=pair.rightUrl;q('.compare-left-label').textContent=pair.leftLabel;q('.compare-right-label').textContent=pair.rightLabel;slider.value='50';q('.compare-after-wrap').style.clipPath='inset(0 0 0 50%)';if(!('closedBy'in HTMLDialogElement.prototype))compare.setAttribute('closedby','any');compare.showModal();},updateSplitUI(active,hasCompare,compareLabel='Ban Ngày'){q('#btn-vr-split').hidden=!hasCompare;q('#btn-vr-split').classList.toggle('active',!!active);q('#vr-split-handle').hidden=!active;q('#vr-split-handle').querySelectorAll('span')[1].textContent=compareLabel||'Ban Ngày';}};
   return api;
 }
 
@@ -1259,17 +1828,26 @@ return { createUI };
 
 // === main.js ===
 __mods['main'] = (() => {
-const {  ZONES, CAMERA_PRESETS  } = __mods['config'];
+const {  ZONES, CAMERA_PRESETS, VR_STATIONS  } = __mods['config'];
 const {  buildCourts  } = __mods['courts'];
 const {  buildArchitecture  } = __mods['architecture'];
 const {  buildEnvironment  } = __mods['environment'];
 const {  buildLivingWorld  } = __mods['livingWorld'];
 const {  createAtmosphere  } = __mods['atmosphere'];
+const {  createVRTour  } = __mods['vrTour'];
 const {  createUI  } = __mods['ui'];
 
-const container = document.getElementById('canvas-container');
+const ZONE_TO_STATION = {
+  vip_arena: 'pano-vip-arena',
+  middle_courts: 'pano-middle-courts',
+  lower_courts: 'pano-courts-night',
+  clubhouse: 'pano-vip-arena',
+  cafe_frontage: 'pano-entrance',
+  restaurant_zone: 'pano-restaurant',
+  restroom_block: 'pano-restroom',
+};
 
-// Renderer setup
+const container = document.getElementById('canvas-container');
 const isMobile = /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent) || window.innerWidth < 768;
 const maxPixelRatio = isMobile ? 1.5 : Math.min(window.devicePixelRatio || 1, 2);
 
@@ -1285,7 +1863,7 @@ renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 1.08;
 container.appendChild(renderer.domElement);
 
-// Scene & Camera
+// 3D Dollhouse Scene & Camera
 const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(46, window.innerWidth / window.innerHeight, 0.4, 420);
 const initialPreset = CAMERA_PRESETS[0];
@@ -1300,9 +1878,10 @@ controls.maxDistance = 145;
 controls.maxPolarAngle = Math.PI * 0.485;
 controls.minPolarAngle = 0.12;
 controls.panSpeed = 0.85;
+controls.enabled = false; // Default landing mode is VR 360°
 controls.update();
 
-// Interactive registry for raycasting
+// Interactive registry for 3D raycasting
 const interactiveRoots = [];
 const meshToZone = new Map();
 
@@ -1310,13 +1889,11 @@ function registerInteractive(object3d, zoneId) {
   if (!object3d || !ZONES[zoneId]) return;
   interactiveRoots.push(object3d);
   object3d.traverse((child) => {
-    if (child.isMesh) {
-      meshToZone.set(child, zoneId);
-    }
+    if (child.isMesh) meshToZone.set(child, zoneId);
   });
 }
 
-// Camera fly-to tween state
+// Camera fly-to state
 const camAnim = {
   active: false,
   elapsed: 0,
@@ -1325,9 +1902,10 @@ const camAnim = {
   endPos: new THREE.Vector3(),
   startTarget: new THREE.Vector3(),
   endTarget: new THREE.Vector3(),
+  onDone: null,
 };
 
-function flyTo(posArr, targetArr, duration = 1.15) {
+function flyTo(posArr, targetArr, duration = 1.15, onDone = null) {
   camAnim.active = true;
   camAnim.elapsed = 0;
   camAnim.duration = duration;
@@ -1335,22 +1913,105 @@ function flyTo(posArr, targetArr, duration = 1.15) {
   camAnim.startTarget.copy(controls.target);
   camAnim.endPos.set(posArr[0], posArr[1], posArr[2]);
   camAnim.endTarget.set(targetArr[0], targetArr[1], targetArr[2]);
+  camAnim.onDone = onDone;
 }
 
+let appMode = 'vr'; // 'vr' | '3d'
 let autoTourEnabled = false;
 let currentWeatherMode = 'day';
-let currentCanopyRatio = 0.5;
+let currentCanopyRatio = 0.65;
+let vrSplitActive = false;
+let vrSplitRatio = 0.5;
 let courtsApi = null;
 let archApi = null;
 let envApi = null;
 let livingApi = null;
 let atmosphereApi = null;
+let vrTour = null;
 
-// UI setup first so loading screen updates smoothly
+function switchAppMode(nextMode, focusZoneId = null) {
+  if (nextMode !== 'vr' && nextMode !== '3d') return;
+  appMode = nextMode;
+  ui.setAppMode(nextMode);
+  if (nextMode === 'vr') {
+    controls.enabled = false;
+    autoTourEnabled = false;
+    ui.setAutoTour(false);
+    ui.closeDetail();
+    vrTour?.setActive(true);
+    const cur = vrTour?.getCurrentStation();
+    if (cur) {
+      ui.updateStation(cur);
+      ui.updateSplitUI(vrSplitActive && !!cur.comparePanoUrl, !!cur.comparePanoUrl, cur.compareLabel);
+    }
+  } else {
+    vrTour?.setActive(false);
+    controls.enabled = true;
+    const zId = focusZoneId || vrTour?.getCurrentStation()?.zoneId;
+    if (zId && ZONES[zId]?.focusCam) {
+      flyTo(ZONES[zId].focusCam.pos, ZONES[zId].focusCam.target, 1.0);
+    }
+  }
+}
+
+function diveToStation(stationId) {
+  const station = VR_STATIONS.find((s) => s.id === stationId) || VR_STATIONS[0];
+  ui.closeDetail();
+  if (appMode === '3d') {
+    const wp = station.worldPos;
+    flyTo([wp[0] + 3.5, 4.2, wp[2] + 6.5], [wp[0], 1.65, wp[2]], 0.65, () => {
+      switchAppMode('vr');
+      vrTour.loadStation(station.id, false);
+    });
+  } else {
+    vrTour.loadStation(station.id, true);
+  }
+}
+
 const ui = createUI({
+  onAppModeChange(mode) {
+    switchAppMode(mode);
+  },
+  onSelectStation(stationId) {
+    if (appMode !== 'vr') {
+      diveToStation(stationId);
+    } else {
+      vrSplitActive = false;
+      vrTour?.setSplitCompare(false, vrSplitRatio);
+      vrTour?.loadStation(stationId, true);
+    }
+  },
+  onVRAutoPan(on) {
+    vrTour?.setAutoPan(on);
+  },
+  onToggleSplit() {
+    const cur = vrTour?.getCurrentStation();
+    if (!cur?.comparePanoUrl) return;
+    vrSplitActive = !vrSplitActive;
+    vrTour?.setSplitCompare(vrSplitActive, vrSplitRatio);
+    ui.updateSplitUI(vrSplitActive, true, cur.compareLabel);
+  },
+  onSplitRatio(ratio) {
+    vrSplitRatio = ratio;
+    if (vrSplitActive) vrTour?.setSplitCompare(true, vrSplitRatio);
+  },
+  onStylePreset(preset) {
+    courtsApi?.setStylePreset(preset);
+    if (preset === 'reality') {
+      currentCanopyRatio = 0.65;
+      ui.updateCanopy(0.5);
+    } else {
+      currentCanopyRatio = 0.25;
+      ui.updateCanopy(0);
+    }
+  },
+  onDiveStation(stationId) {
+    diveToStation(stationId || 'pano-courts-night');
+  },
   onSelectPreset(presetId) {
     const preset = CAMERA_PRESETS.find((p) => p.id === presetId);
     if (!preset) return;
+    if (appMode !== '3d') switchAppMode('3d');
     autoTourEnabled = false;
     ui.setAutoTour(false);
     flyTo(preset.pos, preset.target);
@@ -1394,20 +2055,45 @@ const ui = createUI({
   },
 });
 
-// Build scene progressively
-ui.setLoadingProgress(18, 'Đang dựng 10 sân Pickleball & giàn mái bạt xếp...');
+// Build VR 720° Tour Engine
+ui.setLoadingProgress(15, 'Đang khởi tạo VR 720° Panorama Engine...');
+vrTour = createVRTour(renderer, container, {
+  onStationChange(station) {
+    ui.updateStation(station);
+    vrSplitActive = false;
+    ui.updateSplitUI(false, !!station.comparePanoUrl, station.compareLabel);
+    ui.updateMinimap(station.id, station.initialYaw || 0, station.worldPos);
+  },
+  onYawChange(yawRad) {
+    const cur = vrTour?.getCurrentStation();
+    if (cur) {
+      ui.updateMinimap(cur.id, yawRad, cur.worldPos);
+      ui.updateCompass(yawRad);
+    }
+  },
+  onOpenPhoto(infoHotspot) {
+    ui.openPhotoModal(infoHotspot);
+  },
+  onCompareStateChange(active) {
+    const cur = vrTour?.getCurrentStation();
+    ui.updateSplitUI(active, !!cur?.comparePanoUrl, cur?.compareLabel);
+  },
+});
+
+// Build 3D Dollhouse Subsystems
+ui.setLoadingProgress(32, 'Đang dựng 10 sân Pickleball, vật liệu thật & ghim 360°...');
 courtsApi = buildCourts(scene, registerInteractive);
 
-ui.setLoadingProgress(44, 'Đang dựng Clubhouse 2 tầng, Café Vòm & Office Restaurant...');
+ui.setLoadingProgress(54, 'Đang dựng Clubhouse 2 tầng, Café Vòm & Office Restaurant...');
 archApi = buildArchitecture(scene, registerInteractive);
 
-ui.setLoadingProgress(66, 'Đang hoàn thiện vỉa hè, hàng cọ hoàng gia & phố xung quanh...');
+ui.setLoadingProgress(72, 'Đang hoàn thiện vỉa hè, hàng cọ hoàng gia & phố xung quanh...');
 envApi = buildEnvironment(scene);
 
-ui.setLoadingProgress(82, 'Đang đưa vận động viên, khách tham quan & xe cộ vào sân...');
+ui.setLoadingProgress(86, 'Đang đưa vận động viên, khách tham quan & xe cộ vào sân...');
 livingApi = buildLivingWorld(scene);
 
-ui.setLoadingProgress(94, 'Đang cân chỉnh ánh sáng động, thời tiết & âm thanh...');
+ui.setLoadingProgress(95, 'Đang cân chỉnh ánh sáng PMREM, thời tiết & âm thanh...');
 atmosphereApi = createAtmosphere(scene, renderer, {
   onNightIntensity(v) {
     courtsApi?.setNightIntensity(v);
@@ -1419,9 +2105,9 @@ atmosphereApi = createAtmosphere(scene, renderer, {
 });
 
 atmosphereApi.setMode('day');
-courtsApi.setCanopyRatio(currentCanopyRatio);
+courtsApi.setStylePreset('reality');
 ui.updateWeather('day');
-ui.updateCanopy(currentCanopyRatio);
+ui.updateCanopy(0.5);
 ui.updatePresetLabel(initialPreset.label, initialPreset.id);
 
 // Refresh interactive mesh map after all builds complete
@@ -1440,44 +2126,69 @@ interactiveRoots.forEach((rootObj) => {
   }
 });
 
-ui.setLoadingProgress(100, 'Hoàn tất! Chào mừng đến với Vinson Sports Club.');
-setTimeout(() => ui.hideLoading(), 360);
+// Activate VR landing station (Courts 1–5 Night Reality, with Ngày/Đêm Split Ready)
+switchAppMode('vr');
+vrTour.loadStation('pano-courts-night', false).then(() => {
+  ui.setLoadingProgress(100, 'Sẵn sàng! Kéo để xoay 360° hoặc bấm 3D Dollhouse.');
+  setTimeout(() => ui.hideLoading(), 280);
+});
 
-// Raycasting (distinguish click vs orbit drag)
+// 3D Raycasting (checks 360° VR pins first, then zones)
 const raycaster = new THREE.Raycaster();
 const pointer = new THREE.Vector2();
+const vrPins = courtsApi?.vrPins || [];
 let downX = 0;
 let downY = 0;
 
 renderer.domElement.addEventListener('pointerdown', (e) => {
   downX = e.clientX;
   downY = e.clientY;
-  if (camAnim.active) camAnim.active = false;
+  if (appMode === '3d' && camAnim.active) camAnim.active = false;
 });
 
 renderer.domElement.addEventListener('pointermove', (e) => {
+  if (appMode !== '3d') {
+    renderer.domElement.style.cursor = 'grab';
+    return;
+  }
   const rect = renderer.domElement.getBoundingClientRect();
   pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
   pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
   raycaster.setFromCamera(pointer, camera);
+  const pinHits = vrPins.length ? raycaster.intersectObjects(vrPins, true) : [];
+  if (pinHits.length > 0) {
+    renderer.domElement.style.cursor = 'pointer';
+    return;
+  }
   const hits = raycaster.intersectObjects(interactiveRoots, true);
   renderer.domElement.style.cursor = hits.length > 0 && meshToZone.has(hits[0].object) ? 'pointer' : 'grab';
 });
 
 renderer.domElement.addEventListener('pointerup', (e) => {
-  const dx = e.clientX - downX;
-  const dy = e.clientY - downY;
-  if (Math.hypot(dx, dy) > 6) return;
+  if (appMode !== '3d') return;
+  if (Math.hypot(e.clientX - downX, e.clientY - downY) > 6) return;
 
   const rect = renderer.domElement.getBoundingClientRect();
   pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
   pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
   raycaster.setFromCamera(pointer, camera);
+
+  // Priority 1: 360° VR dive-in pins
+  const pinHits = vrPins.length ? raycaster.intersectObjects(vrPins, true) : [];
+  if (pinHits.length > 0) {
+    const sid = pinHits[0].object.userData?.vrStationId;
+    if (sid) {
+      diveToStation(sid);
+      return;
+    }
+  }
+
+  // Priority 2: Building / court zone info card
   const hits = raycaster.intersectObjects(interactiveRoots, true);
   for (const hit of hits) {
     const zoneId = meshToZone.get(hit.object);
     if (zoneId && ZONES[zoneId]) {
-      ui.openDetail(ZONES[zoneId]);
+      ui.openDetail({ ...ZONES[zoneId], vrStation: ZONE_TO_STATION[zoneId] || 'pano-courts-night' });
       return;
     }
   }
@@ -1490,6 +2201,7 @@ window.addEventListener('keydown', (e) => {
   const num = Number(e.key);
   if (num >= 1 && num <= CAMERA_PRESETS.length) {
     const preset = CAMERA_PRESETS[num - 1];
+    if (appMode !== '3d') switchAppMode('3d');
     autoTourEnabled = false;
     ui.setAutoTour(false);
     flyTo(preset.pos, preset.target);
@@ -1499,6 +2211,8 @@ window.addEventListener('keydown', (e) => {
       atmosphereApi?.setMode('night');
       ui.updateWeather('night');
     }
+  } else if (e.key === 'v' || e.key === 'V') {
+    switchAppMode(appMode === 'vr' ? '3d' : 'vr');
   } else if (e.key === 'r' || e.key === 'R') {
     const next = currentCanopyRatio < 0.25 ? 0.5 : currentCanopyRatio < 0.85 ? 1.0 : 0.0;
     currentCanopyRatio = next;
@@ -1513,7 +2227,7 @@ window.addEventListener('keydown', (e) => {
   } else if (e.key === 'h' || e.key === 'H') {
     zenState = !zenState;
     ui.setZen(zenState);
-  } else if (e.code === 'Space') {
+  } else if (e.code === 'Space' && appMode === '3d') {
     e.preventDefault();
     autoTourEnabled = !autoTourEnabled;
     ui.setAutoTour(autoTourEnabled);
@@ -1522,15 +2236,18 @@ window.addEventListener('keydown', (e) => {
 
 // Resize handler
 window.addEventListener('resize', () => {
-  camera.aspect = window.innerWidth / window.innerHeight;
+  const w = window.innerWidth;
+  const h = window.innerHeight;
+  camera.aspect = w / h;
   camera.updateProjectionMatrix();
-  renderer.setSize(window.innerWidth, window.innerHeight);
+  vrTour?.resize(w, h);
+  renderer.setSize(w, h);
 });
 
 // Adaptive Quality + FPS meter
 let fpsFrames = 0;
 let fpsAccum = 0;
-let qualityTier = isMobile ? 1 : 2; // 2=high, 1=balanced, 0=perf
+let qualityTier = isMobile ? 1 : 2;
 let lowFpsStreak = 0;
 
 function applyQuality(tier) {
@@ -1557,36 +2274,55 @@ function animate() {
   const dt = Math.min(clock.getDelta(), 0.05);
   elapsedTotal += dt;
 
-  // Camera fly-to easing (cubic in-out)
-  if (camAnim.active) {
-    camAnim.elapsed += dt;
-    const t = Math.min(camAnim.elapsed / camAnim.duration, 1);
-    const ease = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
-    camera.position.lerpVectors(camAnim.startPos, camAnim.endPos, ease);
-    controls.target.lerpVectors(camAnim.startTarget, camAnim.endTarget, ease);
-    if (t >= 1) camAnim.active = false;
-  } else if (autoTourEnabled) {
-    const angle = elapsedTotal * 0.14;
-    const radius = 58;
-    camera.position.x = Math.cos(angle) * radius;
-    camera.position.z = Math.sin(angle) * radius;
-    camera.position.y = 26 + Math.sin(elapsedTotal * 0.25) * 6;
-    controls.target.set(0, 1.5, 0);
+  if (appMode === 'vr') {
+    vrTour.update(dt);
+    vrTour.render();
+  } else {
+    if (camAnim.active) {
+      camAnim.elapsed += dt;
+      const t = Math.min(camAnim.elapsed / camAnim.duration, 1);
+      const ease = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+      camera.position.lerpVectors(camAnim.startPos, camAnim.endPos, ease);
+      controls.target.lerpVectors(camAnim.startTarget, camAnim.endTarget, ease);
+      if (t >= 1) {
+        camAnim.active = false;
+        const done = camAnim.onDone;
+        camAnim.onDone = null;
+        if (done) done();
+      }
+    } else if (autoTourEnabled) {
+      const angle = elapsedTotal * 0.14;
+      const radius = 58;
+      camera.position.x = Math.cos(angle) * radius;
+      camera.position.z = Math.sin(angle) * radius;
+      camera.position.y = 26 + Math.sin(elapsedTotal * 0.25) * 6;
+      controls.target.set(0, 1.5, 0);
+    }
+
+    controls.update();
+
+    // Billboard 360° VR pins gently toward camera
+    for (let i = 0; i < vrPins.length; i++) {
+      const pin = vrPins[i];
+      const badge = pin.children[2];
+      if (badge) {
+        badge.position.y = 0.13 + Math.sin(elapsedTotal * 2.4 + i) * 0.09;
+        badge.lookAt(camera.position);
+      }
+    }
+
+    envApi?.update(elapsedTotal);
+    livingApi?.update(dt, elapsedTotal, currentWeatherMode);
+    atmosphereApi?.update(dt, elapsedTotal);
+
+    camera.getWorldDirection(_dirVec);
+    const az = Math.atan2(_dirVec.x, -_dirVec.z);
+    ui.updateCompass(az);
+
+    renderer.setScissorTest(false);
+    renderer.setViewport(0, 0, window.innerWidth, window.innerHeight);
+    renderer.render(scene, camera);
   }
-
-  controls.update();
-
-  // Update dynamic subsystems
-  envApi?.update(elapsedTotal);
-  livingApi?.update(dt, elapsedTotal, currentWeatherMode);
-  atmosphereApi?.update(dt, elapsedTotal);
-
-  // Sync compass azimuth
-  camera.getWorldDirection(_dirVec);
-  const az = Math.atan2(_dirVec.x, -_dirVec.z);
-  ui.updateCompass(az);
-
-  renderer.render(scene, camera);
 
   // FPS & Adaptive Quality check
   fpsFrames += 1;

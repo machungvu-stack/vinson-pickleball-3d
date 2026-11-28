@@ -8,6 +8,28 @@ export function createAtmosphere(scene, renderer, hooks = {}) {
     night: { zenith:0x071126,horizon:0x34455b,fog:0x202b3c,density:0.0034,hemi:0x8195bd,ground:0x202631,sun:0xc9d7ff,pos:[-20,30,-30],night:1,rain:0 },
     rain: { zenith:0x343d4b,horizon:0x727d87,fog:0x6c7680,density:0.009,hemi:0xaeb8c1,ground:0x34383b,sun:0x9eacbd,pos:[-20,28,16],night:.18,rain:1 },
   };
+  const pmrem = renderer ? new THREE.PMREMGenerator(renderer) : null;
+  const pmremUniforms = { sky: { value: new THREE.Color() }, ground: { value: new THREE.Color() }, horizon: { value: new THREE.Color() } };
+  const pmremScene = new THREE.Scene();
+  pmremScene.add(new THREE.Mesh(new THREE.SphereGeometry(10, 32, 16), new THREE.ShaderMaterial({
+    side: THREE.BackSide, uniforms: pmremUniforms,
+    vertexShader: 'varying vec3 vDir; void main(){ vDir=normalize(position); gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0); }',
+    fragmentShader: 'uniform vec3 sky; uniform vec3 ground; uniform vec3 horizon; varying vec3 vDir; void main(){ float h=normalize(vDir).y; float t=smoothstep(-0.18,0.72,h); vec3 c=mix(ground,horizon,smoothstep(-0.28,0.08,h)); c=mix(c,sky,t); gl_FragColor=vec4(c,1.0); }',
+  })));
+  let environmentTarget = null;
+  function updateEnvironment(modeName) {
+    if (!pmrem) return;
+    const colors = modes[modeName];
+    pmremUniforms.sky.value.set(colors.zenith);
+    pmremUniforms.horizon.value.set(colors.horizon);
+    pmremUniforms.ground.value.set(colors.ground);
+    const nextTarget = pmrem.fromScene(pmremScene, 0.04);
+    const previousTarget = environmentTarget;
+    environmentTarget = nextTarget;
+    scene.environment = nextTarget.texture;
+    previousTarget?.dispose();
+  }
+  updateEnvironment('day');
   const uniforms={uZenith:{value:new THREE.Color()},uHorizon:{value:new THREE.Color()},uSun:{value:new THREE.Vector3(.3,.8,.1)}};
   const sky=new THREE.Mesh(new THREE.SphereGeometry(250,32,16),new THREE.ShaderMaterial({ side:THREE.BackSide,depthWrite:false,uniforms,vertexShader:'varying vec3 vWorld; void main(){ vec4 w=modelMatrix*vec4(position,1.0); vWorld=w.xyz; gl_Position=projectionMatrix*viewMatrix*w; }',fragmentShader:'uniform vec3 uZenith; uniform vec3 uHorizon; uniform vec3 uSun; varying vec3 vWorld; void main(){ float h=normalize(vWorld).y; float g=smoothstep(-0.12,0.82,h); vec3 c=mix(uHorizon,uZenith,g); float glow=pow(max(dot(normalize(vWorld),normalize(uSun)),0.0),48.0); c+=vec3(1.0,0.63,0.32)*glow*0.28; gl_FragColor=vec4(c,1.0); }'})); scene.add(sky);
   const hemi=new THREE.HemisphereLight(0xffffff,0x59604d,1.1);scene.add(hemi);
@@ -15,7 +37,7 @@ export function createAtmosphere(scene, renderer, hooks = {}) {
   const count=1200, positions=new Float32Array(count*3), velocities=new Float32Array(count);const rainGeo=new THREE.BufferGeometry();rainGeo.setAttribute('position',new THREE.BufferAttribute(positions,3));const rain=new THREE.Points(rainGeo,new THREE.PointsMaterial({color:0xd5eaff,size:.095,transparent:true,opacity:.65,depthWrite:false}));rain.visible=false;scene.add(rain);
   let mode='day', target=modes.day, enabled=false,musicEnabled=true,volume=.24,ctx=null,master=null, rainNoise=null,noiseGain=null, lightning=0, chordTimer=0, birdTimer=0, popTimer=0;
   const color=new THREE.Color();
-  function setMode(next){if(modes[next]){mode=next;target=modes[next];rain.visible=next==='rain';}}
+  function setMode(next){if(modes[next]){mode=next;target=modes[next];rain.visible=next==='rain';updateEnvironment(next);}}
   function audioInit(){if(ctx)return;const AC=globalThis.AudioContext||globalThis.webkitAudioContext;if(!AC)return;ctx=new AC();master=ctx.createGain();master.gain.value=volume;master.connect(ctx.destination);const filter=ctx.createBiquadFilter();filter.type='lowpass';filter.frequency.value=520;const osc1=ctx.createOscillator(),osc2=ctx.createOscillator(),g=ctx.createGain();osc1.type='sine';osc2.type='triangle';osc1.frequency.value=110;osc2.frequency.value=164.81;g.gain.value=0;osc1.connect(g);osc2.connect(g);g.connect(filter);filter.connect(master);osc1.start();osc2.start();
     const buffer=ctx.createBuffer(1,ctx.sampleRate*2,ctx.sampleRate),data=buffer.getChannelData(0);for(let i=0;i<data.length;i++)data[i]=Math.random()*2-1;rainNoise=ctx.createBufferSource();rainNoise.buffer=buffer;rainNoise.loop=true;const nf=ctx.createBiquadFilter();nf.type='lowpass';nf.frequency.value=900;noiseGain=ctx.createGain();noiseGain.gain.value=0;rainNoise.connect(nf);nf.connect(noiseGain);noiseGain.connect(master);rainNoise.start();
     ctx._pad=g;ctx._filter=filter;ctx._osc=[osc1,osc2];ctx._chords=[[110,164.81,220],[130.81,164.81,196],[98,146.83,196],[116.54,174.61,233.08]];

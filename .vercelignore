@@ -6,3 +6,4 @@ Sân/
 *.jpg
 *.jpeg
 *.png
+!assets/**/*.webp

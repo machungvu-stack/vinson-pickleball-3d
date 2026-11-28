@@ -293,6 +293,7 @@ export function createVinsonLogoTexture({
   return tex;
 }
 
+
 export function createCourtStencilTexture(text = 'VINSON') {
   const key = `stencil:${text}`;
   if (_texCache.has(key)) return _texCache.get(key);
@@ -310,6 +311,7 @@ export function createCourtStencilTexture(text = 'VINSON') {
   _texCache.set(key, tex);
   return tex;
 }
+
 
 export function createNumberSignTexture(num, isVIP = false) {
   const key = `num:${num}:${isVIP}`;
@@ -331,6 +333,7 @@ export function createNumberSignTexture(num, isVIP = false) {
   _texCache.set(key, tex);
   return tex;
 }
+
 
 export function createSidewalkTileTexture() {
   const key = 'sidewalk';
@@ -358,6 +361,7 @@ export function createSidewalkTileTexture() {
   return tex;
 }
 
+
 export function createRoadTexture() {
   const key = 'road';
   if (_texCache.has(key)) return _texCache.get(key);
@@ -381,6 +385,7 @@ export function createRoadTexture() {
   _texCache.set(key, tex);
   return tex;
 }
+
 
 export function createFoliageWallTexture() {
   const key = 'foliage';
@@ -407,6 +412,7 @@ export function createFoliageWallTexture() {
   return tex;
 }
 
+
 export function createCorrugatedTexture(baseHex = '#343a42') {
   const key = `corr:${baseHex}`;
   if (_texCache.has(key)) return _texCache.get(key);
@@ -427,3 +433,336 @@ export function createCorrugatedTexture(baseHex = '#343a42') {
   _texCache.set(key, tex);
   return tex;
 }
+
+const _sharedLoader = new THREE.TextureLoader();
+
+export function loadRealTexture(url, repeatX = 1, repeatY = 1, fallbackFn = null) {
+  const key = `real:${url}:${repeatX}:${repeatY}`;
+  if (_texCache.has(key)) return _texCache.get(key);
+  const tex = _sharedLoader.load(
+    url,
+    (loaded) => {
+      loaded.colorSpace = THREE.SRGBColorSpace;
+      loaded.wrapS = THREE.RepeatWrapping;
+      loaded.wrapT = THREE.RepeatWrapping;
+      loaded.repeat.set(repeatX, repeatY);
+      loaded.needsUpdate = true;
+    },
+    undefined,
+    () => {
+      if (fallbackFn) return fallbackFn();
+    },
+  );
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.wrapS = THREE.RepeatWrapping;
+  tex.wrapT = THREE.RepeatWrapping;
+  tex.repeat.set(repeatX, repeatY);
+  _texCache.set(key, tex);
+  return tex;
+}
+
+export const VR_STATIONS = [
+  {
+    id: 'pano-courts-night',
+    name: 'Sảnh Sân Chính 1–5 (Đêm Thực Tế)',
+    shortName: 'Sân 1–5 (Đêm)',
+    badge: 'Thực tế Đêm',
+    panoUrl: './assets/panos/pano-courts-night.webp',
+    thumbUrl: './assets/panos/thumbs/pano-courts-night.webp',
+    comparePanoUrl: './assets/panos/pano-courts-day.webp',
+    compareLabel: 'Thực tế Ngày',
+    initialYaw: -0.35,
+    initialPitch: 0.04,
+    minimap: { u: 0.27, v: 0.64 },
+    worldPos: [-16, 1.65, 11.0],
+    zoneId: 'lower_courts',
+    navHotspots: [
+      { targetId: 'pano-courts-day', yaw: -0.95, pitch: -0.18, label: 'Xem Sân Ban Ngày' },
+      { targetId: 'pano-middle-courts', yaw: 0.28, pitch: -0.16, label: 'Đi sang Cụm Sân 6–9' },
+      { targetId: 'pano-reception', yaw: 2.65, pitch: -0.15, label: 'Ra Sảnh Lễ Tân & Café' },
+      { targetId: 'pano-restroom', yaw: 1.35, pitch: -0.16, label: 'Tới Khu Lavabo & Tắm' },
+    ],
+    infoHotspots: [
+      {
+        yaw: -0.55,
+        pitch: 0.14,
+        tag: 'ẢNH THỰC TẾ ĐỒNG NAI',
+        title: 'Hệ khung giàn thép & bạt xếp kéo mở',
+        desc: 'Cụm sân chính với cột giàn mạ kẽm, bảng số sân vàng 1–5, đèn pha LED thi đấu đêm và mái bạt xếp lượn sóng mở thoáng bầu trời.',
+        photoUrl: './assets/photos/real-courts1to5.webp',
+      },
+      {
+        yaw: -1.35,
+        pitch: 0.05,
+        tag: 'ẢNH THỰC TẾ SÂN 1',
+        title: 'Khán đài ghế xanh & vách lá nhân tạo',
+        desc: 'Hàng ghế xanh khán giả dọc sân số 1 sau vách chắn thấp in logo VINSON, nền sân acrylic xanh dương & kitchen xám.',
+        photoUrl: './assets/photos/real-court1-night.webp',
+      },
+    ],
+  },
+  {
+    id: 'pano-courts-day',
+    name: 'Cụm Sân Chính Bạt Xếp (Ban Ngày Thực Tế)',
+    shortName: 'Sân 1–5 (Ngày)',
+    badge: 'Thực tế Ngày',
+    panoUrl: './assets/panos/pano-courts-day.webp',
+    thumbUrl: './assets/panos/thumbs/pano-courts-day.webp',
+    comparePanoUrl: './assets/panos/pano-courts-night.webp',
+    compareLabel: 'Thực tế Đêm',
+    initialYaw: -0.25,
+    initialPitch: 0.03,
+    minimap: { u: 0.36, v: 0.64 },
+    worldPos: [-10, 1.65, 11.0],
+    zoneId: 'lower_courts',
+    navHotspots: [
+      { targetId: 'pano-courts-night', yaw: -0.85, pitch: -0.18, label: 'Chuyển Sân Ban Đêm' },
+      { targetId: 'pano-middle-courts', yaw: 0.3, pitch: -0.16, label: 'Đi sang Cụm Sân 6–9' },
+      { targetId: 'pano-reception', yaw: 2.8, pitch: -0.16, label: 'Ra Sảnh Café Vòm' },
+    ],
+    infoHotspots: [
+      {
+        yaw: -0.3,
+        pitch: 0.1,
+        tag: 'ẢNH THỰC TẾ BAN NGÀY',
+        title: 'Bạt xếp xanh đậm Tân Tài & bóng nắng sân',
+        desc: 'Ảnh chụp ban ngày cho thấy bạt xếp lượn sóng che nắng và chữ VINSON trắng sơn sắc nét dưới nền sân xanh.',
+        photoUrl: './assets/photos/real-courts-day.webp',
+      },
+    ],
+  },
+  {
+    id: 'pano-entrance',
+    name: 'Cổng Chính & Café Vòm Cong',
+    shortName: 'Cổng Café Vòm',
+    badge: 'Thực tế + Thiết kế',
+    panoUrl: './assets/panos/pano-entrance.webp',
+    thumbUrl: './assets/panos/thumbs/pano-entrance.webp',
+    initialYaw: 0.0,
+    initialPitch: 0.05,
+    minimap: { u: 0.18, v: 0.94 },
+    worldPos: [-22, 1.65, 34.5],
+    zoneId: 'cafe_frontage',
+    navHotspots: [
+      { targetId: 'pano-reception', yaw: 0.9, pitch: -0.16, label: 'Vào Quầy Lễ Tân & Bar' },
+      { targetId: 'pano-courts-night', yaw: -0.35, pitch: -0.14, label: 'Vào Sảnh Sân Chính 1–5' },
+      { targetId: 'pano-restaurant', yaw: 1.45, pitch: -0.15, label: 'Sang Khu Office Restaurant' },
+    ],
+    infoHotspots: [
+      {
+        yaw: 0.12,
+        pitch: 0.12,
+        tag: 'ẢNH THỰC TẾ MẶT TIỀN',
+        title: 'Góc Cổng Vòm & Cột Điện Số 27',
+        desc: 'Cổng vòm bê tông sơn kem gắn logo nổi VINSON SPORTS CLUB, bồn gạch thẻ trồng cây xanh, mành tre và 2 cờ phướn trước vỉa hè.',
+        photoUrl: './assets/photos/real-entrance-night.webp',
+      },
+      {
+        yaw: 0.72,
+        pitch: 0.08,
+        tag: 'PHỐI CẢNH THIẾT KẾ 3D',
+        title: 'Hệ vòm cong đục lỗ & không gian Café mở',
+        desc: 'Phối cảnh ban ngày thể hiện hệ vòm giao nhau đục lỗ tròn, gạch bông gió trắng, đèn lồng mây và hàng cọ hoàng gia.',
+        photoUrl: './assets/photos/render-cafe.webp',
+      },
+    ],
+  },
+  {
+    id: 'pano-reception',
+    name: 'Sảnh Lễ Tân & Quầy Bar Café',
+    shortName: 'Lễ Tân & Bar',
+    badge: 'Thiết kế 3D',
+    panoUrl: './assets/panos/pano-reception.webp',
+    thumbUrl: './assets/panos/thumbs/pano-reception.webp',
+    initialYaw: 0.05,
+    initialPitch: 0.03,
+    minimap: { u: 0.40, v: 0.86 },
+    worldPos: [-7, 1.65, 29.0],
+    zoneId: 'cafe_frontage',
+    navHotspots: [
+      { targetId: 'pano-entrance', yaw: -1.55, pitch: -0.16, label: 'Ra Góc Cổng Vòm Tây Nam' },
+      { targetId: 'pano-courts-day', yaw: 2.95, pitch: -0.16, label: 'Vào Cụm Sân Chính' },
+      { targetId: 'pano-restaurant', yaw: 1.55, pitch: -0.15, label: 'Sang Sân Vườn Restaurant' },
+    ],
+    infoHotspots: [
+      {
+        yaw: 0.0,
+        pitch: 0.1,
+        tag: 'PHỐI CẢNH MẶT ĐỨNG',
+        title: 'Quầy Bar & Lễ Tân Trung Tâm',
+        desc: 'Cổng vòm trung tâm cao đón khách trực tiếp vào quầy bar mặt đá đen – gỗ ấm cùng kệ trưng bày vợt & phụ kiện.',
+        photoUrl: './assets/photos/render-aerial-cafe.webp',
+      },
+    ],
+  },
+  {
+    id: 'pano-middle-courts',
+    name: 'Cánh Sân 6–9 Mái Bạt Xếp & Tủ Gỗ',
+    shortName: 'Sân 6–9 (Đêm)',
+    badge: 'Thực tế Đêm',
+    panoUrl: './assets/panos/pano-middle-courts.webp',
+    thumbUrl: './assets/panos/thumbs/pano-middle-courts.webp',
+    initialYaw: 0.1,
+    initialPitch: 0.04,
+    minimap: { u: 0.63, v: 0.36 },
+    worldPos: [9, 1.65, -10.5],
+    zoneId: 'middle_courts',
+    navHotspots: [
+      { targetId: 'pano-vip-arena', yaw: -0.25, pitch: -0.16, label: 'Vào Cụm Sân VIP 9–10' },
+      { targetId: 'pano-courts-night', yaw: 2.85, pitch: -0.16, label: 'Quay lại Sân 1–5' },
+      { targetId: 'pano-restroom', yaw: 1.7, pitch: -0.16, label: 'Sang Khu Vệ Sinh & Lavabo' },
+    ],
+    infoHotspots: [
+      {
+        yaw: 0.15,
+        pitch: 0.12,
+        tag: 'ẢNH THỰC TẾ SÂN 6–7',
+        title: 'Hệ tủ đồ gỗ & bạt xếp kéo kín ban đêm',
+        desc: 'Dãy tủ locker gỗ sau lưng sân 6–7 dưới mái bạt xếp xám sáng và ki-ốt bán hàng mái xéo màu trắng.',
+        photoUrl: './assets/photos/real-courts6to7.webp',
+      },
+      {
+        yaw: 1.05,
+        pitch: 0.08,
+        tag: 'ẢNH THỰC TẾ SÂN 8–9',
+        title: 'Góc tường lá xanh & bạt xếp diềm lượn sóng',
+        desc: 'Góc sân 8–9 kết hợp tường lá xanh toàn phần, đèn pha cần vươn đen và lưới rào thép 1.1m.',
+        photoUrl: './assets/photos/real-courts8to9.webp',
+      },
+    ],
+  },
+  {
+    id: 'pano-vip-arena',
+    name: 'Cụm Sân Show Court VIP 9–10',
+    shortName: 'Show Court VIP',
+    badge: 'Thiết kế 3D',
+    panoUrl: './assets/panos/pano-vip-arena.webp',
+    thumbUrl: './assets/panos/thumbs/pano-vip-arena.webp',
+    initialYaw: 0.0,
+    initialPitch: 0.02,
+    minimap: { u: 0.63, v: 0.16 },
+    worldPos: [9, 1.65, -26.5],
+    zoneId: 'vip_arena',
+    navHotspots: [
+      { targetId: 'pano-middle-courts', yaw: 2.95, pitch: -0.16, label: 'Ra Cụm Sân 5–8' },
+      { targetId: 'pano-courts-night', yaw: 2.45, pitch: -0.15, label: 'Về Sảnh Sân Chính' },
+    ],
+    infoHotspots: [
+      {
+        yaw: 0.0,
+        pitch: 0.06,
+        tag: 'PHỐI CẢNH SÂN VIP',
+        title: 'Đấu trường Show Court vách xanh VINSON',
+        desc: '2 sân VIP đặt theo trục Đông–Tây với vách bao xanh dương, dầm biển hiệu trên cao và khán đài 2 đầu.',
+        photoUrl: './assets/photos/render-vip.webp',
+      },
+      {
+        yaw: 1.1,
+        pitch: 0.14,
+        tag: 'GÓC NHÌN TRÊN CAO VIP',
+        title: 'Tổng thể giàn thép & mái xếp khu VIP',
+        desc: 'Góc nhìn phối cảnh từ góc Đông Bắc xuống toàn bộ 2 sân VIP và 8 sân liền kề.',
+        photoUrl: './assets/photos/render-aerial-vip.webp',
+      },
+    ],
+  },
+  {
+    id: 'pano-restaurant',
+    name: 'Vinson Office Restaurant & Sân Vườn',
+    shortName: 'Office Restaurant',
+    badge: 'Hoàng hôn',
+    panoUrl: './assets/panos/pano-restaurant.webp',
+    thumbUrl: './assets/panos/thumbs/pano-restaurant.webp',
+    initialYaw: -0.2,
+    initialPitch: 0.04,
+    minimap: { u: 0.85, v: 0.83 },
+    worldPos: [24, 1.65, 25.5],
+    zoneId: 'restaurant_zone',
+    navHotspots: [
+      { targetId: 'pano-reception', yaw: -1.55, pitch: -0.16, label: 'Sang Quầy Lễ Tân & Café' },
+      { targetId: 'pano-restroom', yaw: -0.15, pitch: -0.16, label: 'Đi lối Khu Lavabo' },
+      { targetId: 'pano-entrance', yaw: -1.9, pitch: -0.15, label: 'Ra Cổng Chính Tây Nam' },
+    ],
+    infoHotspots: [
+      {
+        yaw: 0.2,
+        pitch: 0.1,
+        tag: 'PHỐI CẢNH RESTAURANT',
+        title: 'Nhà hàng kính & dây đèn tròn ngoài trời',
+        desc: 'Mặt dựng kính khung đen nhìn thẳng ra phố Đông, diềm mái đen treo dây đèn Edison và mái ngói đất nung phía sau.',
+        photoUrl: './assets/photos/render-restaurant.webp',
+      },
+    ],
+  },
+  {
+    id: 'pano-restroom',
+    name: 'Khu Vệ Sinh Đá Marble & Lavabo Gương Sỏi',
+    shortName: 'Lavabo & Tắm',
+    badge: 'Thực tế Đêm',
+    panoUrl: './assets/panos/pano-restroom.webp',
+    thumbUrl: './assets/panos/thumbs/pano-restroom.webp',
+    initialYaw: 0.0,
+    initialPitch: 0.02,
+    minimap: { u: 0.79, v: 0.51 },
+    worldPos: [19.8, 1.65, 1.0],
+    zoneId: 'restroom_block',
+    navHotspots: [
+      { targetId: 'pano-courts-night', yaw: 2.35, pitch: -0.16, label: 'Ra Sảnh Sân 1–5' },
+      { targetId: 'pano-middle-courts', yaw: -2.5, pitch: -0.16, label: 'Sang Sân 6–9' },
+      { targetId: 'pano-restaurant', yaw: 1.5, pitch: -0.16, label: 'Xuống Office Restaurant' },
+    ],
+    infoHotspots: [
+      {
+        yaw: 0.0,
+        pitch: 0.05,
+        tag: 'ẢNH THỰC TẾ LAVABO',
+        title: 'Hốc rửa tay mở & 2 gương LED hình sỏi',
+        desc: 'Gạch nâu taupe, tủ xanh xám mặt đá đen vân mây, chậu rửa đặt bàn với vòi đồng mờ và 2 gương LED cảm ứng bất đối xứng.',
+        photoUrl: './assets/photos/real-lavabo.webp',
+      },
+      {
+        yaw: 0.9,
+        pitch: 0.04,
+        tag: 'ẢNH THỰC TẾ HÀNH LANG',
+        title: 'Mặt dựng đá marble xanh rêu & cửa phòng tắm',
+        desc: 'Hệ cửa nhôm kính mờ lá sách dưới diềm mái tôn sóng trắng sạch sẽ, thông thoáng.',
+        photoUrl: './assets/photos/real-restroom-ext.webp',
+      },
+    ],
+  },
+];
+
+export const COMPARE_PAIRS = [
+  {
+    id: 'cafe',
+    title: 'Mặt tiền Cổng Vòm & Café',
+    leftLabel: 'Phối cảnh Thiết kế 3D',
+    leftUrl: './assets/photos/render-cafe.webp',
+    rightLabel: 'Thực tế Đêm (Đồng Nai)',
+    rightUrl: './assets/photos/real-entrance-night.webp',
+  },
+  {
+    id: 'courts-hall',
+    title: 'Không gian Cụm Sân Chính',
+    leftLabel: 'Phối cảnh Ban Ngày',
+    leftUrl: './assets/photos/render-aerial-cafe.webp',
+    rightLabel: 'Thực tế Vận Hành Đêm',
+    rightUrl: './assets/photos/real-courts1to5.webp',
+  },
+  {
+    id: 'day-night',
+    title: 'Sân Pickleball Ngày ↔ Đêm (Thực tế)',
+    leftLabel: 'Thực tế Ban Ngày',
+    leftUrl: './assets/photos/real-courts-day.webp',
+    rightLabel: 'Thực tế Ban Đêm',
+    rightUrl: './assets/photos/real-court1-night.webp',
+  },
+  {
+    id: 'vip-wing',
+    title: 'Sân VIP Thiết kế ↔ Cánh Sân 6–9 Thực tế',
+    leftLabel: 'Thiết kế Show Court VIP',
+    leftUrl: './assets/photos/render-vip.webp',
+    rightLabel: 'Thực tế Cánh Sân 6–7',
+    rightUrl: './assets/photos/real-courts6to7.webp',
+  },
+];

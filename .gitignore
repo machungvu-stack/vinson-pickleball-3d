@@ -3,6 +3,9 @@
 node_modules/
 Sân/
 Sân/
+Sân/*.jpg
+Sân/*.jpg
 *.jpg
 *.jpeg
 *.png
+!assets/**/*.webp

@@ -18,6 +18,7 @@ MODULE_ORDER = [
     "environment",
     "livingWorld",
     "atmosphere",
+    "vrTour",
     "ui",
     "main",
 ]

@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { SITE, COLORS, createVinsonLogoTexture, createFoliageWallTexture, createCorrugatedTexture } from './config.js';
+import { SITE, COLORS, loadRealTexture, createVinsonLogoTexture, createFoliageWallTexture, createCorrugatedTexture } from './config.js';
 
 const mat = (color, roughness = 0.72, extra = {}) => new THREE.MeshStandardMaterial({ color, roughness, ...extra });
 const box = (parent, size, pos, material, name) => {
@@ -37,7 +37,7 @@ function pointLight(parent, color, intensity, pos, distance = 14) {
 export function buildArchitecture(scene, registerInteractive) {
   const root = new THREE.Group(); root.name = 'VinsonArchitecture'; scene.add(root);
   const glowMaterials = [], lights = [];
-  const glass = () => { const m = new THREE.MeshStandardMaterial({ color: 0x152a35, metalness: .22, roughness: .18, emissive: 0xff9c52, emissiveIntensity: 0 }); glowMaterials.push(m); return m; };
+  const glass = () => { const m = new THREE.MeshStandardMaterial({ color: 0x152a35, metalness: .35, roughness: .14, emissive: 0xff9c52, emissiveIntensity: 0 }); glowMaterials.push(m); return m; };
 
   // NW clubhouse
   const cb = SITE.bounds.clubhouse, clubhouse = new THREE.Group(); clubhouse.name = 'clubhouse'; root.add(clubhouse);
@@ -132,7 +132,7 @@ export function buildArchitecture(scene, registerInteractive) {
   }
   // East-facing restaurant glass facade and black mullions
   const rb = SITE.bounds.restaurant, rx = (rb.minX + rb.maxX) / 2, rz = (rb.minZ + rb.maxZ) / 2, rw = rb.maxX - rb.minX, rd = rb.maxZ - rb.minZ;
-  const restGlass = new THREE.MeshStandardMaterial({ color: 0x1b3038, metalness: .15, roughness: .16, transparent: true, opacity: .45, emissive: 0xffa64c, emissiveIntensity: 0 }); glowMaterials.push(restGlass);
+  const restGlass = new THREE.MeshStandardMaterial({ color: 0x1b3038, metalness: .35, roughness: .14, transparent: true, opacity: .45, emissive: 0xffa64c, emissiveIntensity: 0 }); glowMaterials.push(restGlass);
   // Open-interior shell: solid back wall + floor + end walls so interior dining tables & yellow wall show through glass
   box(restaurantGroup, [.25, rb.height, rd], [rb.minX + .12, rb.height / 2, rz], mat(0xe3d8c5));
   box(restaurantGroup, [rw, .14, rd], [rx, .07, rz], mat(0xd8cfc0));
@@ -185,9 +185,9 @@ export function buildArchitecture(scene, registerInteractive) {
   // Restroom and shower block
   const restroom = SITE.bounds.restroom, wash = new THREE.Group(); wash.name = 'restroom_block'; root.add(wash);
   const wx = (restroom.minX + restroom.maxX) / 2, wz = (restroom.minZ + restroom.maxZ) / 2, ww = restroom.maxX - restroom.minX, wd = restroom.maxZ - restroom.minZ;
-  box(wash, [ww, restroom.height, wd], [wx, restroom.height / 2, wz], mat(COLORS.darkMarble));
+  box(wash, [ww, restroom.height, wd], [wx, restroom.height / 2, wz], new THREE.MeshStandardMaterial({ color: 0xffffff, map: loadRealTexture('./assets/textures/marble-green.webp', 4, 2), roughness: .62 }));
   // Open south-facing central alcove; side cubicle blocks
-  box(wash, [5.5, 3.0, .15], [wx, 1.65, restroom.minZ + .04], mat(COLORS.taupeTile));
+  box(wash, [5.5, 3.0, .15], [wx, 1.65, restroom.minZ + .04], new THREE.MeshStandardMaterial({ color: 0xffffff, map: loadRealTexture('./assets/textures/taupe-tile.webp', 3, 2), roughness: .7 }));
   for (let x = restroom.minX + .25; x < restroom.maxX - .2; x += 1.1) box(wash, [.045, restroom.height - .6, .055], [x, restroom.height / 2, restroom.maxZ + .03], mat(0x505953));
   // louvered cubicle doors on either side of open basin niche
   for (const x of [13.1, 15.4, 23.6, 26]) {

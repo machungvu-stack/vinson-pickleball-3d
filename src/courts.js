@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { SITE, COLORS, COURTS, createVinsonLogoTexture, createCourtStencilTexture, createNumberSignTexture, createFoliageWallTexture, createCorrugatedTexture } from './config.js';
+import { SITE, COLORS, COURTS, VR_STATIONS, loadRealTexture, createVinsonLogoTexture, createCourtStencilTexture, createNumberSignTexture, createFoliageWallTexture, createCorrugatedTexture } from './config.js';
 
 export function buildCourts(scene, registerInteractive) {
   const root = new THREE.Group();
@@ -27,6 +27,8 @@ export function buildCourts(scene, registerInteractive) {
   const surfaceY = SITE.elevations.courtSurface;
   const lineY = SITE.elevations.line;
   const lineMat = mat('court-line', COLORS.courtLineWhite, { roughness: 0.55 });
+  const courtSurfaceMaterials = ['lower', 'middle'].map(row => mat(`surface-${row}`, COLORS.courtBlue, { roughness: 0.44, metalness: 0.06 }));
+  const kitchenSurfaceMat = mat('kitchen-grey', COLORS.courtKitchenGrey, { roughness: 0.52, metalness: 0.02 });
   const steel = mat('steel', COLORS.trussSteel, { metalness: 0.72, roughness: 0.38 });
   const darkSteel = mat('dark-steel', COLORS.trussDark, { metalness: 0.62, roughness: 0.42 });
 
@@ -48,11 +50,11 @@ export function buildCourts(scene, registerInteractive) {
     const surround = c.isVIP ? COLORS.vipSurroundIce : COLORS.courtBlue;
     // A modest apron surrounds each exact regulation playing rectangle.
     plane(root, c.x, surfaceY, c.z, playW + 1.0, playD + 1.0, mat(`surround-${c.row}`, surround), `${c.id}-surround`);
-    plane(root, c.x, surfaceY + 0.001, c.z, playW, playD, mat(`surface-${c.row}`, surface), `${c.id}-surface`);
+    plane(root, c.x, surfaceY + 0.001, c.z, playW, playD, c.isVIP ? mat(`surface-${c.row}`, surface, { roughness: 0.44, metalness: 0.06 }) : courtSurfaceMaterials[c.row === 'lower' ? 0 : 1], `${c.id}-surface`);
     const kitchenDepth = SITE.kitchenDepth;
     if (ns) {
       for (const sign of [-1, 1]) plane(root, c.x, surfaceY + 0.002, c.z + sign * (playD / 2 - kitchenDepth / 2), width, kitchenDepth,
-        mat(c.isVIP ? 'vip-kitchen' : 'kitchen-grey', c.isVIP ? COLORS.vipSurroundIce : COLORS.courtKitchenGrey), `${c.id}-kitchen`);
+        c.isVIP ? mat('vip-kitchen', COLORS.vipSurroundIce) : kitchenSurfaceMat, `${c.id}-kitchen`);
     } else {
       for (const sign of [-1, 1]) plane(root, c.x + sign * (playW / 2 - kitchenDepth / 2), surfaceY + 0.002, c.z, kitchenDepth, width,
         mat('vip-kitchen', COLORS.vipSurroundIce), `${c.id}-kitchen`);
@@ -155,8 +157,8 @@ export function buildCourts(scene, registerInteractive) {
 
   // Lower court west wall: foliage, corrugated top, banner and seating.
   const lower = SITE.bounds.lower;
-  const foliageMat = textured(createFoliageWallTexture(), { side: THREE.DoubleSide });
-  const corrMat = textured(createCorrugatedTexture('#343a42'), { side: THREE.DoubleSide });
+  const foliageMat = textured(loadRealTexture('./assets/textures/foliage-real.webp', 4, 1, createFoliageWallTexture), { side: THREE.DoubleSide });
+  const corrMat = textured(loadRealTexture('./assets/textures/corrugated-dark.webp', 5, 1, () => createCorrugatedTexture('#343a42')), { side: THREE.DoubleSide });
   const wallX = -29.0;
   box(root, wallX, slabY, 11.0, 0.18, 2.6, 19.0, foliageMat, 'lower-foliage-wall');
   box(root, wallX, slabY + 2.6, 11.0, 0.18, 1.7, 19.0, corrMat, 'lower-corrugated-wall');
@@ -297,5 +299,31 @@ export function buildCourts(scene, registerInteractive) {
   };
   setCanopyRatio(canopyRatio);
   setNightIntensity(nightIntensity);
-  return { root, setCanopyRatio, setNightIntensity };
+  const vrPins = [];
+  const badgeCanvas = document.createElement('canvas'); badgeCanvas.width = 256; badgeCanvas.height = 256;
+  const badgeCtx = badgeCanvas.getContext('2d');
+  badgeCtx.fillStyle = '#062d3a'; badgeCtx.beginPath(); badgeCtx.arc(128, 128, 118, 0, Math.PI * 2); badgeCtx.fill();
+  badgeCtx.strokeStyle = '#45f4ff'; badgeCtx.lineWidth = 10; badgeCtx.stroke();
+  badgeCtx.fillStyle = '#eaffff'; badgeCtx.font = '900 66px sans-serif'; badgeCtx.textAlign = 'center'; badgeCtx.textBaseline = 'middle'; badgeCtx.fillText('360°', 128, 132);
+  const badgeTexture = new THREE.CanvasTexture(badgeCanvas); badgeTexture.colorSpace = THREE.SRGBColorSpace;
+  for (const station of VR_STATIONS) {
+    const group = new THREE.Group(); group.name = `vr-pin-${station.id}`; group.userData.vrStationId = station.id;
+    group.position.set(...station.worldPos);
+    const ring = new THREE.Mesh(new THREE.RingGeometry(.32, .43, 40), new THREE.MeshBasicMaterial({ color: 0x43f4ff, side: THREE.DoubleSide, transparent: true, opacity: .9 }));
+    ring.rotation.x = -Math.PI / 2; ring.position.y = -.78; ring.userData.vrStationId = station.id; group.add(ring);
+    const stem = new THREE.Mesh(new THREE.CylinderGeometry(.025, .04, .74, 10), new THREE.MeshStandardMaterial({ color: 0x4af4ff, emissive: 0x12dff5, emissiveIntensity: 1.5, metalness: .25, roughness: .22 }));
+    stem.position.y = -.36; stem.userData.vrStationId = station.id; group.add(stem);
+    const badge = new THREE.Mesh(new THREE.CircleGeometry(.34, 40), new THREE.MeshBasicMaterial({ map: badgeTexture, transparent: true, side: THREE.DoubleSide }));
+    badge.position.y = .13; badge.userData.vrStationId = station.id; group.add(badge);
+    root.add(group); vrPins.push(group);
+  }
+  const setStylePreset = preset => {
+    if (preset !== 'design' && preset !== 'reality') return;
+    const reality = preset === 'reality';
+    courtSurfaceMaterials.forEach(material => { material.color.set(reality ? COLORS.courtBlue : 0x48a9f5); });
+    kitchenSurfaceMat.color.set(reality ? COLORS.courtKitchenGrey : 0xa9c9df);
+    setCanopyRatio(reality ? 0.65 : 0.25);
+  };
+  setStylePreset('reality');
+  return { root, setCanopyRatio, setNightIntensity, setStylePreset, vrPins };
 }
