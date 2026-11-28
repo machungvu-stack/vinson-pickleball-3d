@@ -93,8 +93,9 @@ const ui = createUI({
     const preset = CAMERA_PRESETS.find((p) => p.id === presetId);
     if (!preset) return;
     autoTourEnabled = false;
+    ui.setAutoTour(false);
     flyTo(preset.pos, preset.target);
-    ui.updatePresetLabel(preset.label);
+    ui.updatePresetLabel(preset.label, preset.id);
     if (presetId === 'nightStreet' && currentWeatherMode !== 'night') {
       currentWeatherMode = 'night';
       atmosphereApi?.setMode('night');
@@ -128,6 +129,7 @@ const ui = createUI({
     const z = ZONES[zoneId];
     if (z?.focusCam) {
       autoTourEnabled = false;
+      ui.setAutoTour(false);
       flyTo(z.focusCam.pos, z.focusCam.target);
     }
   },
@@ -161,7 +163,7 @@ atmosphereApi.setMode('day');
 courtsApi.setCanopyRatio(currentCanopyRatio);
 ui.updateWeather('day');
 ui.updateCanopy(currentCanopyRatio);
-ui.updatePresetLabel(initialPreset.label);
+ui.updatePresetLabel(initialPreset.label, initialPreset.id);
 
 // Refresh interactive mesh map after all builds complete
 interactiveRoots.forEach((rootObj) => {
@@ -230,10 +232,16 @@ window.addEventListener('keydown', (e) => {
   if (num >= 1 && num <= CAMERA_PRESETS.length) {
     const preset = CAMERA_PRESETS[num - 1];
     autoTourEnabled = false;
+    ui.setAutoTour(false);
     flyTo(preset.pos, preset.target);
-    ui.updatePresetLabel(preset.label);
+    ui.updatePresetLabel(preset.label, preset.id);
+    if (preset.id === 'nightStreet' && currentWeatherMode !== 'night') {
+      currentWeatherMode = 'night';
+      atmosphereApi?.setMode('night');
+      ui.updateWeather('night');
+    }
   } else if (e.key === 'r' || e.key === 'R') {
-    const next = currentCanopyRatio < 0.25 ? 0.55 : currentCanopyRatio < 0.85 ? 1.0 : 0.0;
+    const next = currentCanopyRatio < 0.25 ? 0.5 : currentCanopyRatio < 0.85 ? 1.0 : 0.0;
     currentCanopyRatio = next;
     courtsApi.setCanopyRatio(next);
     ui.updateCanopy(next);
@@ -249,6 +257,7 @@ window.addEventListener('keydown', (e) => {
   } else if (e.code === 'Space') {
     e.preventDefault();
     autoTourEnabled = !autoTourEnabled;
+    ui.setAutoTour(autoTourEnabled);
   }
 });
 
