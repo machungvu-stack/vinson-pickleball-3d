@@ -1,0 +1,1608 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Vinson Sports Club — 3D Pickleball Diorama</title>
+  <meta name="description" content="Mô hình 3D tương tác toàn bộ không gian Vinson Pickleball Club: 10 sân thi đấu (gồm 2 sân VIP), Café vòm cong, Office Restaurant và Clubhouse 2 tầng.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+    }
+  }
+  </script>
+  <style>
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+:root{font-family:'Plus Jakarta Sans',sans-serif;color:#f7f9fc;font-synthesis:none;text-rendering:optimizeLegibility;--glass:rgba(12,24,37,.62);--line:rgba(255,255,255,.16);--muted:#9aabba;--accent:#55d2cd}*{box-sizing:border-box}html,body,#ui-root,#canvas-container{width:100%;height:100%;margin:0}body{overflow:hidden;background:#101923}#canvas-container{position:fixed;inset:0;z-index:0}#canvas-container canvas{display:block;width:100%;height:100%}#ui-root{position:relative;z-index:1;pointer-events:none}.vignette-overlay{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 55%,rgba(4,11,18,.29) 100%)}.top-nav{position:absolute;top:16px;left:18px;right:18px;height:56px;display:flex;align-items:center;justify-content:space-between;pointer-events:none}.brand,.glass-button{pointer-events:auto;color:#fff;text-decoration:none;border:1px solid var(--line);background:var(--glass);backdrop-filter:blur(22px) saturate(150%);box-shadow:0 8px 32px #06121e33}.brand{height:48px;padding:6px 14px 6px 7px;border-radius:15px;display:flex;align-items:center;gap:10px}.brand>b{width:34px;height:34px;border-radius:11px;background:linear-gradient(145deg,#22b6bb,#155b74);display:grid;place-items:center;font-size:19px}.brand span{display:grid;line-height:1.15}.brand strong{font-size:12px;letter-spacing:.16em}.brand small{font:9px 'JetBrains Mono',monospace;color:#aab9c7;letter-spacing:.12em;margin-top:3px}.glass-button{border-radius:13px;padding:12px 15px;font:600 12px inherit;cursor:pointer}.glass-button:hover,.dock-action:hover,.preset-option:hover{background:rgba(255,255,255,.14)}.caret{margin-left:12px;color:#9aabba}.glass-popover{color:#f7f9fc;background:rgba(12,24,37,.88);border:1px solid var(--line);border-radius:16px;padding:10px;min-width:245px;backdrop-filter:blur(24px);box-shadow:0 18px 50px #0005;z-index:5}.popover-heading,.dock-label{font:500 9px 'JetBrains Mono',monospace;letter-spacing:.14em;color:#91a8bb;padding:8px 10px}.preset-option{width:100%;display:flex;align-items:center;gap:10px;padding:10px;border:0;border-radius:9px;background:transparent;color:inherit;text-align:left;font:500 12px inherit;cursor:pointer}.preset-option span{width:21px}.control-dock{position:absolute;right:18px;bottom:82px;width:282px;padding:13px;border-radius:18px;pointer-events:auto}.glass-panel{background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(24px) saturate(145%);box-shadow:0 14px 40px #06121e44}.weather-buttons,.segmented{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}.weather-button,.segmented button{border:1px solid transparent;border-radius:9px;background:rgba(255,255,255,.055);color:#dce6ed;padding:9px 3px;font:500 10px inherit;cursor:pointer}.weather-button.active,.segmented button.active,.dock-action.active{border-color:#55d2cd66;background:#2fa9a344;color:#c8fffa}.awning-label{padding-top:14px}.segmented{grid-template-columns:repeat(3,1fr)}.dock-actions{display:flex;gap:5px;margin-top:12px}.dock-action{flex:1;background:rgba(255,255,255,.055);color:#eaf0f4;border:1px solid transparent;border-radius:9px;padding:9px 3px;font:500 10px inherit;cursor:pointer}.volume-control{display:flex;align-items:center;justify-content:space-between;margin:11px 2px 1px;color:var(--muted);font-size:10px}.volume-control input{width:130px;accent-color:#55d2cd}.bottom-hud{position:absolute;left:18px;right:18px;bottom:15px;min-height:45px;display:flex;align-items:center;gap:24px;pointer-events:none}.scale-block{width:72px;color:#d6e0e7;font:10px 'JetBrains Mono',monospace}.scale-block i{display:block;width:58px;border-bottom:2px solid #e3eef2;margin-top:5px;position:relative}.scale-block i:before,.scale-block i:after{content:'';position:absolute;bottom:-3px;height:6px;border-left:1px solid #e3eef2}.scale-block i:after{right:0}.club-stats{display:flex;gap:15px;align-items:center;color:#c2ced8;font:9px 'JetBrains Mono',monospace;letter-spacing:.05em}.club-stats strong{color:#fff;font-size:10px;letter-spacing:.1em}.hud-right{margin-left:auto;display:flex;align-items:center;gap:13px}.compass{width:34px;height:34px;border:1px solid var(--line);border-radius:50%;position:relative;background:var(--glass);display:grid;place-items:center;font:8px 'JetBrains Mono',monospace}.compass span{position:absolute;top:3px;color:#aab9c7}.compass i{position:absolute;width:2px;height:11px;top:9px;background:#f56963;transform-origin:50% 8px;transition:transform .15s}.fps-badge{padding:7px 10px;border:1px solid var(--line);border-radius:10px;background:var(--glass);font:9px 'JetBrains Mono',monospace;color:#aebfca}.fps-badge i{display:inline-block;width:6px;height:6px;border-radius:50%;background:#65d6aa;margin-right:5px}.fps-badge b{color:#fff}.zen-exit{display:none;position:absolute;right:18px;top:18px;pointer-events:auto}.zen-mode .top-nav,.zen-mode .control-dock,.zen-mode .bottom-hud{opacity:0;pointer-events:none;transition:opacity .25s}.zen-mode .zen-exit{display:block}#detail-dialog{position:fixed;inset:auto 18px 82px auto;margin:0;width:min(390px,calc(100vw - 36px));max-height:calc(100dvh - 120px);overflow:auto;padding:25px;border:1px solid var(--line);border-radius:20px;background:rgba(12,24,37,.88);color:#f7f9fc;backdrop-filter:blur(26px);box-shadow:0 20px 60px #0006;pointer-events:auto}#detail-dialog::backdrop{background:transparent}.detail-close{position:absolute;right:14px;top:13px;width:30px;height:30px;border:1px solid var(--line);border-radius:50%;background:#ffffff0d;color:#fff;font-size:20px;cursor:pointer}.detail-tag{font:500 9px 'JetBrains Mono',monospace;letter-spacing:.14em;color:#62d6cf}#card-title{font-size:21px;line-height:1.25;margin:12px 34px 8px 0}#detail-desc{color:#b5c2cc;font-size:12px;line-height:1.7;margin:0 0 17px}.detail-specs{margin:0;display:grid;gap:0}.detail-specs div{display:grid;grid-template-columns:100px 1fr;gap:12px;padding:9px 0;border-top:1px solid #ffffff15;font-size:11px}.detail-specs dt{color:#91a3b1}.detail-specs dd{margin:0;color:#e4ebef;line-height:1.5}.focus-button{width:100%;margin-top:18px;padding:12px;border:0;border-radius:11px;background:#24a8a6;color:#fff;font:600 12px inherit;cursor:pointer}.focus-button span{float:right}@supports (position-area:block-end){#view-presets-popover{inset:auto;margin:0;position-area:block-end span-inline-end;position-try-fallbacks:flip-block,flip-inline,flip-block flip-inline;position-visibility:anchors-visible}}@supports not (position-area:block-end){#view-presets-popover{position:fixed;top:78px;right:18px;left:auto;bottom:auto;margin:0}}[popover]:is(:popover-open,.\:popover-open){display:block}@supports not selector(:popover-open){[popover]:not(.\:popover-open){display:none}}#view-presets-popover:not(:popover-open){visibility:hidden}@supports not selector(:popover-open){#view-presets-popover:not(.\:popover-open){visibility:hidden}}dialog[open]{display:block}#detail-dialog[popover]:is(:popover-open,.\:popover-open){display:block}
+.loading-screen{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:linear-gradient(145deg,#101f2d,#142f3b);transition:opacity .7s,visibility .7s;color:#dcebf0;font-size:11px}.loading-screen.is-hidden{opacity:0;visibility:hidden;pointer-events:none}.loading-mark{font-size:22px;font-weight:800;letter-spacing:.24em}.loading-track{width:160px;height:2px;background:#ffffff2b;border-radius:2px;overflow:hidden}.loading-track i{display:block;width:0;height:100%;background:#4ed4ce;transition:width .2s}.loading-screen span{color:#9aabba}
+@media(max-width:700px){.top-nav{top:10px;left:10px;right:10px;height:48px}.brand{height:42px;padding-right:10px}.brand>b{width:30px;height:30px}.brand strong{font-size:10px}.brand small{font-size:8px}.top-nav>.glass-button{padding:10px;font-size:11px}.control-dock{right:10px;bottom:72px;width:min(282px,calc(100vw - 20px));padding:10px}.bottom-hud{left:10px;right:10px;bottom:10px;gap:10px}.club-stats{gap:7px;flex-wrap:wrap;max-width:56%;font-size:7px}.club-stats strong{width:100%;font-size:8px}.scale-block{width:54px;font-size:9px}.scale-block i{width:44px}.hud-right{gap:6px}.compass{width:30px;height:30px}.fps-badge{padding:6px;font-size:8px}#detail-dialog{right:10px;bottom:72px;width:calc(100vw - 20px);padding:21px}.weather-button,.segmented button,.dock-action{font-size:9px}.volume-control input{width:112px}}
+
+  </style>
+</head>
+<body>
+  <div id="canvas-container"></div>
+  <div id="ui-root"></div>
+
+  <script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+// Conditional Popover API polyfill (only loaded if native Popover is missing)
+if (!Object.hasOwn(HTMLElement.prototype, 'popover')) {
+  import('https://unpkg.com/@oddbird/popover-polyfill@latest/dist/popover.min.js');
+}
+
+const __mods = {};
+// === config.js ===
+__mods['config'] = (() => {
+const SITE = {
+  name: 'Vinson Sports Club',
+  subtitle: 'Pickleball Club • Café • Office Restaurant',
+  lotWidth: 60,     // X: -30 .. +30
+  lotDepth: 68,     // Z: -34 .. +34
+  sidewalkWidth: 4.5,
+  roadWidth: 10.0,
+  courtLength: 13.41,
+  courtWidth: 6.10,
+  kitchenDepth: 2.13,
+  elevations: {
+    road: -0.15,
+    sidewalk: 0.0,
+    slab: 0.08,
+    courtSurface: 0.09,
+    kitchen: 0.096,
+    line: 0.104,
+    stencil: 0.107,
+    interior: 0.15,
+  },
+  bounds: {
+    clubhouse: { minX: -29.5, maxX: -13.5, minZ: -33.5, maxZ: -3.5, height: 8.5 },
+    vip: { minX: -10.5, maxX: 28.5, minZ: -33.5, maxZ: -19.5, wallH: 1.7, fasciaBottom: 4.6, fasciaTop: 5.7 },
+    middle: { minX: -10.5, maxX: 28.5, minZ: -18.5, maxZ: -2.5, trussH: 6.2 },
+    promenade: { minX: -29.0, maxX: 28.5, minZ: -2.5, maxZ: 1.5 },
+    lower: { minX: -29.0, maxX: 9.0, minZ: 1.5, maxZ: 20.5, trussH: 6.2 },
+    restroom: { minX: 11.0, maxX: 28.5, minZ: 1.5, maxZ: 8.0, height: 3.6 },
+    kitchenBlock: { minX: 11.0, maxX: 20.5, minZ: 9.0, maxZ: 21.5, height: 4.2 },
+    terracottaPavilion: { minX: 20.5, maxX: 27.0, minZ: 13.0, maxZ: 24.5, ridgeH: 5.8 },
+    restaurant: { minX: 23.0, maxX: 29.5, minZ: 9.5, maxZ: 29.5, height: 3.8 },
+    courtyard: { minX: 17.0, maxX: 29.5, minZ: 24.5, maxZ: 33.5, treePos: { x: 21.5, z: 25.5 } },
+    cafe: { minX: -29.5, maxX: 17.0, minZ: 22.5, maxZ: 33.5, height: 4.5 },
+  },
+};
+const COLORS = {
+  courtBlue: 0x2e6ec4,
+  courtKitchenGrey: 0x8d9196,
+  courtLineWhite: 0xf4f7fb,
+  vipCourtBlue: 0x5b92e5,
+  vipSurroundIce: 0xe8eef5,
+  vipWallBlue: 0x0d63a5,
+  tealBanner: 0x0e4d64,
+  tealAccent: 0x16a3b5,
+  trussSteel: 0x6f7782,
+  trussDark: 0x262b33,
+  canopyGrey: 0x3b424d,
+  canopyLight: 0x9aa3af,
+  corrugatedDark: 0x343a42,
+  foliageGreen: 0x3d8b37,
+  foliageDark: 0x276124,
+  sidewalkPink: 0xc97b78,
+  asphalt: 0x525760,
+  creamPlaster: 0xf1ede4,
+  clubhouseGrey: 0xe4e8ee,
+  terracotta: 0xc85428,
+  warmWood: 0xb97c46,
+  darkMarble: 0x364242,
+  taupeTile: 0x8e7e72,
+  signYellow: 0xf6c938,
+  seatBlue: 0x1d68c4,
+  seatBlack: 0x1e2229,
+  riserOrange: 0xb8662a,
+  palmTrunk: 0x8e8374,
+  palmLeaf: 0x3c8d2f,
+  glassDark: 0x1e2d3b,
+  warmGlow: 0xffd28a,
+  ledCool: 0xf4f8ff,
+};
+const COURTS = [
+  // Lower row (Courts 1-4, North-South, Z = 11.0)
+  { id: 'court-1', number: 1, name: 'Sân 1', row: 'lower', x: -24.25, z: 11.0, orientation: 'NS', isVIP: false, hasCanopy: false, zoneId: 'lower_courts' },
+  { id: 'court-2', number: 2, name: 'Sân 2', row: 'lower', x: -14.75, z: 11.0, orientation: 'NS', isVIP: false, hasCanopy: false, zoneId: 'lower_courts' },
+  { id: 'court-3', number: 3, name: 'Sân 3', row: 'lower', x: -5.25, z: 11.0, orientation: 'NS', isVIP: false, hasCanopy: true, zoneId: 'lower_courts' },
+  { id: 'court-4', number: 4, name: 'Sân 4', row: 'lower', x: 4.25, z: 11.0, orientation: 'NS', isVIP: false, hasCanopy: true, zoneId: 'lower_courts' },
+  // Middle row (Courts 5-8, North-South, Z = -10.5)
+  { id: 'court-5', number: 5, name: 'Sân 5', row: 'middle', x: -5.625, z: -10.5, orientation: 'NS', isVIP: false, hasCanopy: true, zoneId: 'middle_courts' },
+  { id: 'court-6', number: 6, name: 'Sân 6', row: 'middle', x: 4.125, z: -10.5, orientation: 'NS', isVIP: false, hasCanopy: true, zoneId: 'middle_courts' },
+  { id: 'court-7', number: 7, name: 'Sân 7', row: 'middle', x: 13.875, z: -10.5, orientation: 'NS', isVIP: false, hasCanopy: true, zoneId: 'middle_courts' },
+  { id: 'court-8', number: 8, name: 'Sân 8', row: 'middle', x: 23.625, z: -10.5, orientation: 'NS', isVIP: false, hasCanopy: true, zoneId: 'middle_courts' },
+  // VIP row (Courts 9-10, East-West, Z = -26.5)
+  { id: 'court-9', number: 9, name: 'Sân VIP 9 (Show Court)', row: 'vip', x: -0.5, z: -26.5, orientation: 'EW', isVIP: true, hasCanopy: true, zoneId: 'vip_arena' },
+  { id: 'court-10', number: 10, name: 'Sân VIP 10 (Show Court)', row: 'vip', x: 17.5, z: -26.5, orientation: 'EW', isVIP: true, hasCanopy: true, zoneId: 'vip_arena' },
+];
+const ZONES = {
+  vip_arena: {
+    id: 'vip_arena',
+    tag: 'SÂN SHOW COURT VIP',
+    title: 'Cụm Sân VIP 9 & 10',
+    desc: 'Hai sân thi đấu trung tâm đặt theo trục Đông–Tây với vách bao xanh dương đồng bộ thương hiệu Vinson, khán đài 2 đầu và hệ mái bạt xếp kéo mở linh hoạt.',
+    zone: 'Khu Đông Bắc',
+    dim: '39m × 14m (2 sân 13.41m × 6.1m)',
+    height: '6.2m khung giàn thép',
+    area: '546 m²',
+    materials: 'Mặt sân acrylic xanh periwinkle, vách xanh dương VINSON, ghế khán đài đen, mái bạt xếp.',
+    focusCam: { pos: [30, 12, -37], target: [8, 1.5, -26.5] },
+  },
+  middle_courts: {
+    id: 'middle_courts',
+    tag: 'CỤM SÂN MÁI CHE',
+    title: 'Cụm Sân Trung Tâm (Sân 5 – 8)',
+    desc: 'Bốn sân Pickleball song song trang bị hệ giàn thép không gian, dải mái bạt xếp chống nắng mưa, dãy tủ đồ gỗ phía Bắc và đèn pha LED thi đấu ban đêm.',
+    zone: 'Khu Giữa Khuôn Viên',
+    dim: '39m × 16m (4 sân tiêu chuẩn)',
+    height: '6.2m khung thép',
+    area: '624 m²',
+    materials: 'Mặt sân xanh dương, khu Kitchen xám trung tính, hàng rào lưới thép hàn 1.1m, bạt xếp.',
+    focusCam: { pos: [26, 13, 6], target: [9, 1.2, -10.5] },
+  },
+  lower_courts: {
+    id: 'lower_courts',
+    tag: 'CỤM SÂN PHÍA NAM',
+    title: 'Cụm Sân Chính (Sân 1 – 4)',
+    desc: 'Bốn sân thi đấu nối trực tiếp với sảnh Café cổng chính, nổi bật với tường cây xanh nhân tạo phía Tây, hàng ghế xanh khán giả và bảng hiệu Vinson Sports Club.',
+    zone: 'Khu Tây Nam',
+    dim: '38m × 19m (4 sân tiêu chuẩn)',
+    height: '6.2m cột giàn không gian',
+    area: '722 m²',
+    materials: 'Mặt sân xanh dương, Kitchen xám, tường tôn sóng xám, vách lá xanh & rào lưới thép.',
+    focusCam: { pos: [-34, 11, 24], target: [-10, 1.2, 11] },
+  },
+  clubhouse: {
+    id: 'clubhouse',
+    tag: 'NHÀ ĐIỀU HÀNH & PRO SHOP',
+    title: 'Khối Nhà 2 Tầng Clubhouse',
+    desc: 'Công trình 2 tầng hiện đại mặt dựng panel sáng màu, hệ cửa sổ kính băng ngang, sảnh cầu thang kính 2 tầng và 3 giếng trời trên mái bằng.',
+    zone: 'Góc Tây Bắc',
+    dim: '16m × 30m',
+    height: '8.5m (2 tầng)',
+    area: '480 m² sàn × 2 tầng',
+    materials: 'Panel trắng xám, kính phản quang khung đen, mái bằng bê tông với 3 giếng trời.',
+    focusCam: { pos: [-38, 16, 12], target: [-21.5, 3.5, -18] },
+  },
+  cafe_frontage: {
+    id: 'cafe_frontage',
+    tag: 'CỔNG CHÍNH & CAFÉ VÒM CONG',
+    title: 'Café Mặt Tiền & Quầy Lễ Tân',
+    desc: 'Mặt tiền đường chính ấn tượng với hệ vòm bê tông giao nhau đục lỗ tròn, quầy lễ tân – bar trung tâm, góc cổng vòm Tây Nam với bồn gạch hoa và đèn mây tre.',
+    zone: 'Mặt Tiền Phía Nam',
+    dim: '46.5m × 11m',
+    height: '4.5m',
+    area: '510 m²',
+    materials: 'Bê tông sơn kem, gạch bông gió, giàn lam tre thép đen, bàn ghế gỗ & đèn lồng mây.',
+    focusCam: { pos: [-26, 7.5, 48], target: [-8, 2.2, 27] },
+  },
+  restaurant_zone: {
+    id: 'restaurant_zone',
+    tag: 'ẨM THỰC & SÂN VƯỜN',
+    title: 'Vinson Office Restaurant & Sân Vườn',
+    desc: 'Nhà hàng kính toàn phần mặt đường Đông với diềm mái đen treo dây đèn tròn ấm áp, mái ngói đất nung truyền thống và cây bóng mát lớn giữa sân hiên pergola.',
+    zone: 'Góc Đông Nam',
+    dim: '18.5m × 24m',
+    height: '3.8m – 5.8m mái ngói',
+    area: '420 m²',
+    materials: 'Kính cường lực khung đen, ngói đất nung đỏ cam, lam tre gỗ, dây đèn Edison ngoài trời.',
+    focusCam: { pos: [44, 10, 38], target: [23, 2.5, 22] },
+  },
+  restroom_block: {
+    id: 'restroom_block',
+    tag: 'TIỆN ÍCH VỆ SINH & THAY ĐỒ',
+    title: 'Khu Vệ Sinh & Phòng Tắm Tráng',
+    desc: 'Thiết kế mở tinh tế với mặt dựng đá marble xanh xám, hốc lavabo đôi mặt đá đen cùng 2 gương LED cảm ứng hình sỏi bất đối xứng và dãy phòng tắm cửa lá sách.',
+    zone: 'Khu Trung Tâm Phía Đông',
+    dim: '17.5m × 6.5m',
+    height: '3.6m',
+    area: '114 m²',
+    materials: 'Gạch đá marble xám rêu & nâu taupe, tủ lavabo xanh đậm, chậu rửa đặt bàn, mái tôn sóng trắng.',
+    focusCam: { pos: [20, 4.2, -3.5], target: [19.8, 1.5, 2.2] },
+  },
+};
+const CAMERA_PRESETS = [
+  { id: 'overview', icon: '🌐', label: 'Toàn cảnh Club', pos: [48, 38, 52], target: [0, 1, 0] },
+  { id: 'vip', icon: '🏆', label: 'Cụm Sân VIP 9–10', pos: [30, 12, -37], target: [8, 1.5, -26.5] },
+  { id: 'middleCourts', icon: '🎾', label: 'Cụm Sân 5–8', pos: [26, 13, 6], target: [9, 1.2, -10.5] },
+  { id: 'lowerCourts', icon: '🔵', label: 'Cụm Sân 1–4', pos: [-34, 11, 24], target: [-10, 1.2, 11] },
+  { id: 'cafeFront', icon: '☕', label: 'Café Vòm & Cổng Chính', pos: [-26, 7.5, 48], target: [-8, 2.2, 27] },
+  { id: 'restaurant', icon: '🍽️', label: 'Office Restaurant & Vườn', pos: [44, 10, 38], target: [23, 2.5, 22] },
+  { id: 'clubhouse', icon: '🏢', label: 'Clubhouse 2 Tầng', pos: [-38, 16, 12], target: [-21.5, 3.5, -18] },
+  { id: 'restroom', icon: '🚿', label: 'Khu Lavabo & Tắm', pos: [20, 4.2, -3.5], target: [19.8, 1.5, 2.2] },
+  { id: 'nightStreet', icon: '🌙', label: 'Góc Phố Đêm Vinson', pos: [-40, 5.5, 44], target: [-16, 2.5, 22] },
+];
+const WEATHER_MODES = {
+  day: { id: 'day', label: 'Ban ngày', icon: '☀️' },
+  sunset: { id: 'sunset', label: 'Hoàng hôn', icon: '🌇' },
+  night: { id: 'night', label: 'Ban đêm', icon: '🌙' },
+  rain: { id: 'rain', label: 'Mưa rào', icon: '🌧️' },
+};
+
+const _texCache = new Map();
+
+function makeCanvas(w, h) {
+  const c = document.createElement('canvas');
+  c.width = w;
+  c.height = h;
+  return c;
+}
+
+function drawPaddleEmblem(ctx, cx, cy, size, fg, accent) {
+  ctx.save();
+  ctx.translate(cx, cy);
+  ctx.rotate(-0.35);
+  // Paddle head
+  ctx.fillStyle = accent;
+  ctx.strokeStyle = fg;
+  ctx.lineWidth = Math.max(2, size * 0.06);
+  ctx.beginPath();
+  ctx.roundRect(-size * 0.34, -size * 0.48, size * 0.68, size * 0.72, size * 0.16);
+  ctx.fill();
+  ctx.stroke();
+  // Mountain silhouette inside paddle
+  ctx.fillStyle = fg;
+  ctx.beginPath();
+  ctx.moveTo(-size * 0.24, size * 0.12);
+  ctx.lineTo(-size * 0.06, -size * 0.18);
+  ctx.lineTo(size * 0.06, -0.02 * size);
+  ctx.lineTo(size * 0.16, -size * 0.14);
+  ctx.lineTo(size * 0.25, size * 0.12);
+  ctx.closePath();
+  ctx.fill();
+  // Handle
+  ctx.fillStyle = fg;
+  ctx.fillRect(-size * 0.08, size * 0.24, size * 0.16, size * 0.28);
+  // Ball next to paddle
+  ctx.beginPath();
+  ctx.arc(size * 0.36, size * 0.08, size * 0.15, 0, Math.PI * 2);
+  ctx.fillStyle = fg;
+  ctx.fill();
+  ctx.restore();
+}
+function createVinsonLogoTexture({
+  bg = '#0e4d64',
+  fg = '#ffffff',
+  accent = '#22b8cf',
+  subtitle = '— SPORTS CLUB —',
+  width = 1024,
+  height = 384,
+  layout = 'horizontal',
+} = {}) {
+  const key = `logo:${bg}:${fg}:${accent}:${subtitle}:${width}:${height}:${layout}`;
+  if (_texCache.has(key)) return _texCache.get(key);
+
+  const canvas = makeCanvas(width, height);
+  const ctx = canvas.getContext('2d');
+
+  if (bg !== 'transparent') {
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, width, height);
+  }
+
+  if (layout === 'vertical') {
+    drawPaddleEmblem(ctx, width * 0.5, height * 0.3, Math.min(width, height) * 0.42, fg, accent);
+    ctx.fillStyle = fg;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.font = `900 ${Math.round(height * 0.22)}px "Plus Jakarta Sans", system-ui, sans-serif`;
+    ctx.fillText('VINSON', width * 0.5, height * 0.68);
+    ctx.font = `700 ${Math.round(height * 0.085)}px "Plus Jakarta Sans", system-ui, sans-serif`;
+    ctx.fillText(subtitle, width * 0.5, height * 0.85);
+  } else {
+    drawPaddleEmblem(ctx, width * 0.2, height * 0.5, height * 0.65, fg, accent);
+    ctx.fillStyle = fg;
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'middle';
+    const fontSize = Math.round(height * 0.38);
+    ctx.font = `900 ${fontSize}px "Plus Jakarta Sans", system-ui, sans-serif`;
+    const tx = width * 0.34;
+    ctx.fillText('VINSON', tx, height * 0.44);
+    // Pickleball dots inside the 'O' region
+    ctx.fillStyle = bg === 'transparent' ? accent : bg;
+    const oX = tx + fontSize * 2.52;
+    const oY = height * 0.43;
+    for (const [dx, dy] of [[-5, -5], [5, -5], [0, 2], [-5, 7], [5, 7]]) {
+      ctx.beginPath();
+      ctx.arc(oX + dx * (height / 384), oY + dy * (height / 384), 2.5 * (height / 384), 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.fillStyle = fg;
+    ctx.font = `700 ${Math.round(height * 0.14)}px "Plus Jakarta Sans", system-ui, sans-serif`;
+    ctx.fillText(subtitle, tx + fontSize * 0.15, height * 0.74);
+  }
+
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.anisotropy = 4;
+  _texCache.set(key, tex);
+  return tex;
+}
+function createCourtStencilTexture(text = 'VINSON') {
+  const key = `stencil:${text}`;
+  if (_texCache.has(key)) return _texCache.get(key);
+  const canvas = makeCanvas(512, 128);
+  const ctx = canvas.getContext('2d');
+  ctx.clearRect(0, 0, 512, 128);
+  ctx.fillStyle = 'rgba(255,255,255,0.92)';
+  ctx.font = '900 84px "Plus Jakarta Sans", system-ui, sans-serif';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText(text, 256, 66);
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.anisotropy = 4;
+  _texCache.set(key, tex);
+  return tex;
+}
+function createNumberSignTexture(num, isVIP = false) {
+  const key = `num:${num}:${isVIP}`;
+  if (_texCache.has(key)) return _texCache.get(key);
+  const canvas = makeCanvas(128, 128);
+  const ctx = canvas.getContext('2d');
+  ctx.fillStyle = isVIP ? '#0d63a5' : '#f6c938';
+  ctx.fillRect(0, 0, 128, 128);
+  ctx.strokeStyle = isVIP ? '#ffffff' : '#1d2430';
+  ctx.lineWidth = 6;
+  ctx.strokeRect(6, 6, 116, 116);
+  ctx.fillStyle = isVIP ? '#ffffff' : '#18202c';
+  ctx.font = '900 72px "Plus Jakarta Sans", system-ui, sans-serif';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText(String(num), 64, 68);
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  _texCache.set(key, tex);
+  return tex;
+}
+function createSidewalkTileTexture() {
+  const key = 'sidewalk';
+  if (_texCache.has(key)) return _texCache.get(key);
+  const canvas = makeCanvas(256, 256);
+  const ctx = canvas.getContext('2d');
+  ctx.fillStyle = '#c87774';
+  ctx.fillRect(0, 0, 256, 256);
+  ctx.strokeStyle = '#df9e9a';
+  ctx.lineWidth = 3;
+  const step = 64;
+  for (let x = 0; x < 256; x += step) {
+    for (let y = 0; y < 256; y += step) {
+      ctx.strokeRect(x + 2, y + 2, step - 4, step - 4);
+      ctx.beginPath();
+      ctx.arc(x + step / 2, y + step / 2, step * 0.24, 0, Math.PI * 2);
+      ctx.stroke();
+    }
+  }
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+  tex.repeat.set(18, 18);
+  _texCache.set(key, tex);
+  return tex;
+}
+function createRoadTexture() {
+  const key = 'road';
+  if (_texCache.has(key)) return _texCache.get(key);
+  const canvas = makeCanvas(256, 256);
+  const ctx = canvas.getContext('2d');
+  ctx.fillStyle = '#535861';
+  ctx.fillRect(0, 0, 256, 256);
+  // Subtle aggregate speckles
+  for (let i = 0; i < 600; i++) {
+    ctx.fillStyle = i % 2 ? 'rgba(255,255,255,0.04)' : 'rgba(0,0,0,0.08)';
+    ctx.fillRect((i * 73) % 256, (i * 137) % 256, 2, 2);
+  }
+  // Dashed center line
+  ctx.fillStyle = '#eef2f6';
+  ctx.fillRect(124, 16, 8, 92);
+  ctx.fillRect(124, 144, 8, 92);
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+  tex.repeat.set(1, 10);
+  _texCache.set(key, tex);
+  return tex;
+}
+function createFoliageWallTexture() {
+  const key = 'foliage';
+  if (_texCache.has(key)) return _texCache.get(key);
+  const canvas = makeCanvas(256, 256);
+  const ctx = canvas.getContext('2d');
+  ctx.fillStyle = '#245821';
+  ctx.fillRect(0, 0, 256, 256);
+  const greens = ['#2d6d29', '#3f8f35', '#57ad44', '#1d491b', '#6dc24e'];
+  for (let i = 0; i < 900; i++) {
+    const x = (i * 53 + (i % 7) * 19) % 256;
+    const y = (i * 97 + (i % 5) * 23) % 256;
+    const r = 4 + (i % 6);
+    ctx.fillStyle = greens[i % greens.length];
+    ctx.beginPath();
+    ctx.arc(x, y, r, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+  tex.repeat.set(4, 1);
+  _texCache.set(key, tex);
+  return tex;
+}
+function createCorrugatedTexture(baseHex = '#343a42') {
+  const key = `corr:${baseHex}`;
+  if (_texCache.has(key)) return _texCache.get(key);
+  const canvas = makeCanvas(256, 64);
+  const ctx = canvas.getContext('2d');
+  ctx.fillStyle = baseHex;
+  ctx.fillRect(0, 0, 256, 64);
+  for (let x = 0; x < 256; x += 16) {
+    ctx.fillStyle = 'rgba(255,255,255,0.08)';
+    ctx.fillRect(x, 0, 6, 64);
+    ctx.fillStyle = 'rgba(0,0,0,0.22)';
+    ctx.fillRect(x + 8, 0, 6, 64);
+  }
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+  tex.repeat.set(6, 1);
+  _texCache.set(key, tex);
+  return tex;
+}
+
+return { createVinsonLogoTexture, createCourtStencilTexture, createNumberSignTexture, createSidewalkTileTexture, createRoadTexture, createFoliageWallTexture, createCorrugatedTexture, SITE, COLORS, COURTS, ZONES, CAMERA_PRESETS, WEATHER_MODES };
+})();
+
+// === courts.js ===
+__mods['courts'] = (() => {
+const {  SITE, COLORS, COURTS, createVinsonLogoTexture, createCourtStencilTexture, createNumberSignTexture, createFoliageWallTexture, createCorrugatedTexture  } = __mods['config'];
+function buildCourts(scene, registerInteractive) {
+  const root = new THREE.Group();
+  root.name = 'courts';
+  scene.add(root);
+  const mats = {};
+  const mat = (name, color, extra = {}) => mats[name] ||= new THREE.MeshStandardMaterial({ color, roughness: 0.78, ...extra });
+  const box = (parent, x, y, z, w, h, d, material, name) => {
+    const mesh = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), material);
+    mesh.position.set(x, y + h / 2, z);
+    if (name) mesh.name = name;
+    parent.add(mesh);
+    return mesh;
+  };
+  const plane = (parent, x, y, z, w, d, material, name) => {
+    const mesh = new THREE.Mesh(new THREE.PlaneGeometry(w, d), material);
+    mesh.rotation.x = -Math.PI / 2;
+    mesh.position.set(x, y, z);
+    if (name) mesh.name = name;
+    parent.add(mesh);
+    return mesh;
+  };
+  const textured = (texture, options = {}) => new THREE.MeshStandardMaterial({ map: texture, roughness: 0.86, ...options });
+  const slabY = SITE.elevations.slab;
+  const surfaceY = SITE.elevations.courtSurface;
+  const lineY = SITE.elevations.line;
+  const lineMat = mat('court-line', COLORS.courtLineWhite, { roughness: 0.55 });
+  const steel = mat('steel', COLORS.trussSteel, { metalness: 0.72, roughness: 0.38 });
+  const darkSteel = mat('dark-steel', COLORS.trussDark, { metalness: 0.62, roughness: 0.42 });
+
+  // Slab below all playing areas.
+  const zones = [SITE.bounds.vip, SITE.bounds.middle, SITE.bounds.lower];
+  for (const b of zones) {
+    box(root, (b.minX + b.maxX) / 2, 0, (b.minZ + b.maxZ) / 2,
+      b.maxX - b.minX, slabY, b.maxZ - b.minZ, mat('slab', 0xb8bec6, { roughness: 0.95 }), 'concrete-slab');
+  }
+
+  // Court rectangles, exact playing dimensions, kitchen, service lines and stencil.
+  const stencilTex = createCourtStencilTexture('VINSON');
+  const stencilMat = textured(stencilTex, { transparent: true, depthWrite: false, roughness: 1, polygonOffset: true, polygonOffsetFactor: -1 });
+  for (const c of COURTS) {
+    const ns = c.orientation === 'NS';
+    const length = SITE.courtLength, width = SITE.courtWidth;
+    const playW = ns ? width : length, playD = ns ? length : width;
+    const surface = c.isVIP ? COLORS.vipCourtBlue : COLORS.courtBlue;
+    const surround = c.isVIP ? COLORS.vipSurroundIce : COLORS.courtBlue;
+    // A modest apron surrounds each exact regulation playing rectangle.
+    plane(root, c.x, surfaceY, c.z, playW + 1.0, playD + 1.0, mat(`surround-${c.row}`, surround), `${c.id}-surround`);
+    plane(root, c.x, surfaceY + 0.001, c.z, playW, playD, mat(`surface-${c.row}`, surface), `${c.id}-surface`);
+    const kitchenDepth = SITE.kitchenDepth;
+    if (ns) {
+      for (const sign of [-1, 1]) plane(root, c.x, surfaceY + 0.002, c.z + sign * (playD / 2 - kitchenDepth / 2), width, kitchenDepth,
+        mat(c.isVIP ? 'vip-kitchen' : 'kitchen-grey', c.isVIP ? COLORS.vipSurroundIce : COLORS.courtKitchenGrey), `${c.id}-kitchen`);
+    } else {
+      for (const sign of [-1, 1]) plane(root, c.x + sign * (playW / 2 - kitchenDepth / 2), surfaceY + 0.002, c.z, kitchenDepth, width,
+        mat('vip-kitchen', COLORS.vipSurroundIce), `${c.id}-kitchen`);
+    }
+    const halfW = playW / 2, halfD = playD / 2, t = 0.05;
+    const line = (x, z, w, d, suffix) => plane(root, x, lineY, z, w, d, lineMat, `${c.id}-${suffix}`);
+    line(c.x, c.z - halfD, playW, t, 'baseline-n'); line(c.x, c.z + halfD, playW, t, 'baseline-s');
+    line(c.x - halfW, c.z, t, playD, 'sideline-w'); line(c.x + halfW, c.z, t, playD, 'sideline-e');
+    if (ns) {
+      line(c.x, c.z - halfD + kitchenDepth, playW, t, 'kitchen-n');
+      line(c.x, c.z + halfD - kitchenDepth, playW, t, 'kitchen-s');
+      const serviceSpan = halfD - kitchenDepth / 2;
+      line(c.x, c.z - serviceSpan, t, halfD - kitchenDepth, 'center-n');
+      line(c.x, c.z + serviceSpan, t, halfD - kitchenDepth, 'center-s');
+    } else {
+      line(c.x - halfW + kitchenDepth, c.z, t, playD, 'kitchen-w');
+      line(c.x + halfW - kitchenDepth, c.z, t, playD, 'kitchen-e');
+      const serviceSpan = halfW - kitchenDepth / 2;
+      line(c.x - serviceSpan, c.z, halfW - kitchenDepth, t, 'center-w');
+      line(c.x + serviceSpan, c.z, halfW - kitchenDepth, t, 'center-e');
+    }
+    // Net at regulation center, oriented across court width.
+    const netAcross = ns ? width : width;
+    const nx = c.x, nz = c.z;
+    box(root, nx, surfaceY, nz, ns ? netAcross : 0.055, 0.92, ns ? 0.055 : netAcross,
+      mat('net-mesh', 0x171a1f, { transparent: true, opacity: 0.78, wireframe: true, side: THREE.DoubleSide }), `${c.id}-net`);
+    box(root, nx, surfaceY + 0.88, nz, ns ? netAcross + 0.10 : 0.10, 0.075, ns ? 0.10 : netAcross + 0.10,
+      mat('net-band', 0xf7f8fa), `${c.id}-net-band`);
+    for (const sign of [-1, 1]) {
+      const px = ns ? c.x + sign * (width / 2 + 0.035) : c.x + sign * (length / 2 + 0.035);
+      const pz = ns ? c.z : c.z + sign * (width / 2 + 0.035);
+      box(root, px, surfaceY, pz, 0.06, 1.0, 0.06, darkSteel, `${c.id}-net-post`);
+    }
+    // VINSON stencil just inside both baselines (courts 1-8).
+    if (!c.isVIP) {
+      const stencilW = Math.min(2.3, playW * 0.42), stencilD = 0.58;
+      for (const s of [-1, 1]) {
+        const sm = new THREE.Mesh(new THREE.PlaneGeometry(stencilW, stencilD), stencilMat);
+        sm.rotation.x = -Math.PI / 2;
+        if (s < 0) sm.rotation.z = Math.PI;
+        sm.position.set(c.x, SITE.elevations.stencil, c.z + s * (halfD - 0.55));
+        root.add(sm);
+      }
+    }
+  }
+
+  // Interactive zone handles.
+  for (const [zoneId, b] of [['vip_arena', SITE.bounds.vip], ['middle_courts', SITE.bounds.middle], ['lower_courts', SITE.bounds.lower]]) {
+    const group = new THREE.Group();
+    group.name = zoneId;
+    box(group, (b.minX + b.maxX) / 2, slabY, (b.minZ + b.maxZ) / 2, b.maxX - b.minX, 0.015, b.maxZ - b.minZ,
+      new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false }), `${zoneId}-hit-target`);
+    root.add(group);
+    if (typeof registerInteractive === 'function') registerInteractive(group, zoneId);
+  }
+
+  // VIP arena perimeter and dividing wall.
+  const vip = SITE.bounds.vip;
+  for (const [x, z, w, d] of [
+    [(vip.minX + vip.maxX) / 2, vip.minZ, vip.maxX - vip.minX, 0.16],
+    [(vip.minX + vip.maxX) / 2, vip.maxZ, vip.maxX - vip.minX, 0.16],
+    [vip.minX, (vip.minZ + vip.maxZ) / 2, 0.16, vip.maxZ - vip.minZ],
+    [vip.maxX, (vip.minZ + vip.maxZ) / 2, 0.16, vip.maxZ - vip.minZ],
+  ]) box(root, x, slabY, z, w, vip.wallH, d, mat('vip-wall', COLORS.vipWallBlue), 'vip-perimeter-wall');
+  box(root, 8.5, slabY, -26.5, 0.14, 1.0, 13.9, mat('vip-divider', COLORS.vipWallBlue), 'vip-divider-wall');
+  // Fascia faces on all four edges, logo texture on inside and outside surfaces.
+  const logoTex = createVinsonLogoTexture({ bg: '#0d63a5', fg: '#ffffff', accent: '#69cfff', width: 1024, height: 256 });
+  const fasciaMat = textured(logoTex, { roughness: 0.7, side: THREE.DoubleSide });
+  const fasciaY = (vip.fasciaBottom + vip.fasciaTop) / 2;
+  box(root, (vip.minX + vip.maxX) / 2, vip.fasciaBottom, vip.minZ, vip.maxX - vip.minX, vip.fasciaTop - vip.fasciaBottom, 0.24, mat('vip-fascia-blue', COLORS.vipWallBlue), 'vip-fascia-north');
+  box(root, (vip.minX + vip.maxX) / 2, vip.fasciaBottom, vip.maxZ, vip.maxX - vip.minX, vip.fasciaTop - vip.fasciaBottom, 0.24, mat('vip-fascia-blue', COLORS.vipWallBlue), 'vip-fascia-south');
+  box(root, vip.minX, vip.fasciaBottom, (vip.minZ + vip.maxZ) / 2, 0.24, vip.fasciaTop - vip.fasciaBottom, vip.maxZ - vip.minZ, mat('vip-fascia-blue', COLORS.vipWallBlue), 'vip-fascia-west');
+  box(root, vip.maxX, vip.fasciaBottom, (vip.minZ + vip.maxZ) / 2, 0.24, vip.fasciaTop - vip.fasciaBottom, vip.maxZ - vip.minZ, mat('vip-fascia-blue', COLORS.vipWallBlue), 'vip-fascia-east');
+  const addSign = (x, z, w, h, rotationY = 0, texture = logoTex) => {
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), textured(texture, { side: THREE.DoubleSide, transparent: true }));
+    m.position.set(x, fasciaY, z); m.rotation.y = rotationY; root.add(m); return m;
+  };
+  for (const z of [vip.minZ - 0.13, vip.minZ + 0.13, vip.maxZ - 0.13, vip.maxZ + 0.13]) addSign(9, z, 11, 1.0, z < (vip.minZ + vip.maxZ) / 2 ? 0 : Math.PI);
+  for (const x of [vip.minX - 0.13, vip.minX + 0.13, vip.maxX - 0.13, vip.maxX + 0.13]) addSign(x, -26.5, 9, 1.0, x < 0 ? Math.PI / 2 : -Math.PI / 2);
+  const signGeo = new THREE.PlaneGeometry(0.72, 0.72);
+  for (const c of COURTS.filter(c => c.isVIP)) {
+    const sign = new THREE.Mesh(signGeo, textured(createNumberSignTexture(c.number, true), { side: THREE.DoubleSide }));
+    sign.position.set(c.x, 3.9, vip.minZ + 0.18); root.add(sign);
+  }
+
+  // VIP end stands: four stepped risers with compact bucket seats.
+  const seatMatBlack = mat('seat-black', COLORS.seatBlack, { roughness: 0.52 });
+  const makeSeat = (x, y, z, colorMat, parent = root) => {
+    box(parent, x, y, z, 0.48, 0.10, 0.43, colorMat, 'stadium-seat-base');
+    box(parent, x, y + 0.10, z - 0.16, 0.48, 0.42, 0.11, colorMat, 'stadium-seat-back');
+  };
+  for (const west of [true, false]) {
+    const x0 = west ? -10.2 : 25.6;
+    for (let row = 0; row < 4; row++) {
+      const x = x0 + (west ? row : -row) * 0.62;
+      box(root, x, slabY + row * 0.22, -26.5, 0.62, 0.22, 10.2, mat('riser', COLORS.riserOrange), 'vip-bleacher-riser');
+      for (let col = 0; col < 12; col++) makeSeat(x, slabY + row * 0.22 + 0.22, -31.0 + col * 0.78, seatMatBlack);
+    }
+  }
+
+  // Lower court west wall: foliage, corrugated top, banner and seating.
+  const lower = SITE.bounds.lower;
+  const foliageMat = textured(createFoliageWallTexture(), { side: THREE.DoubleSide });
+  const corrMat = textured(createCorrugatedTexture('#343a42'), { side: THREE.DoubleSide });
+  const wallX = -29.0;
+  box(root, wallX, slabY, 11.0, 0.18, 2.6, 19.0, foliageMat, 'lower-foliage-wall');
+  box(root, wallX, slabY + 2.6, 11.0, 0.18, 1.7, 19.0, corrMat, 'lower-corrugated-wall');
+  box(root, wallX + 0.12, slabY + 3.65, 11.0, 0.22, 1.25, 19.0, mat('banner-teal', COLORS.tealBanner), 'lower-vinson-banner');
+  const bannerTex = createVinsonLogoTexture({ bg: '#0e4d64', fg: '#ffffff', accent: '#22b8cf', width: 1024, height: 256 });
+  const banner = new THREE.Mesh(new THREE.PlaneGeometry(18.5, 1.1), textured(bannerTex, { side: THREE.DoubleSide }));
+  banner.position.set(wallX + 0.25, slabY + 4.28, 11); banner.rotation.y = Math.PI / 2; root.add(banner);
+  box(root, -28.25, slabY, 11, 0.42, 0.86, 19, mat('white-barrier', 0xf2f3f4), 'lower-white-barrier');
+  for (let i = 0; i < 25; i++) makeSeat(-27.6, slabY + 1.15, 2.0 + i * 0.75, mat('seat-blue', COLORS.seatBlue));
+
+  // Dividers with square posts and fine welded-wire grid; keep access gaps at walkways.
+  const fenceMeshMat = new THREE.MeshBasicMaterial({ color: 0x333940, wireframe: true, transparent: true, opacity: 0.54 });
+  const addFence = (x1, z1, x2, z2, height = 1.1, gaps = []) => {
+    const length = Math.hypot(x2 - x1, z2 - z1), angle = Math.atan2(x2 - x1, z2 - z1);
+    const segments = gaps.length ? [[0, gaps[0][0]], [gaps[0][1], gaps[1]?.[0] ?? length], ...(gaps[1] ? [[gaps[1][1], length]] : [])] : [[0, length]];
+    for (const [a, b] of segments) {
+      if (b <= a) continue;
+      const cx = x1 + Math.sin(angle) * (a + b) / 2, cz = z1 + Math.cos(angle) * (a + b) / 2;
+      const wire = new THREE.Mesh(new THREE.BoxGeometry(0.035, height, b - a), fenceMeshMat);
+      wire.position.set(cx, slabY + height / 2, cz); wire.rotation.y = angle; root.add(wire);
+    }
+    const count = Math.max(1, Math.floor(length / 2.6));
+    for (let i = 0; i <= count; i++) {
+      const t = i / count, x = x1 + (x2 - x1) * t, z = z1 + (z2 - z1) * t;
+      if (gaps.some(([a, b]) => { const p = t * length; return p > a - 0.08 && p < b + 0.08; })) continue;
+      box(root, x, slabY, z, 0.07, height + 0.08, 0.07, darkSteel, 'welded-fence-post');
+    }
+  };
+  for (const x of [-19.5, -10.0, -0.5]) addFence(x, 1.8, x, 20.2, 1.1, [[8.8, 10.2]]);
+  for (const x of [-0.75, 8.75, 18.25]) addFence(x, -18.2, x, -2.8, 1.1, [[-1, 1]]);
+
+  // Number plaques and north wall locker banks behind middle courts.
+  const yellowPlaqueMat = number => textured(createNumberSignTexture(number, false), { side: THREE.DoubleSide });
+  for (const c of COURTS.filter(c => !c.isVIP && c.row === 'lower')) {
+    const plaque = new THREE.Mesh(signGeo, yellowPlaqueMat(c.number));
+    plaque.position.set(c.x, 3.9, 2.1); root.add(plaque);
+  }
+  const northZ = -18.5;
+  box(root, 9, slabY, northZ, 38, 2.5, 0.18, mat('north-banner', 0xf5f6f8), 'middle-north-fascia');
+  const northTex = createVinsonLogoTexture({ bg: '#f5f6f8', fg: '#0e4d64', accent: '#16a3b5', width: 1024, height: 256 });
+  const northLogo = new THREE.Mesh(new THREE.PlaneGeometry(22, 1.5), textured(northTex, { side: THREE.DoubleSide }));
+  northLogo.position.set(9, 1.75, northZ + 0.11); root.add(northLogo);
+  for (const c of COURTS.filter(c => c.row === 'middle')) {
+    const plaque = new THREE.Mesh(signGeo, yellowPlaqueMat(c.number));
+    plaque.position.set(c.x, 3.75, -17.9); root.add(plaque);
+    for (let bank = 0; bank < 2; bank++) {
+      const bx = c.x + (bank ? 1.35 : -1.35);
+      box(root, bx, slabY, -17.6, 1.7, 1.8, 0.68, mat('locker', COLORS.warmWood), 'wood-locker-bank');
+      for (let row = 0; row < 3; row++) for (let col = 0; col < 2; col++) {
+        box(root, bx + (col ? 0.42 : -0.42), slabY + 0.25 + row * 0.5, -17.245, 0.72, 0.38, 0.035,
+          mat('locker-door', 0xc9935c), 'locker-cubby-door');
+      }
+    }
+  }
+
+  // Galvanized lattice supports, perimeter box trusses and pleated moving awnings.
+  const canopyPanels = [];
+  const awningMaterial = mat('awning', COLORS.canopyGrey, { side: THREE.DoubleSide, roughness: 0.74 });
+  const trussZones = [SITE.bounds.lower, SITE.bounds.middle, SITE.bounds.vip];
+  for (const b of trussZones) {
+    const xs = [b.minX + 0.45, b.maxX - 0.45];
+    const zs = [b.minZ + 0.45, b.maxZ - 0.45];
+    for (const x of xs) for (const z of zs) {
+      box(root, x, slabY, z, 0.22, 6.2, 0.22, steel, 'lattice-column');
+      for (let y = 0.7; y < 6.0; y += 0.85) {
+        box(root, x, slabY + y, z, 0.42, 0.045, 0.045, darkSteel, 'column-lattice-brace');
+        box(root, x, slabY + y, z, 0.045, 0.045, 0.42, darkSteel, 'column-lattice-brace');
+      }
+    }
+    const y = 6.2;
+    box(root, (b.minX + b.maxX) / 2, y - 0.12, b.minZ + 0.45, b.maxX - b.minX, 0.24, 0.24, steel, 'box-truss-long');
+    box(root, (b.minX + b.maxX) / 2, y - 0.12, b.maxZ - 0.45, b.maxX - b.minX, 0.24, 0.24, steel, 'box-truss-long');
+    box(root, b.minX + 0.45, y - 0.12, (b.minZ + b.maxZ) / 2, 0.24, 0.24, b.maxZ - b.minZ, steel, 'box-truss-cross');
+    box(root, b.maxX - 0.45, y - 0.12, (b.minZ + b.maxZ) / 2, 0.24, 0.24, b.maxZ - b.minZ, steel, 'box-truss-cross');
+    // Roof bay strips run in X; folds are repeated pleated geometry, scaled along rails.
+    const count = Math.max(1, Math.ceil((b.maxX - b.minX) / 3));
+    for (let i = 0; i < count; i++) {
+      const x = b.minX + (i + 0.5) * (b.maxX - b.minX) / count;
+      const group = new THREE.Group();
+      group.position.set(x, 5.75, (b.minZ + b.maxZ) / 2);
+      group.userData.fullWidth = (b.maxX - b.minX) / count * 0.95;
+      const folds = 16;
+      const verts = [], idx = [];
+      for (let f = 0; f <= folds; f++) {
+        const z = (f / folds - 0.5) * (b.maxZ - b.minZ - 1.2);
+        const yFold = (f % 2) ? 0.06 : -0.06;
+        verts.push(-group.userData.fullWidth / 2, yFold, z, group.userData.fullWidth / 2, yFold, z);
+        if (f < folds) { const a = f * 2; idx.push(a, a + 1, a + 2, a + 1, a + 3, a + 2); }
+      }
+      const geo = new THREE.BufferGeometry();
+      geo.setAttribute('position', new THREE.Float32BufferAttribute(verts, 3)); geo.setIndex(idx); geo.computeVertexNormals();
+      group.add(new THREE.Mesh(geo, awningMaterial));
+      // Pleat ribs catch highlights.
+      for (let f = 0; f <= folds; f++) {
+        const z = (f / folds - 0.5) * (b.maxZ - b.minZ - 1.2);
+        const rib = new THREE.Mesh(new THREE.BoxGeometry(group.userData.fullWidth, 0.035, 0.035), mat('awning-rib', COLORS.canopyLight));
+        rib.position.set(0, (f % 2) ? 0.08 : -0.04, z); group.add(rib);
+      }
+      root.add(group); canopyPanels.push(group);
+    }
+    // Rails and arm beams.
+    for (const z of [b.minZ + 0.45, b.maxZ - 0.45]) box(root, (b.minX + b.maxX) / 2, 5.62, z, b.maxX - b.minX, 0.09, 0.09, darkSteel, 'canopy-rail');
+  }
+
+  // LED housings with exactly six pooled PointLights.
+  const lights = [];
+  const fixtureMat = mat('led-housing', 0x202a36, { emissive: COLORS.ledCool, emissiveIntensity: 0.15, metalness: 0.45, roughness: 0.35 });
+  const pools = [
+    [-0.5, -26.5, 7.0], [17.5, -26.5, 7.0],
+    [-1.0, -10.5, 6.7], [18.0, -10.5, 6.7],
+    [-15.0, 11.0, 6.7], [3.0, 11.0, 6.7],
+  ];
+  for (const [x, z, y] of pools) {
+    box(root, x, y - 0.13, z, 0.72, 0.18, 0.34, fixtureMat, 'led-floodlight-fixture');
+    const light = new THREE.PointLight(COLORS.ledCool, 0, 24, 2);
+    light.position.set(x, y - 0.18, z); root.add(light); lights.push(light);
+  }
+  // Additional unlit housings along trusses/arms, sharing the same emissive material.
+  for (const [x, z] of [[-20, 2], [-9, 2], [0, 2], [6, 2], [-8, -18], [8, -18], [24, -18], [-8, -3], [8, -3], [24, -3]])
+    box(root, x, 5.9, z, 0.5, 0.16, 0.28, fixtureMat, 'led-floodlight-fixture');
+
+  let nightIntensity = 0;
+  let canopyRatio = 0.55;
+  const setCanopyRatio = ratio => {
+    canopyRatio = THREE.MathUtils.clamp(Number(ratio) || 0, 0, 1);
+    for (const panel of canopyPanels) {
+      const target = panel.userData.fullWidth * canopyRatio;
+      panel.scale.x = canopyRatio;
+      panel.position.y = 5.75 - 0.18 * canopyRatio;
+      panel.visible = canopyRatio > 0.015;
+      panel.userData.currentWidth = target;
+    }
+  };
+  const setNightIntensity = value => {
+    nightIntensity = THREE.MathUtils.clamp(Number(value) || 0, 0, 1);
+    lights.forEach(light => { light.intensity = 85 * nightIntensity; });
+    fixtureMat.emissiveIntensity = 0.15 + 2.2 * nightIntensity;
+  };
+  setCanopyRatio(canopyRatio);
+  setNightIntensity(nightIntensity);
+  return { root, setCanopyRatio, setNightIntensity };
+}
+
+return { buildCourts };
+})();
+
+// === architecture.js ===
+__mods['architecture'] = (() => {
+const {  SITE, COLORS, createVinsonLogoTexture, createFoliageWallTexture, createCorrugatedTexture  } = __mods['config'];
+
+const mat = (color, roughness = 0.72, extra = {}) => new THREE.MeshStandardMaterial({ color, roughness, ...extra });
+const box = (parent, size, pos, material, name) => {
+  const mesh = new THREE.Mesh(new THREE.BoxGeometry(...size), material);
+  mesh.position.set(...pos); if (name) mesh.name = name; mesh.castShadow = true; mesh.receiveShadow = true; parent.add(mesh); return mesh;
+};
+const cylinder = (parent, r1, r2, h, pos, material, radial = 12) => {
+  const mesh = new THREE.Mesh(new THREE.CylinderGeometry(r1, r2, h, radial), material);
+  mesh.position.set(...pos); mesh.castShadow = true; parent.add(mesh); return mesh;
+};
+function sign(parent, text, x, y, z, width, height, rotationY = 0) {
+  const texture = createVinsonLogoTexture({ bg: '#0e4d64', accent: '#22b8cf', subtitle: text, width: 1024, height: 300 });
+  const mesh = new THREE.Mesh(new THREE.PlaneGeometry(width, height), new THREE.MeshStandardMaterial({ map: texture, emissive: 0x0b4858, emissiveIntensity: 0.35, roughness: 0.5, side: THREE.DoubleSide }));
+  mesh.position.set(x, y, z); mesh.rotation.y = rotationY; parent.add(mesh); return mesh;
+}
+function archShape(width, height, radius, holeR = 0) {
+  const s = new THREE.Shape();
+  s.moveTo(0, 0); s.lineTo(width, 0); s.lineTo(width, height - radius);
+  s.absarc(width / 2, height - radius, radius, 0, Math.PI, false); s.lineTo(0, 0);
+  if (holeR) {
+    for (const [x, y] of [[width * .2, height * .42], [width * .5, height * .58], [width * .8, height * .42]]) {
+      const h = new THREE.Path(); h.absellipse(x, y, holeR, holeR, 0, Math.PI * 2, true); s.holes.push(h);
+    }
+  }
+  return s;
+}
+function extrudedArch(parent, width, height, depth, pos, material, holeR = 0, rotationY = 0) {
+  const mesh = new THREE.Mesh(new THREE.ExtrudeGeometry(archShape(width, height, Math.min(width / 2, height * .42), holeR), { depth, bevelEnabled: true, bevelSegments: 3, steps: 1, bevelSize: .07, bevelThickness: .07, curveSegments: 24 }), material);
+  mesh.position.set(...pos); mesh.rotation.y = rotationY; mesh.castShadow = true; mesh.receiveShadow = true; parent.add(mesh); return mesh;
+}
+function pointLight(parent, color, intensity, pos, distance = 14) {
+  const l = new THREE.PointLight(color, intensity, distance, 2); l.position.set(...pos); parent.add(l); return l;
+}
+function buildArchitecture(scene, registerInteractive) {
+  const root = new THREE.Group(); root.name = 'VinsonArchitecture'; scene.add(root);
+  const glowMaterials = [], lights = [];
+  const glass = () => { const m = new THREE.MeshStandardMaterial({ color: 0x152a35, metalness: .22, roughness: .18, emissive: 0xff9c52, emissiveIntensity: 0 }); glowMaterials.push(m); return m; };
+
+  // NW clubhouse
+  const cb = SITE.bounds.clubhouse, clubhouse = new THREE.Group(); clubhouse.name = 'clubhouse'; root.add(clubhouse);
+  const cx = (cb.minX + cb.maxX) / 2, cz = (cb.minZ + cb.maxZ) / 2, cw = cb.maxX - cb.minX, cd = cb.maxZ - cb.minZ;
+  const shell = mat(COLORS.clubhouseGrey), trim = mat(0xc8ced5), dark = mat(0x171c21), g1 = glass();
+  box(clubhouse, [cw, cb.height, cd], [cx, cb.height / 2, cz], shell);
+  // Facade panel seams and restrained parapet cap
+  box(clubhouse, [cw + .18, .28, cd + .18], [cx, cb.height + .12, cz], trim);
+  for (let x = cb.minX + 2; x < cb.maxX; x += 2) box(clubhouse, [.035, cb.height - .4, .04], [x, cb.height / 2, cb.minZ - .012], trim);
+  // South and east ribbon glazing, two floors
+  for (const [y, h] of [[2, 1.6], [5.9, 1.8]]) {
+    box(clubhouse, [cw - 1, h, .08], [cx, y, cb.maxZ + .025], g1);
+    box(clubhouse, [.08, h, cd - 1], [cb.maxX + .025, y, cz], g1);
+    box(clubhouse, [cw - 1, .11, .12], [cx, y - h / 2, cb.maxZ + .06], dark);
+    box(clubhouse, [cw - 1, .11, .12], [cx, y + h / 2, cb.maxZ + .06], dark);
+  }
+  // South stair curtain wall
+  box(clubhouse, [5.3, cb.height - .6, .1], [cb.minX + 3.2, cb.height / 2, cb.maxZ + .08], g1);
+  for (let y = 1.5; y < cb.height; y += 1.5) box(clubhouse, [5.4, .07, .13], [cb.minX + 3.2, y, cb.maxZ + .14], dark);
+  for (let x = cb.minX + 1; x < cb.minX + 5.7; x += 1.3) box(clubhouse, [.07, cb.height - .6, .13], [x, cb.height / 2, cb.maxZ + .14], dark);
+  // Raised square rooflights: one north, two south
+  for (const [x, z] of [[cx, cb.minZ + 4], [cx - 4.5, cb.maxZ - 4], [cx + 4.5, cb.maxZ - 4]]) {
+    box(clubhouse, [2.4, .75, 2.4], [x, cb.height + .48, z], mat(0xdce2e8));
+    box(clubhouse, [1.85, .08, 1.85], [x, cb.height + .52, z], new THREE.MeshStandardMaterial({ color: 0x89a9b8, roughness: .2, metalness: .25 }));
+  }
+  registerInteractive(clubhouse, 'clubhouse');
+
+  // South cafe frontage and reception
+  const cafe = SITE.bounds.cafe, cafeGroup = new THREE.Group(); cafeGroup.name = 'cafe_frontage'; root.add(cafeGroup);
+  const cream = mat(COLORS.creamPlaster), wood = mat(COLORS.warmWood), brick = mat(0x9b4838), steel = mat(0x20262c), shrub = mat(COLORS.foliageGreen);
+  // Arched facade segments and intersecting arc bands built as smooth extruded shapes with true porthole holes
+  extrudedArch(cafeGroup, 15, 4.2, .55, [-29.4, 0, 31.9], cream, .29);
+  extrudedArch(cafeGroup, 14.5, 4.1, .5, [-14.6, 0, 31.8], cream, .28);
+  // Intersecting transverse arch ribs
+  extrudedArch(cafeGroup, 13, 3.6, .42, [-20.5, .1, 25.1], cream, 0, Math.PI / 2);
+  // Central portal/reception, open arched reveal
+  box(cafeGroup, [8.2, 4.5, .55], [-7, 2.25, 31.9], cream);
+  box(cafeGroup, [4.4, 3.45, .7], [-7, 1.72, 31.55], mat(0x181b1c));
+  extrudedArch(cafeGroup, 5.2, 4.15, .75, [-9.6, .05, 31.3], cream);
+  box(cafeGroup, [5.6, .95, 1.25], [-7, 1.0, 29.2], mat(0x39302b));
+  box(cafeGroup, [5.75, .13, 1.4], [-7, 1.53, 29.2], mat(0x141719, .25));
+  box(cafeGroup, [5.3, 1.3, .14], [-7, 2.55, 31.15], wood);
+  for (let x = -9.25; x <= -4.75; x += 1.1) box(cafeGroup, [.75, .08, .15], [x, 2.1, 31.05], mat(COLORS.warmGlow, .3, { emissive: COLORS.warmGlow, emissiveIntensity: .65 }));
+  sign(cafeGroup, '— SPORTS CLUB —', -7, 4.0, 31.55, 7.5, 1.25);
+  // SW corner diagonal portal, planter, breeze blocks, blinds and slatted pergola
+  extrudedArch(cafeGroup, 10.8, 4.1, .65, [-29.4, 0, 26.5], cream, .32, -.23);
+  sign(cafeGroup, '— SPORTS CLUB —', -22.5, 4.15, 27.1, 8.2, 1.2, -.23);
+  box(cafeGroup, [9.5, .72, 1.15], [-24.5, .36, 23.25], brick);
+  for (let i = 0; i < 10; i++) { const x = -28.7 + i * .88; cylinder(cafeGroup, .23, .31, .62, [x, .99, 23.25], shrub, 8); }
+  box(cafeGroup, [5.6, 2.5, .18], [-14.9, 1.3, 23.2], mat(0xe8e4d9));
+  for (let x = -17.4; x < -12.5; x += .42) for (let y = .5; y < 2.5; y += .42) box(cafeGroup, [.19, .19, .22], [x, y, 23.1], mat(0x6a706c));
+  // Pergola supports and dark slatted roof
+  for (const x of [-29, -20, -12]) box(cafeGroup, [.16, 3, .16], [x, 1.5, 25.2], steel);
+  box(cafeGroup, [17, .16, 4.2], [-20.5, 3.05, 25.2], steel);
+  for (let x = -28.7; x < -12; x += .62) box(cafeGroup, [.12, .12, 4.1], [x, 3.18, 25.2], mat(0x88714d));
+  // scalloped awning valance and hanging bamboo blinds
+  for (let x = -28.7; x < -12; x += 1.05) { const b = new THREE.Mesh(new THREE.SphereGeometry(.48, 12, 8, 0, Math.PI * 2, 0, Math.PI / 2), steel); b.scale.set(1, .42, .35); b.position.set(x, 2.78, 27.22); cafeGroup.add(b); }
+  for (const x of [-27.5, -25.7, -23.9, -22.1]) for (let y = 1.3; y < 2.8; y += .12) box(cafeGroup, [.035, .055, .035], [x, y, 26.95], wood);
+  // cafe tables and curved-back chairs
+  for (const [x, z] of [[-27, 25], [-23, 25], [-18.5, 25], [-15, 25]]) {
+    cylinder(cafeGroup, .72, .72, .12, [x, .78, z], wood, 24); cylinder(cafeGroup, .08, .12, .68, [x, .4, z], steel);
+    for (const dx of [-1.05, 1.05]) {
+      cylinder(cafeGroup, .24, .3, .12, [x + dx, .48, z], wood, 16);
+      const back = new THREE.Mesh(new THREE.TorusGeometry(.24, .055, 8, 18, Math.PI), wood); back.position.set(x + dx, .78, z - .12); back.rotation.z = Math.PI; cafeGroup.add(back);
+    }
+  }
+  // Rattan pendant shades and bulbs (single pooled cafe corner light)
+  for (const x of [-27, -23, -19, -15]) { const shade = new THREE.Mesh(new THREE.SphereGeometry(.3, 16, 10, 0, Math.PI * 2, 0, Math.PI / 2), mat(0xb88a4d)); shade.scale.set(1, .62, 1); shade.position.set(x, 2.55, 25.6); cafeGroup.add(shade); const bulb = new THREE.Mesh(new THREE.SphereGeometry(.09, 10, 8), mat(0xffdfad, .2, { emissive: 0xffbd70, emissiveIntensity: .8 })); bulb.position.set(x, 2.35, 25.6); cafeGroup.add(bulb); }
+  lights.push(pointLight(cafeGroup, 0xffc477, 0, [-21, 2.4, 25.5], 17));
+  // Feather flags with weighted bases on SW sidewalk
+  for (const x of [-28.8, -26.4]) {
+    cylinder(cafeGroup, .28, .3, .18, [x, .09, 35.2], steel); cylinder(cafeGroup, .025, .025, 3.1, [x, 1.7, 35.2], steel, 8);
+    const flag = new THREE.Mesh(new THREE.PlaneGeometry(.75, 2.25, 1, 8), new THREE.MeshStandardMaterial({ color: 0x0e5965, side: THREE.DoubleSide, roughness: .65 })); flag.position.set(x + .37, 2.45, 35.2); flag.rotation.y = -.1; cafeGroup.add(flag);
+    const letters = new THREE.Mesh(new THREE.PlaneGeometry(.48, 1.2), new THREE.MeshBasicMaterial({ map: createVinsonLogoTexture({ layout: 'vertical', bg: 'transparent', width: 256, height: 512 }), transparent: true, side: THREE.DoubleSide })); letters.position.set(x + .38, 2.42, 35.22); letters.rotation.y = -.1; cafeGroup.add(letters);
+  }
+  registerInteractive(cafeGroup, 'cafe_frontage');
+
+  // SE restaurant, pavilion, service block and courtyard
+  const restaurantGroup = new THREE.Group(); restaurantGroup.name = 'restaurant_zone'; root.add(restaurantGroup);
+  const kb = SITE.bounds.kitchenBlock;
+  box(restaurantGroup, [kb.maxX - kb.minX, kb.height, kb.maxZ - kb.minZ], [(kb.minX + kb.maxX) / 2, kb.height / 2, (kb.minZ + kb.maxZ) / 2], mat(0xf0eee8));
+  // Terracotta pavilion with pitched two-slope roof
+  const pavilion = SITE.bounds.terracottaPavilion, px = (pavilion.minX + pavilion.maxX) / 2, pz = (pavilion.minZ + pavilion.maxZ) / 2;
+  box(restaurantGroup, [6.5, 2.55, 11.5], [px, 1.28, pz], mat(0xefe5d7));
+  const roofMat = mat(COLORS.terracotta);
+  for (const side of [-1, 1]) {
+    const roof = new THREE.Mesh(new THREE.BoxGeometry(3.65, .24, 12.2), roofMat);
+    roof.position.set(px + side * 1.72, 4.95, pz); roof.rotation.z = side * -.43; roof.castShadow = true; restaurantGroup.add(roof);
+    for (let z = pavilion.minZ + .35; z <= pavilion.maxZ; z += .38) {
+      const ridge = new THREE.Mesh(new THREE.CylinderGeometry(.045, .045, 3.7, 8), mat(0xa64225)); ridge.rotation.z = side * -.43; ridge.rotation.x = Math.PI / 2; ridge.position.set(px + side * 1.72, 5.06, z); restaurantGroup.add(ridge);
+    }
+  }
+  // East-facing restaurant glass facade and black mullions
+  const rb = SITE.bounds.restaurant, rx = (rb.minX + rb.maxX) / 2, rz = (rb.minZ + rb.maxZ) / 2, rw = rb.maxX - rb.minX, rd = rb.maxZ - rb.minZ;
+  const restGlass = new THREE.MeshStandardMaterial({ color: 0x1b3038, metalness: .15, roughness: .16, transparent: true, opacity: .45, emissive: 0xffa64c, emissiveIntensity: 0 }); glowMaterials.push(restGlass);
+  // Open-interior shell: solid back wall + floor + end walls so interior dining tables & yellow wall show through glass
+  box(restaurantGroup, [.25, rb.height, rd], [rb.minX + .12, rb.height / 2, rz], mat(0xe3d8c5));
+  box(restaurantGroup, [rw, .14, rd], [rx, .07, rz], mat(0xd8cfc0));
+  box(restaurantGroup, [rw, rb.height, .25], [rx, rb.height / 2, rb.minZ + .12], mat(0xe3d8c5));
+  box(restaurantGroup, [rw, rb.height, .25], [rx, rb.height / 2, rb.maxZ - .12], mat(0xe3d8c5));
+  box(restaurantGroup, [.07, rb.height - .25, rd - .4], [rb.maxX + .03, rb.height / 2, rz], restGlass);
+  for (let z = rb.minZ + .5; z < rb.maxZ; z += 1.05) box(restaurantGroup, [.1, rb.height, .055], [rb.maxX + .1, rb.height / 2, z], steel);
+  for (const y of [.12, rb.height - .08]) box(restaurantGroup, [.12, .1, rd], [rb.maxX + .11, y, rz], steel);
+  box(restaurantGroup, [rw + .8, .72, rd + .4], [rx, rb.height + .3, rz], mat(0x171b1d));
+  // Interior yellow feature wall, dining tables
+  box(restaurantGroup, [.16, 2.8, rd - .7], [rb.minX + .13, 1.45, rz], mat(0xd7ac36));
+  for (const z of [12, 16, 20, 24, 27.5]) {
+    box(restaurantGroup, [3.3, .12, 1.35], [25.5, .95, z], wood);
+    for (const x of [24.2, 26.8]) box(restaurantGroup, [.12, .85, .12], [x, .48, z], wood);
+    for (const x of [24.2, 26.8]) for (const dz of [-.95, .95]) { box(restaurantGroup, [.55, .1, .55], [x, .48, z + dz], wood); box(restaurantGroup, [.55, .65, .1], [x, .8, z + dz * 1.3], wood); }
+  }
+  // Fascia and 18 warm globes
+  box(restaurantGroup, [1.0, .85, rd + .8], [rb.maxX + .02, rb.height + .42, rz], steel);
+  for (let i = 0; i < 18; i++) {
+    const z = rb.minZ + .55 + i * (rd - 1.1) / 17;
+    const bulb = new THREE.Mesh(new THREE.SphereGeometry(.105, 12, 8), mat(0xffd291, .18, { emissive: 0xffa743, emissiveIntensity: .65 })); bulb.position.set(rb.maxX + .57, rb.height + .02, z); restaurantGroup.add(bulb);
+  }
+  lights.push(pointLight(restaurantGroup, 0xffbf6b, 0, [rb.maxX + .6, 3.3, rz], 17));
+  // Restaurant sign
+  const signCanvas = document.createElement('canvas'); signCanvas.width = 1024; signCanvas.height = 192; const ctx = signCanvas.getContext('2d');
+  ctx.fillStyle = '#14191b'; ctx.fillRect(0, 0, 1024, 192); ctx.fillStyle = '#f2c444'; ctx.font = '900 72px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('VINSON OFFICE RESTAURANT', 512, 98);
+  const st = new THREE.CanvasTexture(signCanvas); st.colorSpace = THREE.SRGBColorSpace;
+  const signMesh = new THREE.Mesh(new THREE.PlaneGeometry(5.9, 1.1), new THREE.MeshStandardMaterial({ map: st, emissive: 0x282010, emissiveIntensity: .3 })); signMesh.position.set(rb.maxX + .14, 3.15, 19.5); signMesh.rotation.y = Math.PI / 2; restaurantGroup.add(signMesh);
+  // Courtyard pergola, rails, curved planters, patio furniture
+  for (const x of [17.5, 23.5, 29]) for (const z of [25, 33]) box(restaurantGroup, [.13, 2.6, .13], [x, 1.3, z], steel);
+  for (const z of [25, 33]) box(restaurantGroup, [11.7, .12, .12], [23.25, 2.6, z], steel);
+  for (const x of [17.5, 29]) box(restaurantGroup, [.12, .12, 8], [x, 2.6, 29], steel);
+  for (let x = 18; x < 29; x += .65) box(restaurantGroup, [.1, .1, 8.2], [x, 2.68, 29], wood);
+  const planterMat = mat(0xf1eee6);
+  for (const [x, z, rot] of [[18, 25.5, 0], [28.5, 25.5, 0], [18.5, 32.7, 0], [28, 32.7, 0]]) {
+    const p = new THREE.Mesh(new THREE.CylinderGeometry(.78, .88, .62, 24, 1, false, 0, Math.PI), planterMat); p.position.set(x, .34, z); p.rotation.y = rot; restaurantGroup.add(p);
+    for (let i = 0; i < 6; i++) { const leaf = new THREE.Mesh(new THREE.SphereGeometry(.32, 8, 6), shrub); leaf.scale.set(.7, 1.5, .7); leaf.position.set(x + Math.cos(i) * .36, .95, z + Math.sin(i) * .36); restaurantGroup.add(leaf); }
+  }
+  for (const [x, z] of [[19.5, 28], [26.5, 28], [19.5, 31], [26.5, 31]]) { cylinder(restaurantGroup, .66, .66, .12, [x, .78, z], wood, 20); cylinder(restaurantGroup, .08, .12, .7, [x, .4, z], steel); }
+  // Majestic branching courtyard tree
+  const treeX = SITE.bounds.courtyard.treePos.x, treeZ = SITE.bounds.courtyard.treePos.z;
+  cylinder(restaurantGroup, .38, .62, 5.8, [treeX, 2.9, treeZ], mat(0x705038), 12);
+  for (let i = 0; i < 7; i++) {
+    const a = i * Math.PI * 2 / 7, length = 2.5 + (i % 3) * .25;
+    const branch = new THREE.Mesh(new THREE.CylinderGeometry(.09, .24, length, 8), mat(0x76543a)); branch.position.set(treeX + Math.cos(a) * length * .35, 4.5 + (i % 2) * .45, treeZ + Math.sin(a) * length * .35); branch.rotation.z = Math.cos(a) * -.65; branch.rotation.x = Math.sin(a) * .65; restaurantGroup.add(branch);
+    const crown = new THREE.Mesh(new THREE.IcosahedronGeometry(1.45 + (i % 2) * .2, 1), mat(i % 2 ? 0x357c32 : 0x4b983d)); crown.scale.set(1.2, .8, 1); crown.position.set(treeX + Math.cos(a) * 1.5, 5.65 + (i % 2) * .4, treeZ + Math.sin(a) * 1.5); crown.castShadow = true; restaurantGroup.add(crown);
+  }
+  registerInteractive(restaurantGroup, 'restaurant_zone');
+
+  // Restroom and shower block
+  const restroom = SITE.bounds.restroom, wash = new THREE.Group(); wash.name = 'restroom_block'; root.add(wash);
+  const wx = (restroom.minX + restroom.maxX) / 2, wz = (restroom.minZ + restroom.maxZ) / 2, ww = restroom.maxX - restroom.minX, wd = restroom.maxZ - restroom.minZ;
+  box(wash, [ww, restroom.height, wd], [wx, restroom.height / 2, wz], mat(COLORS.darkMarble));
+  // Open south-facing central alcove; side cubicle blocks
+  box(wash, [5.5, 3.0, .15], [wx, 1.65, restroom.minZ + .04], mat(COLORS.taupeTile));
+  for (let x = restroom.minX + .25; x < restroom.maxX - .2; x += 1.1) box(wash, [.045, restroom.height - .6, .055], [x, restroom.height / 2, restroom.maxZ + .03], mat(0x505953));
+  // louvered cubicle doors on either side of open basin niche
+  for (const x of [13.1, 15.4, 23.6, 26]) {
+    box(wash, [1.55, 2.55, .16], [x, 1.32, restroom.minZ + .08], mat(0x293238));
+    for (let y = .38; y < 2.45; y += .2) box(wash, [1.35, .055, .04], [x, y, restroom.minZ - .02], mat(0x8b9693));
+    box(wash, [.045, .28, .045], [x + .55, 1.35, restroom.minZ - .07], mat(0xc3a866));
+  }
+  // Washbasin alcove cabinet and marble counter
+  box(wash, [5.4, 1.05, 1.05], [wx, .72, restroom.minZ + .75], mat(0x263a43));
+  box(wash, [5.8, .15, 1.25], [wx, 1.3, restroom.minZ + .75], mat(0x171c20, .22));
+  for (const x of [wx - 1.35, wx + 1.35]) {
+    const sink = new THREE.Mesh(new THREE.SphereGeometry(.47, 24, 14), mat(0xf1f0eb, .24)); sink.scale.set(1.15, .38, .72); sink.position.set(x, 1.43, restroom.minZ + .72); wash.add(sink);
+    const mirror = new THREE.Mesh(new THREE.SphereGeometry(.47, 20, 14), new THREE.MeshStandardMaterial({ color: 0xf1f7f5, emissive: 0xb9e8f0, emissiveIntensity: 1.1, roughness: .2 })); mirror.scale.set(.67, 1.2, .18); mirror.position.set(x + .05, 2.45, restroom.minZ + .16); mirror.rotation.z = x < wx ? -.15 : .13; wash.add(mirror);
+  }
+  const fasciaTexture = createCorrugatedTexture('#f1f0eb');
+  const fascia = new THREE.Mesh(new THREE.BoxGeometry(ww + .8, .65, wd + .8), new THREE.MeshStandardMaterial({ map: fasciaTexture, color: 0xffffff, roughness: .8 })); fascia.position.set(wx, restroom.height + .12, wz); wash.add(fascia);
+  lights.push(pointLight(wash, 0xffd7a1, 0, [wx, 2.5, restroom.minZ + .35], 9));
+  registerInteractive(wash, 'restroom_block');
+
+  function setNightIntensity(v) {
+    const n = THREE.MathUtils.clamp(v, 0, 1);
+    for (const material of glowMaterials) material.emissiveIntensity = n * (material === restGlass ? 0.65 : 0.95);
+    for (const light of lights) light.intensity = n * (light === lights[1] ? 2.4 : 1.8);
+  }
+  return { root, setNightIntensity };
+}
+
+return { buildArchitecture };
+})();
+
+// === environment.js ===
+__mods['environment'] = (() => {
+const {  SITE, COLORS, createSidewalkTileTexture, createRoadTexture  } = __mods['config'];
+
+const box = (parent, size, pos, material) => { const m = new THREE.Mesh(new THREE.BoxGeometry(...size), material); m.position.set(...pos); m.receiveShadow = true; m.castShadow = true; parent.add(m); return m; };
+const standard = (color, roughness = .8, extra = {}) => new THREE.MeshStandardMaterial({ color, roughness, ...extra });
+function buildEnvironment(scene) {
+  const root = new THREE.Group(); root.name = 'VinsonEnvironment'; scene.add(root);
+  const nightMaterials = [], lamps = [];
+  const ground = new THREE.Mesh(new THREE.PlaneGeometry(480, 480), standard(0x68756b)); ground.rotation.x = -Math.PI / 2; ground.position.y = -.22; ground.receiveShadow = true; root.add(ground);
+  // Outer neighborhood blocks and park islands soften the horizon beyond the street grid.
+  const urban = standard(0x777b78), park = standard(0x476b48), curbMat = standard(0xb9b8b0);
+  for (const [x, z, w, d, h] of [[-88, -78, 36, 30, 10], [-45, -94, 30, 34, 8], [48, -91, 34, 30, 12], [94, -62, 26, 38, 9], [105, 20, 34, 42, 13], [86, 91, 42, 28, 10], [18, 97, 38, 32, 8], [-74, 88, 38, 32, 11], [-105, 26, 28, 44, 8], [-95, -17, 32, 35, 12]]) {
+    box(root, [w, h, d], [x, h / 2 - .22, z], urban);
+  }
+  for (const [x, z, w, d] of [[-75, -50, 38, 24], [64, -48, 34, 28], [-74, 53, 40, 24], [67, 56, 38, 28], [112, -2, 20, 24], [-113, -50, 18, 24]]) {
+    const p = new THREE.Mesh(new THREE.PlaneGeometry(w, d), park); p.rotation.x = -Math.PI / 2; p.position.set(x, -.205, z); root.add(p);
+    for (let i = 0; i < 9; i++) { const tx = x - w * .4 + (i % 3) * w * .38, tz = z - d * .34 + Math.floor(i / 3) * d * .32; const trunk = new THREE.Mesh(new THREE.CylinderGeometry(.16, .26, 2.6, 7), standard(0x66523d)); trunk.position.set(tx, 1.08, tz); root.add(trunk); const crown = new THREE.Mesh(new THREE.SphereGeometry(1.15, 8, 6), standard(0x3d7839)); crown.position.set(tx, 2.6, tz); crown.scale.y = .8; root.add(crown); }
+  }
+  const sideTex = createSidewalkTileTexture(), roadTex = createRoadTexture();
+  sideTex.anisotropy = 8; roadTex.anisotropy = 8;
+  const sidewalkMat = new THREE.MeshStandardMaterial({ map: sideTex, color: 0xffffff, roughness: .9 });
+  const roadMat = new THREE.MeshStandardMaterial({ map: roadTex, color: 0xffffff, roughness: .95 });
+  // Four sidewalk bands, continuous curbs, then a 10m two-lane road outside them.
+  const halfW = SITE.lotWidth / 2, halfD = SITE.lotDepth / 2, sw = SITE.sidewalkWidth, rw = SITE.roadWidth;
+  const sidewalkY = SITE.elevations.sidewalk, roadY = SITE.elevations.road;
+  const horizontalLen = SITE.lotWidth + 2 * sw, verticalLen = SITE.lotDepth + 2 * sw;
+  for (const sign of [-1, 1]) {
+    const zSide = sign * (halfD + sw / 2), xRoad = sign * (halfW + sw + rw / 2);
+    const xSide = sign * (halfW + sw / 2), zRoad = sign * (halfD + sw + rw / 2);
+    const sidewalkH = new THREE.Mesh(new THREE.PlaneGeometry(horizontalLen, sw), sidewalkMat); sidewalkH.rotation.x = -Math.PI / 2; sidewalkH.position.set(0, sidewalkY, zSide); root.add(sidewalkH);
+    const sidewalkV = new THREE.Mesh(new THREE.PlaneGeometry(sw, verticalLen), sidewalkMat); sidewalkV.rotation.x = -Math.PI / 2; sidewalkV.position.set(xSide, sidewalkY, 0); root.add(sidewalkV);
+    const roadH = new THREE.Mesh(new THREE.PlaneGeometry(horizontalLen + 2 * rw, rw), roadMat); roadH.rotation.x = -Math.PI / 2; roadH.position.set(0, roadY, zRoad); root.add(roadH);
+    const roadV = new THREE.Mesh(new THREE.PlaneGeometry(rw, verticalLen + 2 * rw), roadMat); roadV.rotation.x = -Math.PI / 2; roadV.position.set(xRoad, roadY, 0); root.add(roadV);
+    // Explicit broken white lane marks preserve clear dashed center lines on all road runs.
+    for (let p = -35; p <= 35; p += 7) {
+      box(root, [2.8, .025, .14], [p, roadY + .015, zRoad], standard(0xf4f5f2));
+      box(root, [.14, .025, 2.8], [xRoad, roadY + .015, p], standard(0xf4f5f2));
+    }
+    box(root, [horizontalLen, .18, .22], [0, sidewalkY - .02, sign * halfD], curbMat);
+    box(root, [.22, .18, verticalLen], [sign * halfW, sidewalkY - .02, 0], curbMat);
+  }
+
+  // 22 square white palm planters around the four sidewalks.
+  const palmPositions = [];
+  for (let i = 0; i < 6; i++) { const x = -25 + i * 10; palmPositions.push([x, -halfD - 2.25], [x, halfD + 2.25]); }
+  for (let i = 0; i < 5; i++) { const z = -24 + i * 12; palmPositions.push([-halfW - 2.25, z], [halfW + 2.25, z]); }
+  const planterGeo = new THREE.BoxGeometry(1.45, .34, 1.45), planterMat = standard(0xf0eee7), soilMat = standard(0x44392b);
+  const trunkGeo = new THREE.CylinderGeometry(.12, .2, 4.6, 8), trunkMat = standard(COLORS.palmTrunk);
+  const frondGeo = new THREE.ConeGeometry(.18, 3.4, 7, 1); frondGeo.translate(0, 1.7, 0);
+  const frondMat = standard(COLORS.palmLeaf, .76, { side: THREE.DoubleSide });
+  const planters = new THREE.InstancedMesh(planterGeo, planterMat, palmPositions.length); const soils = new THREE.InstancedMesh(new THREE.BoxGeometry(1.22, .08, 1.22), soilMat, palmPositions.length); const trunks = new THREE.InstancedMesh(trunkGeo, trunkMat, palmPositions.length); const fronds = new THREE.InstancedMesh(frondGeo, frondMat, palmPositions.length * 9);
+  const dummy = new THREE.Object3D();
+  palmPositions.forEach(([x, z], i) => {
+    dummy.position.set(x, .17, z); dummy.updateMatrix(); planters.setMatrixAt(i, dummy.matrix);
+    dummy.position.set(x, .37, z); dummy.updateMatrix(); soils.setMatrixAt(i, dummy.matrix);
+    dummy.position.set(x, 2.75, z); dummy.updateMatrix(); trunks.setMatrixAt(i, dummy.matrix);
+    for (let f = 0; f < 9; f++) {
+      const angle = f * Math.PI * 2 / 9, lean = .28 + .1 * (f % 3);
+      dummy.position.set(x + Math.cos(angle) * .36, 4.95, z + Math.sin(angle) * .36); dummy.rotation.set(Math.sin(angle) * lean, angle, -Math.cos(angle) * lean); dummy.scale.set(1, .72 + (f % 3) * .08, 1); dummy.updateMatrix(); fronds.setMatrixAt(i * 9 + f, dummy.matrix);
+    }
+  });
+  for (const m of [planters, soils, trunks, fronds]) { m.castShadow = true; m.receiveShadow = true; root.add(m); }
+  planters.instanceMatrix.needsUpdate = soils.instanceMatrix.needsUpdate = trunks.instanceMatrix.needsUpdate = fronds.instanceMatrix.needsUpdate = true;
+  // Tropical planting pockets near the cafe and restaurant frontage.
+  const leafMat = standard(0x39833b), leafGeo = new THREE.SphereGeometry(.42, 9, 7);
+  for (const [x, z] of [[-28, 23], [-25, 23], [-21, 23], [-17, 23], [18.2, 24.2], [28.4, 24.2], [18.3, 33.2], [28.3, 33.1]]) {
+    for (let i = 0; i < 5; i++) { const leaf = new THREE.Mesh(leafGeo, leafMat); leaf.scale.set(.65, 1.25, .7); leaf.position.set(x + Math.cos(i * 1.25) * .42, .52 + (i % 2) * .2, z + Math.sin(i * 1.25) * .42); root.add(leaf); }
+  }
+  // Eight streetlamps, each point light controlled as one pooled source per pole.
+  const poleMat = standard(0x30363a), bulbMat = new THREE.MeshStandardMaterial({ color: 0xffdfad, emissive: 0xffba61, emissiveIntensity: 0 }); nightMaterials.push(bulbMat);
+  const lampPositions = [[-24, -44], [-8, -44], [9, -44], [25, -44], [-24, 44], [-7, 44], [10, 44], [25, 44]];
+  for (const [x, z] of lampPositions) {
+    const pole = new THREE.Mesh(new THREE.CylinderGeometry(.08, .13, 5.2, 8), poleMat); pole.position.set(x, 2.6, z); root.add(pole);
+    const arm = new THREE.Mesh(new THREE.BoxGeometry(.9, .09, .09), poleMat); arm.position.set(x + .35, 5.12, z); root.add(arm);
+    const bulb = new THREE.Mesh(new THREE.SphereGeometry(.17, 12, 8), bulbMat); bulb.position.set(x + .68, 4.98, z); root.add(bulb);
+    const light = new THREE.PointLight(0xffc777, 0, 13, 2); light.position.copy(bulb.position); root.add(light); lamps.push(light);
+  }
+  // Concrete utility pole 27 at the southwest corner with modest overhead wires.
+  const ux = -33.5, uz = 34.5;
+  const utility = new THREE.Mesh(new THREE.CylinderGeometry(.24, .34, 8.5, 10), standard(0x96958d)); utility.position.set(ux, 4.25, uz); root.add(utility);
+  const canvas = document.createElement('canvas'); canvas.width = 256; canvas.height = 128; const ctx = canvas.getContext('2d'); ctx.fillStyle = '#78766d'; ctx.fillRect(0, 0, 256, 128); ctx.fillStyle = '#f5f0df'; ctx.font = '900 94px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('27', 128, 67);
+  const numTex = new THREE.CanvasTexture(canvas); numTex.colorSpace = THREE.SRGBColorSpace;
+  const marker = new THREE.Mesh(new THREE.PlaneGeometry(.78, .42), new THREE.MeshBasicMaterial({ map: numTex, side: THREE.DoubleSide })); marker.position.set(ux, 5.7, uz - .27); root.add(marker);
+  for (const [a, mid, b] of [
+    [[-33.5, 8.1, 34.5], [-33.5, 7.6, 10], [-33.5, 8.1, -18]],
+    [[-33.5, 7.7, 34.5], [-33.5, 7.2, 10], [-33.5, 7.7, -18]],
+    [[-33.5, 8.1, 34.5], [-10, 7.6, 37.5], [16, 8.1, 37.5]],
+  ]) {
+    const curve = new THREE.QuadraticBezierCurve3(new THREE.Vector3(...a), new THREE.Vector3(...mid), new THREE.Vector3(...b));
+    const wire = new THREE.Mesh(new THREE.TubeGeometry(curve, 24, .018, 5, false), standard(0x35393a));
+    root.add(wire);
+  }
+  function setNightIntensity(v) {
+    const n = THREE.MathUtils.clamp(v, 0, 1); for (const m of nightMaterials) m.emissiveIntensity = n * 1.8; for (const l of lamps) l.intensity = n * 1.25;
+  }
+  function update(elapsed) {
+    const dummy = new THREE.Object3D();
+    palmPositions.forEach(([x, z], i) => {
+      for (let f = 0; f < 9; f++) {
+        const angle = f * Math.PI * 2 / 9, lean = .28 + .1 * (f % 3), sway = Math.sin(elapsed * 1.1 + i * .73 + f * .6) * .12;
+        dummy.position.set(x + Math.cos(angle) * .36 + Math.cos(angle) * sway, 4.95, z + Math.sin(angle) * .36 + Math.sin(angle) * sway);
+        dummy.rotation.set(Math.sin(angle) * (lean + sway * .15), angle, -Math.cos(angle) * (lean + sway * .15)); dummy.scale.set(1, .72 + (f % 3) * .08, 1); dummy.updateMatrix(); fronds.setMatrixAt(i * 9 + f, dummy.matrix);
+      }
+    });
+    fronds.instanceMatrix.needsUpdate = true;
+  }
+  return { root, setNightIntensity, update };
+}
+
+return { buildEnvironment };
+})();
+
+// === livingWorld.js ===
+__mods['livingWorld'] = (() => {
+const {  COURTS, COLORS  } = __mods['config'];
+
+const mat = (color, extra = {}) => new THREE.MeshStandardMaterial({ color, roughness: 0.78, ...extra });
+const sphere = new THREE.SphereGeometry(1, 8, 6);
+const box = new THREE.BoxGeometry(1, 1, 1);
+const cyl = new THREE.CylinderGeometry(0.045, 0.055, 0.42, 6);
+const shirts = [0x18a7a0, 0xe36b45, 0x345e9b, 0xf0bd3f, 0xa3528a, 0x71a85b];
+
+function character(parent, x, z, color, scale = 1, seated = false) {
+  const g = new THREE.Group(); g.position.set(x, 0, z); g.scale.setScalar(scale); parent.add(g);
+  const shirt = mat(color), skin = mat(0xc99470), shorts = mat(0x27313d), limbs = mat(0xb88362);
+  const torso = new THREE.Mesh(box, shirt); torso.scale.set(0.32, 0.48, 0.2); torso.position.y = seated ? 0.85 : 1.08; g.add(torso);
+  const head = new THREE.Mesh(sphere, skin); head.scale.set(0.14, 0.17, 0.14); head.position.set(0, seated ? 1.28 : 1.48, 0); g.add(head);
+  const hips = new THREE.Mesh(box, shorts); hips.scale.set(0.3, 0.2, 0.2); hips.position.y = seated ? 0.62 : 0.78; g.add(hips);
+  const limbsGroup = new THREE.Group(); limbsGroup.position.y = 0.72; g.add(limbsGroup);
+  const legs = [];
+  for (const side of [-1, 1]) { const leg = new THREE.Mesh(cyl, shorts); leg.position.set(side * 0.09, -0.27, 0); limbsGroup.add(leg); legs.push(leg); }
+  const arms = [];
+  for (const side of [-1, 1]) { const arm = new THREE.Mesh(cyl, limbs); arm.position.set(side * 0.23, 0.2, 0); arm.rotation.z = side * -0.4; g.add(arm); arms.push(arm); }
+  return { group: g, legs, arms, seated };
+}
+
+function makeCar(parent, x, z, color = 0xaeb6be, scale = 1) {
+  const g = new THREE.Group(); g.position.set(x, 0, z); g.scale.setScalar(scale); parent.add(g);
+  const body = new THREE.Mesh(box, mat(color, { metalness: 0.35 })); body.scale.set(3.4, 0.72, 1.55); body.position.y = 0.65; g.add(body);
+  const cabin = new THREE.Mesh(box, mat(0x253541, { metalness: 0.25, roughness: 0.28 })); cabin.scale.set(1.65, 0.62, 1.28); cabin.position.set(-0.1, 1.25, 0); g.add(cabin);
+  for (const wx of [-1.1, 1.1]) for (const wz of [-0.8, 0.8]) { const w = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.32, 0.16, 10), mat(0x17191c)); w.rotation.x = Math.PI / 2; w.position.set(wx, 0.35, wz); g.add(w); }
+  const lamps = [];
+  for (const side of [-1, 1]) { const h = new THREE.Mesh(box, new THREE.MeshBasicMaterial({ color: 0xfff2c2 })); h.scale.set(0.1, 0.16, 0.28); h.position.set(1.73, 0.72, side * 0.48); g.add(h); lamps.push(h); const t = new THREE.Mesh(box, new THREE.MeshBasicMaterial({ color: 0x8f1c20 })); t.scale.set(0.08, 0.15, 0.25); t.position.set(-1.73, 0.7, side * 0.48); g.add(t); lamps.push(t); }
+  return { group: g, lamps };
+}
+function buildLivingWorld(scene) {
+  const root = new THREE.Group(); root.name = 'living-world'; scene.add(root);
+  const active = new Set([1, 3, 6, 7, 9, 10]), players = [], balls = [];
+  for (const court of COURTS.filter(c => active.has(c.number))) {
+    const group = new THREE.Group(); group.position.set(court.x, 0.11, court.z); root.add(group);
+    const isEW = court.orientation === 'EW';
+    const sides = isEW ? [[-2.5, 0], [2.5, 0]] : [[0, -3.2], [0, 3.2]];
+    const count = court.isVIP ? 4 : 2;
+    for (let i = 0; i < count; i++) {
+      const side = sides[i % 2], offset = i > 1 ? (i % 2 ? -0.9 : 0.9) : 0;
+      const p = character(group, side[0] + (isEW ? 0 : offset), side[1] + (isEW ? offset : 0), shirts[(court.number + i) % shirts.length], 0.82);
+      p.court = court; p.phase = Math.random() * Math.PI * 2; players.push(p);
+      const paddle = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.28, 0.045), mat(0x192d3a)); paddle.position.set(0.33, 1.02, 0.1); paddle.rotation.z = -0.35; p.group.add(paddle); p.paddle = paddle;
+    }
+    const net = new THREE.Mesh(box, mat(0x263d48)); net.scale.set(isEW ? 0.07 : 6.7, 0.72, isEW ? 6.2 : 0.07); net.position.y = 0.36; group.add(net);
+    const ball = new THREE.Mesh(new THREE.SphereGeometry(0.12, 10, 8), new THREE.MeshStandardMaterial({ color: 0xd9ff00, emissive: 0x718c00, emissiveIntensity: 0.45, roughness: 0.3 })); group.add(ball);
+    balls.push({ ball, group, phase: Math.random() * Math.PI * 2, isEW });
+  }
+  const walkers = [];
+  const paths = [ [[-27,-0.4],[27,-0.4]], [[-26,24],[-15,24],[3,26],[14,29]], [[14,7],[14,22],[21,25],[28,27]], [[-28,19],[-18,20],[-15,28]], [[-9,-1],[10,-1],[24,-1]] ];
+  for (let i = 0; i < 18; i++) {
+    const path = paths[i % paths.length].map(p => new THREE.Vector3(p[0] + (i % 3 - 1) * 0.45, 0, p[1] + (i % 2) * 0.55));
+    const p = character(root, path[0].x, path[0].z, shirts[i % shirts.length], 0.78 + (i % 4) * 0.08);
+    walkers.push({ ...p, path, segment: 0, wait: (i % 5) * 0.7, speed: 0.65 + (i % 4) * 0.12 });
+  }
+  const spectators = [];
+  for (let i = 0; i < 26; i++) { const z = -33 + (i % 2) * 7, x = -8 + Math.floor(i / 2) * 2.7; spectators.push(character(root, x, z, shirts[i % shirts.length], 0.72, true)); }
+  for (const [x,z] of [[-24,27],[-18,29],[-8,29],[1,28],[10,30],[24,22],[26,25],[26,28]]) spectators.push(character(root, x, z, shirts[(x + 40) % shirts.length], 0.72, true));
+  // Five silver wagons and two small motorbikes staged along the campus edges.
+  for (const [x,z,rot] of [[-27,4,Math.PI/2],[-16,4,Math.PI/2],[1,22,0],[8,22,0],[27,3,Math.PI/2]]) { const c = makeCar(root,x,z,0xb7bec5,0.92); c.group.rotation.y = rot; }
+  for (const [x,z] of [[-26,15],[25,16]]) { const m = new THREE.Group(); m.position.set(x,0,z); root.add(m); const frame = new THREE.Mesh(box,mat(0x26343b)); frame.scale.set(1.15,0.28,0.38); frame.position.y=.65; m.add(frame); for(const dx of [-.42,.42]) { const w=new THREE.Mesh(new THREE.CylinderGeometry(.19,.19,.12,8),mat(0x17191c)); w.rotation.x=Math.PI/2; w.position.set(dx,.2,0); m.add(w); } }
+  const loop = [[-34,-39],[34,-39],[34,39],[-34,39]], moving = [];
+  for (let i=0;i<5;i++) moving.push({ ...makeCar(root,0,0,[0xaab6c0,0x315c70,0x9b5540,0x424d59,0xeee7d9][i],0.86), phase:i/5 });
+  let night = 0;
+  return {
+    root,
+    setNightIntensity(v) { night = THREE.MathUtils.clamp(v,0,1); for(const car of moving) for(const lamp of car.lamps) lamp.material.color.setHex(lamp.position.x > 0 ? 0xfff4c8 : 0xff302b).multiplyScalar(0.35 + night * 2.8); },
+    update(dt, elapsed) {
+      for (const p of players) { const t=elapsed*2.2+p.phase, swing=Math.max(0,Math.sin(t*0.72))**8; p.group.position.y=0.02*Math.abs(Math.sin(t)); p.legs[0].rotation.x=Math.sin(t)*0.28; p.legs[1].rotation.x=-Math.sin(t)*0.28; p.arms[0].rotation.z=-0.35-swing*0.9; p.paddle.rotation.z=-0.35-swing*0.7; }
+      for (const b of balls) { const t=(elapsed*0.42+b.phase/(Math.PI*2))%1, direction=t<0.5?1:-1, u=t<0.5?t*2:(1-t)*2, distance=5.5; b.ball.position.set(b.isEW?direction*(u-.5)*distance:Math.sin(b.phase)*0.8,0.45+Math.sin(u*Math.PI)*1.7,b.isEW?Math.sin(b.phase)*0.8:direction*(u-.5)*distance); }
+      for (const p of walkers) { if(p.wait>0){p.wait-=dt;continue;} const target=p.path[(p.segment+1)%p.path.length], dx=target.x-p.group.position.x,dz=target.z-p.group.position.z,d=Math.hypot(dx,dz); if(d<0.18){p.segment=(p.segment+1)%p.path.length;p.wait=0.6+Math.random()*2;continue;} const step=Math.min(d,p.speed*dt);p.group.position.x+=dx/d*step;p.group.position.z+=dz/d*step;p.group.rotation.y=Math.atan2(dx,dz);const stride=elapsed*8+p.segment;p.legs[0].rotation.x=Math.sin(stride)*.55;p.legs[1].rotation.x=-Math.sin(stride)*.55; }
+      const per=2*(68+60), road=[[-35,-39],[35,-39],[35,39],[-35,39]], lengths=[70,78,70,78];
+      for(const c of moving){let d=((elapsed*2.7+c.phase*per)%per), seg=0;while(d>lengths[seg]){d-=lengths[seg++];}const a=road[seg],bb=road[(seg+1)%4],u=d/lengths[seg];c.group.position.set(a[0]+(bb[0]-a[0])*u,0,a[1]+(bb[1]-a[1])*u);c.group.rotation.y=Math.atan2(bb[0]-a[0],bb[1]-a[1]);}
+    }
+  };
+}
+
+return { buildLivingWorld };
+})();
+
+// === atmosphere.js ===
+__mods['atmosphere'] = (() => {
+const {  WEATHER_MODES  } = __mods['config'];
+function createAtmosphere(scene, renderer, hooks = {}) {
+  const modes = {
+    day: { zenith:0x347fc2,horizon:0xb8d9e9,fog:0xb6d4e3,density:0.0018,hemi:0xd9ecff,ground:0x676451,sun:0xfff0cf,pos:[-25,42,18],night:0,rain:0 },
+    sunset: { zenith:0x493c70,horizon:0xf5a071,fog:0xd49b87,density:0.0028,hemi:0xf9b98a,ground:0x504033,sun:0xff8750,pos:[-34,9,24],night:.48,rain:0 },
+    night: { zenith:0x071126,horizon:0x34455b,fog:0x202b3c,density:0.0034,hemi:0x8195bd,ground:0x202631,sun:0xc9d7ff,pos:[-20,30,-30],night:1,rain:0 },
+    rain: { zenith:0x343d4b,horizon:0x727d87,fog:0x6c7680,density:0.009,hemi:0xaeb8c1,ground:0x34383b,sun:0x9eacbd,pos:[-20,28,16],night:.18,rain:1 },
+  };
+  const uniforms={uZenith:{value:new THREE.Color()},uHorizon:{value:new THREE.Color()},uSun:{value:new THREE.Vector3(.3,.8,.1)}};
+  const sky=new THREE.Mesh(new THREE.SphereGeometry(250,32,16),new THREE.ShaderMaterial({ side:THREE.BackSide,depthWrite:false,uniforms,vertexShader:'varying vec3 vWorld; void main(){ vec4 w=modelMatrix*vec4(position,1.0); vWorld=w.xyz; gl_Position=projectionMatrix*viewMatrix*w; }',fragmentShader:'uniform vec3 uZenith; uniform vec3 uHorizon; uniform vec3 uSun; varying vec3 vWorld; void main(){ float h=normalize(vWorld).y; float g=smoothstep(-0.12,0.82,h); vec3 c=mix(uHorizon,uZenith,g); float glow=pow(max(dot(normalize(vWorld),normalize(uSun)),0.0),48.0); c+=vec3(1.0,0.63,0.32)*glow*0.28; gl_FragColor=vec4(c,1.0); }'})); scene.add(sky);
+  const hemi=new THREE.HemisphereLight(0xffffff,0x59604d,1.1);scene.add(hemi);
+  const sun=new THREE.DirectionalLight(0xffefcf,2.1);sun.position.set(-25,42,18);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.camera.left=-50;sun.shadow.camera.right=50;sun.shadow.camera.top=50;sun.shadow.camera.bottom=-50;scene.add(sun);
+  const count=1200, positions=new Float32Array(count*3), velocities=new Float32Array(count);const rainGeo=new THREE.BufferGeometry();rainGeo.setAttribute('position',new THREE.BufferAttribute(positions,3));const rain=new THREE.Points(rainGeo,new THREE.PointsMaterial({color:0xd5eaff,size:.095,transparent:true,opacity:.65,depthWrite:false}));rain.visible=false;scene.add(rain);
+  let mode='day', target=modes.day, enabled=false,musicEnabled=true,volume=.24,ctx=null,master=null, rainNoise=null,noiseGain=null, lightning=0, chordTimer=0, birdTimer=0, popTimer=0;
+  const color=new THREE.Color();
+  function setMode(next){if(modes[next]){mode=next;target=modes[next];rain.visible=next==='rain';}}
+  function audioInit(){if(ctx)return;const AC=globalThis.AudioContext||globalThis.webkitAudioContext;if(!AC)return;ctx=new AC();master=ctx.createGain();master.gain.value=volume;master.connect(ctx.destination);const filter=ctx.createBiquadFilter();filter.type='lowpass';filter.frequency.value=520;const osc1=ctx.createOscillator(),osc2=ctx.createOscillator(),g=ctx.createGain();osc1.type='sine';osc2.type='triangle';osc1.frequency.value=110;osc2.frequency.value=164.81;g.gain.value=0;osc1.connect(g);osc2.connect(g);g.connect(filter);filter.connect(master);osc1.start();osc2.start();
+    const buffer=ctx.createBuffer(1,ctx.sampleRate*2,ctx.sampleRate),data=buffer.getChannelData(0);for(let i=0;i<data.length;i++)data[i]=Math.random()*2-1;rainNoise=ctx.createBufferSource();rainNoise.buffer=buffer;rainNoise.loop=true;const nf=ctx.createBiquadFilter();nf.type='lowpass';nf.frequency.value=900;noiseGain=ctx.createGain();noiseGain.gain.value=0;rainNoise.connect(nf);nf.connect(noiseGain);noiseGain.connect(master);rainNoise.start();
+    ctx._pad=g;ctx._filter=filter;ctx._osc=[osc1,osc2];ctx._chords=[[110,164.81,220],[130.81,164.81,196],[98,146.83,196],[116.54,174.61,233.08]];
+  }
+  function tone(freq,duration=.16,amp=.018,type='sine'){if(!ctx||!enabled)return;const o=ctx.createOscillator(),g=ctx.createGain();o.type=type;o.frequency.value=freq;g.gain.setValueAtTime(.0001,ctx.currentTime);g.gain.exponentialRampToValueAtTime(amp,ctx.currentTime+.025);g.gain.exponentialRampToValueAtTime(.0001,ctx.currentTime+duration);o.connect(g);g.connect(master);o.start();o.stop(ctx.currentTime+duration+.03);}
+  function setAudioEnabled(on){enabled=!!on;if(enabled){audioInit();ctx?.resume().catch(()=>{});}else if(ctx)ctx.suspend().catch(()=>{});}
+  function setMusicEnabled(on){musicEnabled=!!on;if(ctx)ctx._pad.gain.setTargetAtTime(musicEnabled?0.045:0,ctx.currentTime,.35);}
+  function setVolume(v){volume=THREE.MathUtils.clamp(v,0,1);if(master&&ctx)master.gain.setTargetAtTime(volume,ctx.currentTime,.08);}
+  return {setMode,getMode:()=>mode,setAudioEnabled,setMusicEnabled,setVolume,update(dt,elapsed){
+    const lerp=(a,b,s)=>THREE.MathUtils.lerp(a,b,1-Math.exp(-s*dt));
+    for(const [key,obj] of [['uZenith',null],['uHorizon',null]]){const c=key==='uZenith'?target.zenith:target.horizon;color.set(c);const current=uniforms[key].value;current.lerp(color,1-Math.exp(-1.5*dt));}
+    sun.color.lerp(color.set(target.sun),1-Math.exp(-1.5*dt));hemi.color.lerp(color.set(target.hemi),1-Math.exp(-1.5*dt));hemi.groundColor.lerp(color.set(target.ground),1-Math.exp(-1.5*dt));sun.position.lerp(new THREE.Vector3(...target.pos),1-Math.exp(-1.5*dt));sun.intensity=lerp(sun.intensity,target.night?1.35:2.1,1.3);hemi.intensity=lerp(hemi.intensity,mode==='night'?.62:1.1,1.2);
+    if(scene.fog instanceof THREE.FogExp2){scene.fog.color.lerp(color.set(target.fog),1-Math.exp(-1.5*dt));scene.fog.density=lerp(scene.fog.density,target.density,1.3);}else scene.fog=new THREE.FogExp2(target.fog,target.density);
+    const sunDir=new THREE.Vector3(...target.pos).normalize();uniforms.uSun.value.lerp(sunDir,1-Math.exp(-1.5*dt));hooks.onNightIntensity?.(lerp(hooks._night??0,target.night,1.4));hooks._night=lerp(hooks._night??0,target.night,1.4);hooks.onRainFactor?.(lerp(hooks._rain??0,target.rain,1.4));hooks._rain=lerp(hooks._rain??0,target.rain,1.4);
+    if(mode==='rain'){for(let i=0;i<count;i++){const j=i*3;positions[j]+=Math.sin(elapsed+i)*dt*.45;positions[j+1]-=(8+velocities[i]*4)*dt;positions[j+2]+=dt*1.6;if(positions[j+1]<0){positions[j]=Math.random()*80-40;positions[j+1]=Math.random()*35+6;positions[j+2]=Math.random()*90-45;velocities[i]=Math.random();}}rainGeo.attributes.position.needsUpdate=true;if(Math.random()<dt*.12){lightning=.16;}if(lightning>0){sun.intensity=5;lightning-=dt;} }
+    if(enabled&&ctx?.state==='running'){chordTimer-=dt;birdTimer-=dt;popTimer-=dt;if(chordTimer<=0){chordTimer=3.6;if(musicEnabled){const chord=ctx._chords[Math.floor(Math.random()*4)];ctx._osc.forEach((o,i)=>o.frequency.setTargetAtTime(chord[i],ctx.currentTime,.6));ctx._pad.gain.setTargetAtTime(.035,ctx.currentTime,.5);}}if(mode==='day'&&birdTimer<=0){birdTimer=2+Math.random()*4;tone(1600+Math.random()*900,.09,.009,'sine');setTimeout(()=>tone(1300+Math.random()*800,.12,.007),110);}if(popTimer<=0){popTimer=2+Math.random()*3;tone(240+Math.random()*90,.055,.012,'triangle');}if(noiseGain)noiseGain.gain.setTargetAtTime(mode==='rain'?.055:0,ctx.currentTime,.5);}
+  }};
+}
+
+return { createAtmosphere };
+})();
+
+// === ui.js ===
+__mods['ui'] = (() => {
+const {  CAMERA_PRESETS, WEATHER_MODES  } = __mods['config'];
+function createUI(callbacks = {}) {
+  const host = document.querySelector('#ui-root');
+  if (!host) throw new Error('createUI requires #ui-root');
+  host.innerHTML = `
+    <div class="loading-screen" id="loading-screen"><div class="loading-mark">VINSON</div><div class="loading-track"><i id="loading-bar"></i></div><span id="loading-copy">Đang tải khuôn viên…</span></div>
+    <div class="vignette-overlay" aria-hidden="true"></div>
+    <header class="top-nav"><a class="brand" href="#" aria-label="Vinson Sports Club"><b>V</b><span><strong>VINSON</strong><small>SPORTS CLUB</small></span></a><button type="button" id="btn-presets" class="glass-button" popovertarget="view-presets-popover">🌐 <span id="preset-label">Toàn cảnh Club</span> <span class="caret">⌄</span></button></header>
+    <div id="view-presets-popover" popover="auto" class="glass-popover"><div class="popover-heading">GÓC NHÌN KHUÔN VIÊN</div>${CAMERA_PRESETS.map(p=>`<button type="button" class="preset-option" data-preset="${p.id}"><span>${p.icon}</span>${p.label}</button>`).join('')}</div>
+    <aside class="control-dock glass-panel" aria-label="Điều khiển khuôn viên">
+      <div class="dock-label">BẦU KHÔNG KHÍ</div><div class="weather-buttons">${Object.values(WEATHER_MODES).map((m,i)=>`<button type="button" class="weather-button ${i===0?'active':''}" data-weather="${m.id}" title="${m.label}">${['Ngày','Hoàng hôn','Đêm','Mưa'][i]}</button>`).join('')}</div>
+      <div class="dock-label awning-label">MÁI CHE</div><div class="segmented awning-buttons"><button type="button" data-canopy="0">Mái mở</button><button type="button" data-canopy="0.5">50%</button><button type="button" data-canopy="1" class="active">Đóng</button></div>
+      <div class="dock-actions"><button type="button" id="audio-toggle" class="dock-action" aria-pressed="false">♫ Âm thanh</button><button type="button" id="tour-toggle" class="dock-action" aria-pressed="false">↗ Auto-Tour</button><button type="button" id="zen-toggle" class="dock-action">◉ Zen</button></div>
+      <label class="volume-control">Âm lượng <input id="volume-range" type="range" min="0" max="1" step="0.01" value="0.24"></label>
+    </aside>
+    <button type="button" id="zen-exit" class="glass-button zen-exit">Thoát Zen</button>
+    <footer class="bottom-hud"><div class="scale-block"><span>10 m</span><i></i></div><div class="club-stats"><strong>VINSON SPORTS CLUB</strong><span>10 SÂN PICKLEBALL</span><span>CAFÉ · RESTAURANT</span></div><div class="hud-right"><div class="compass" aria-label="La bàn"><i id="compass-needle"></i><span>N</span></div><span class="fps-badge"><i></i><b id="fps-value">60</b> FPS</span></div></footer>
+    <dialog id="detail-dialog" popover="manual" aria-labelledby="card-title"><button class="detail-close" type="button" aria-label="Đóng">×</button><div class="detail-tag" id="detail-tag"></div><h2 id="card-title"></h2><p id="detail-desc"></p><dl class="detail-specs"><div><dt>Khu vực</dt><dd data-spec="zone"></dd></div><div><dt>Kích thước</dt><dd data-spec="dim"></dd></div><div><dt>Chiều cao</dt><dd data-spec="height"></dd></div><div><dt>Quy mô</dt><dd data-spec="area"></dd></div><div><dt>Vật liệu</dt><dd data-spec="materials"></dd></div></dl><button type="button" class="focus-button">Tập trung camera <span>↗</span></button></dialog>`;
+  const q = s => host.querySelector(s);
+  q('#view-presets-popover').addEventListener('click',e=>{const b=e.target.closest('[data-preset]');if(!b)return;callbacks.onSelectPreset?.(b.dataset.preset);q('#view-presets-popover').hidePopover?.();});
+  host.querySelectorAll('[data-weather]').forEach(b=>b.addEventListener('click',()=>{host.querySelectorAll('[data-weather]').forEach(x=>x.classList.toggle('active',x===b));callbacks.onWeatherChange?.(b.dataset.weather);}));
+  host.querySelectorAll('[data-canopy]').forEach(b=>b.addEventListener('click',()=>{host.querySelectorAll('[data-canopy]').forEach(x=>x.classList.toggle('active',x===b));callbacks.onCanopyChange?.(Number(b.dataset.canopy));}));
+  q('#audio-toggle').addEventListener('click',e=>{const on=e.currentTarget.getAttribute('aria-pressed')!=='true';e.currentTarget.setAttribute('aria-pressed',String(on));e.currentTarget.classList.toggle('active',on);callbacks.onAudioToggle?.(on);});
+  q('#tour-toggle').addEventListener('click',e=>{const on=e.currentTarget.getAttribute('aria-pressed')!=='true';e.currentTarget.setAttribute('aria-pressed',String(on));e.currentTarget.classList.toggle('active',on);callbacks.onAutoTourToggle?.(on);});
+  q('#zen-toggle').addEventListener('click',()=>api.setZen(true));q('#zen-exit').addEventListener('click',()=>api.setZen(false));
+  q('#volume-range').addEventListener('input',e=>callbacks.onVolumeChange?.(Number(e.target.value)));
+  const dialog=q('#detail-dialog');q('.detail-close').addEventListener('click',()=>api.closeDetail());q('.focus-button').addEventListener('click',()=>callbacks.onFocusZone?.(dialog.dataset.zone));
+  const api={setLoadingProgress(pct,text){q('#loading-bar').style.width=`${Math.max(0,Math.min(100,pct))}%`;if(text)q('#loading-copy').textContent=text;},hideLoading(){q('#loading-screen').classList.add('is-hidden');},updatePresetLabel(label){q('#preset-label').textContent=label;},updateWeather(mode){host.querySelectorAll('[data-weather]').forEach(b=>b.classList.toggle('active',b.dataset.weather===mode));},updateCanopy(ratio){host.querySelectorAll('[data-canopy]').forEach(b=>b.classList.toggle('active',Number(b.dataset.canopy)===ratio));},openDetail(data){dialog.dataset.zone=data.id||'';q('#detail-tag').textContent=data.tag||'';q('#card-title').textContent=data.title||'';q('#detail-desc').textContent=data.desc||'';for(const key of ['zone','dim','height','area','materials'])q(`[data-spec="${key}"]`).textContent=data[key]||'';dialog.showPopover?.();},closeDetail(){dialog.hidePopover?.();dialog.close?.();},updateCompass(rad){q('#compass-needle').style.transform=`rotate(${rad}rad)`;},updateFPS(fps){q('#fps-value').textContent=Math.round(fps);},setZen(on){host.classList.toggle('zen-mode',on);}};
+  return api;
+}
+
+return { createUI };
+})();
+
+// === main.js ===
+__mods['main'] = (() => {
+const {  ZONES, CAMERA_PRESETS  } = __mods['config'];
+const {  buildCourts  } = __mods['courts'];
+const {  buildArchitecture  } = __mods['architecture'];
+const {  buildEnvironment  } = __mods['environment'];
+const {  buildLivingWorld  } = __mods['livingWorld'];
+const {  createAtmosphere  } = __mods['atmosphere'];
+const {  createUI  } = __mods['ui'];
+
+const container = document.getElementById('canvas-container');
+
+// Renderer setup
+const isMobile = /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent) || window.innerWidth < 768;
+const maxPixelRatio = isMobile ? 1.5 : Math.min(window.devicePixelRatio || 1, 2);
+
+const renderer = new THREE.WebGLRenderer({
+  antialias: true,
+  powerPreference: 'high-performance',
+});
+renderer.setPixelRatio(maxPixelRatio);
+renderer.setSize(window.innerWidth, window.innerHeight);
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.08;
+container.appendChild(renderer.domElement);
+
+// Scene & Camera
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(46, window.innerWidth / window.innerHeight, 0.4, 420);
+const initialPreset = CAMERA_PRESETS[0];
+camera.position.set(...initialPreset.pos);
+
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.target.set(...initialPreset.target);
+controls.enableDamping = true;
+controls.dampingFactor = 0.06;
+controls.minDistance = 8;
+controls.maxDistance = 145;
+controls.maxPolarAngle = Math.PI * 0.485;
+controls.minPolarAngle = 0.12;
+controls.panSpeed = 0.85;
+controls.update();
+
+// Interactive registry for raycasting
+const interactiveRoots = [];
+const meshToZone = new Map();
+
+function registerInteractive(object3d, zoneId) {
+  if (!object3d || !ZONES[zoneId]) return;
+  interactiveRoots.push(object3d);
+  object3d.traverse((child) => {
+    if (child.isMesh) {
+      meshToZone.set(child, zoneId);
+    }
+  });
+}
+
+// Camera fly-to tween state
+const camAnim = {
+  active: false,
+  elapsed: 0,
+  duration: 1.15,
+  startPos: new THREE.Vector3(),
+  endPos: new THREE.Vector3(),
+  startTarget: new THREE.Vector3(),
+  endTarget: new THREE.Vector3(),
+};
+
+function flyTo(posArr, targetArr, duration = 1.15) {
+  camAnim.active = true;
+  camAnim.elapsed = 0;
+  camAnim.duration = duration;
+  camAnim.startPos.copy(camera.position);
+  camAnim.startTarget.copy(controls.target);
+  camAnim.endPos.set(posArr[0], posArr[1], posArr[2]);
+  camAnim.endTarget.set(targetArr[0], targetArr[1], targetArr[2]);
+}
+
+let autoTourEnabled = false;
+let currentWeatherMode = 'day';
+let currentCanopyRatio = 0.5;
+let courtsApi = null;
+let archApi = null;
+let envApi = null;
+let livingApi = null;
+let atmosphereApi = null;
+
+// UI setup first so loading screen updates smoothly
+const ui = createUI({
+  onSelectPreset(presetId) {
+    const preset = CAMERA_PRESETS.find((p) => p.id === presetId);
+    if (!preset) return;
+    autoTourEnabled = false;
+    flyTo(preset.pos, preset.target);
+    ui.updatePresetLabel(preset.label);
+    if (presetId === 'nightStreet' && currentWeatherMode !== 'night') {
+      currentWeatherMode = 'night';
+      atmosphereApi?.setMode('night');
+      ui.updateWeather('night');
+    }
+  },
+  onWeatherChange(mode) {
+    currentWeatherMode = mode;
+    atmosphereApi?.setMode(mode);
+    ui.updateWeather(mode);
+  },
+  onCanopyChange(ratio) {
+    currentCanopyRatio = ratio;
+    courtsApi?.setCanopyRatio(ratio);
+    ui.updateCanopy(ratio);
+  },
+  onAudioToggle(on) {
+    atmosphereApi?.setAudioEnabled(on);
+  },
+  onMusicToggle(on) {
+    atmosphereApi?.setMusicEnabled(on);
+  },
+  onVolumeChange(v) {
+    atmosphereApi?.setVolume(v);
+  },
+  onAutoTourToggle(on) {
+    autoTourEnabled = on;
+    if (on) camAnim.active = false;
+  },
+  onFocusZone(zoneId) {
+    const z = ZONES[zoneId];
+    if (z?.focusCam) {
+      autoTourEnabled = false;
+      flyTo(z.focusCam.pos, z.focusCam.target);
+    }
+  },
+});
+
+// Build scene progressively
+ui.setLoadingProgress(18, 'Đang dựng 10 sân Pickleball & giàn mái bạt xếp...');
+courtsApi = buildCourts(scene, registerInteractive);
+
+ui.setLoadingProgress(44, 'Đang dựng Clubhouse 2 tầng, Café Vòm & Office Restaurant...');
+archApi = buildArchitecture(scene, registerInteractive);
+
+ui.setLoadingProgress(66, 'Đang hoàn thiện vỉa hè, hàng cọ hoàng gia & phố xung quanh...');
+envApi = buildEnvironment(scene);
+
+ui.setLoadingProgress(82, 'Đang đưa vận động viên, khách tham quan & xe cộ vào sân...');
+livingApi = buildLivingWorld(scene);
+
+ui.setLoadingProgress(94, 'Đang cân chỉnh ánh sáng động, thời tiết & âm thanh...');
+atmosphereApi = createAtmosphere(scene, renderer, {
+  onNightIntensity(v) {
+    courtsApi?.setNightIntensity(v);
+    archApi?.setNightIntensity(v);
+    envApi?.setNightIntensity(v);
+    livingApi?.setNightIntensity(v);
+  },
+  onRainFactor() {},
+});
+
+atmosphereApi.setMode('day');
+courtsApi.setCanopyRatio(currentCanopyRatio);
+ui.updateWeather('day');
+ui.updateCanopy(currentCanopyRatio);
+ui.updatePresetLabel(initialPreset.label);
+
+// Refresh interactive mesh map after all builds complete
+interactiveRoots.forEach((rootObj) => {
+  const firstZone = (() => {
+    let found = null;
+    rootObj.traverse((c) => {
+      if (!found && meshToZone.has(c)) found = meshToZone.get(c);
+    });
+    return found;
+  })();
+  if (firstZone) {
+    rootObj.traverse((c) => {
+      if (c.isMesh && !meshToZone.has(c)) meshToZone.set(c, firstZone);
+    });
+  }
+});
+
+ui.setLoadingProgress(100, 'Hoàn tất! Chào mừng đến với Vinson Sports Club.');
+setTimeout(() => ui.hideLoading(), 360);
+
+// Raycasting (distinguish click vs orbit drag)
+const raycaster = new THREE.Raycaster();
+const pointer = new THREE.Vector2();
+let downX = 0;
+let downY = 0;
+
+renderer.domElement.addEventListener('pointerdown', (e) => {
+  downX = e.clientX;
+  downY = e.clientY;
+  if (camAnim.active) camAnim.active = false;
+});
+
+renderer.domElement.addEventListener('pointermove', (e) => {
+  const rect = renderer.domElement.getBoundingClientRect();
+  pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+  pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+  raycaster.setFromCamera(pointer, camera);
+  const hits = raycaster.intersectObjects(interactiveRoots, true);
+  renderer.domElement.style.cursor = hits.length > 0 && meshToZone.has(hits[0].object) ? 'pointer' : 'grab';
+});
+
+renderer.domElement.addEventListener('pointerup', (e) => {
+  const dx = e.clientX - downX;
+  const dy = e.clientY - downY;
+  if (Math.hypot(dx, dy) > 6) return;
+
+  const rect = renderer.domElement.getBoundingClientRect();
+  pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+  pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+  raycaster.setFromCamera(pointer, camera);
+  const hits = raycaster.intersectObjects(interactiveRoots, true);
+  for (const hit of hits) {
+    const zoneId = meshToZone.get(hit.object);
+    if (zoneId && ZONES[zoneId]) {
+      ui.openDetail(ZONES[zoneId]);
+      return;
+    }
+  }
+});
+
+// Keyboard shortcuts
+let zenState = false;
+window.addEventListener('keydown', (e) => {
+  if (e.target && ['INPUT', 'TEXTAREA', 'SELECT'].includes(e.target.tagName)) return;
+  const num = Number(e.key);
+  if (num >= 1 && num <= CAMERA_PRESETS.length) {
+    const preset = CAMERA_PRESETS[num - 1];
+    autoTourEnabled = false;
+    flyTo(preset.pos, preset.target);
+    ui.updatePresetLabel(preset.label);
+  } else if (e.key === 'r' || e.key === 'R') {
+    const next = currentCanopyRatio < 0.25 ? 0.55 : currentCanopyRatio < 0.85 ? 1.0 : 0.0;
+    currentCanopyRatio = next;
+    courtsApi.setCanopyRatio(next);
+    ui.updateCanopy(next);
+  } else if (e.key === 'n' || e.key === 'N') {
+    const order = ['day', 'sunset', 'night', 'rain'];
+    const nextMode = order[(order.indexOf(currentWeatherMode) + 1) % order.length];
+    currentWeatherMode = nextMode;
+    atmosphereApi.setMode(nextMode);
+    ui.updateWeather(nextMode);
+  } else if (e.key === 'h' || e.key === 'H') {
+    zenState = !zenState;
+    ui.setZen(zenState);
+  } else if (e.code === 'Space') {
+    e.preventDefault();
+    autoTourEnabled = !autoTourEnabled;
+  }
+});
+
+// Resize handler
+window.addEventListener('resize', () => {
+  camera.aspect = window.innerWidth / window.innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(window.innerWidth, window.innerHeight);
+});
+
+// Adaptive Quality + FPS meter
+let fpsFrames = 0;
+let fpsAccum = 0;
+let qualityTier = isMobile ? 1 : 2; // 2=high, 1=balanced, 0=perf
+let lowFpsStreak = 0;
+
+function applyQuality(tier) {
+  qualityTier = tier;
+  if (tier === 2) {
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.shadowMap.enabled = true;
+  } else if (tier === 1) {
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.35));
+    renderer.shadowMap.enabled = true;
+  } else {
+    renderer.setPixelRatio(1);
+    renderer.shadowMap.enabled = false;
+  }
+}
+
+// Main animation loop
+const clock = new THREE.Clock();
+let elapsedTotal = 0;
+const _dirVec = new THREE.Vector3();
+
+function animate() {
+  requestAnimationFrame(animate);
+  const dt = Math.min(clock.getDelta(), 0.05);
+  elapsedTotal += dt;
+
+  // Camera fly-to easing (cubic in-out)
+  if (camAnim.active) {
+    camAnim.elapsed += dt;
+    const t = Math.min(camAnim.elapsed / camAnim.duration, 1);
+    const ease = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+    camera.position.lerpVectors(camAnim.startPos, camAnim.endPos, ease);
+    controls.target.lerpVectors(camAnim.startTarget, camAnim.endTarget, ease);
+    if (t >= 1) camAnim.active = false;
+  } else if (autoTourEnabled) {
+    const angle = elapsedTotal * 0.14;
+    const radius = 58;
+    camera.position.x = Math.cos(angle) * radius;
+    camera.position.z = Math.sin(angle) * radius;
+    camera.position.y = 26 + Math.sin(elapsedTotal * 0.25) * 6;
+    controls.target.set(0, 1.5, 0);
+  }
+
+  controls.update();
+
+  // Update dynamic subsystems
+  envApi?.update(elapsedTotal);
+  livingApi?.update(dt, elapsedTotal, currentWeatherMode);
+  atmosphereApi?.update(dt, elapsedTotal);
+
+  // Sync compass azimuth
+  camera.getWorldDirection(_dirVec);
+  const az = Math.atan2(_dirVec.x, -_dirVec.z);
+  ui.updateCompass(az);
+
+  renderer.render(scene, camera);
+
+  // FPS & Adaptive Quality check
+  fpsFrames += 1;
+  fpsAccum += dt;
+  if (fpsAccum >= 0.75) {
+    const fps = Math.round(fpsFrames / fpsAccum);
+    ui.updateFPS(fps);
+    if (fps < 28 && qualityTier > 0) {
+      lowFpsStreak += 1;
+      if (lowFpsStreak >= 3) {
+        applyQuality(qualityTier - 1);
+        lowFpsStreak = 0;
+      }
+    } else {
+      lowFpsStreak = 0;
+    }
+    fpsFrames = 0;
+    fpsAccum = 0;
+  }
+}
+
+animate();
+
+return {  };
+})();
+
+  </script>
+</body>
+</html>
